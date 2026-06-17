@@ -272,6 +272,7 @@ function exportExcel(){
 function resetData(){if(confirm('Effacer toutes les passations enregistrées ?')){localStorage.removeItem('lpb_attempts');renderDash();}}
 
 renderExt();
+generate(); /* QCM par défaut au chargement pour que l'onglet "Passer" ne soit jamais vide */
 </script>
 </body>
 </html>
