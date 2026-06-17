@@ -1,0 +1,553 @@
+/* ============================================================
+   LE PETIT BOTANISTE — Brand CSS v2.0
+   Application pédagogique SVT · Tronc Commun Scientifique
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bpb-forest:       #0D2E1A;
+  --bpb-chloro:       #2D8C5A;
+  --bpb-chloro-light: #E6F5EE;
+  --bpb-serum:        #7DD9A8;
+  --bpb-pollen:       #F0B429;
+  --bpb-pollen-dark:  #C8920A;
+  --bpb-dew:          #F0F7F3;
+  --bpb-border:       #C0DEC9;
+
+  --bpb-font-display: 'DM Serif Display', Georgia, serif;
+  --bpb-font-body:    'DM Sans', system-ui, sans-serif;
+
+  --bpb-radius-card:  12px;
+  --bpb-radius-btn:   8px;
+  --bpb-radius-pill:  100px;
+  --bpb-radius-icon:  14px;
+
+  --bpb-shadow-card:  0 1px 3px rgba(13, 46, 26, 0.08);
+}
+
+/* ── RESET & BASE ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--bpb-font-body);
+  font-weight: 400;
+  background-color: var(--bpb-dew);
+  color: #1a1a1a;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── TYPOGRAPHIE ─────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--bpb-font-display);
+  font-weight: 400;
+  color: var(--bpb-forest);
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 1rem; }
+h2 { font-size: clamp(20px, 3vw, 26px); margin-bottom: 0.75rem; }
+h3 { font-size: clamp(16px, 2.5vw, 20px); margin-bottom: 0.5rem; }
+h4 { font-size: 16px; font-family: var(--bpb-font-body); font-weight: 500; }
+
+p  { margin-bottom: 0.75rem; }
+p:last-child { margin-bottom: 0; }
+
+.label-caps {
+  font-family: var(--bpb-font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bpb-chloro);
+}
+
+/* ── NAVIGATION ──────────────────────────────────────────────── */
+.bpb-nav {
+  background: var(--bpb-forest);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.bpb-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.bpb-nav-logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bpb-chloro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bpb-nav-name {
+  font-family: var(--bpb-font-display);
+  font-size: 16px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.bpb-nav-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.bpb-nav-pill {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 5px 14px;
+  border-radius: var(--bpb-radius-pill);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--bpb-font-body);
+}
+
+.bpb-nav-pill:hover,
+.bpb-nav-pill.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.bpb-nav-lang {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: var(--bpb-radius-pill);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  background: transparent;
+  font-family: var(--bpb-font-body);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.bpb-nav-lang:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── LAYOUT ──────────────────────────────────────────────────── */
+.bpb-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.bpb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.bpb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ── CARTES MODULE ───────────────────────────────────────────── */
+.bpb-module-card {
+  background: #ffffff;
+  border-radius: var(--bpb-radius-card);
+  border: 0.5px solid var(--bpb-border);
+  padding: 1.25rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.bpb-module-card:hover {
+  border-color: var(--bpb-chloro);
+  box-shadow: var(--bpb-shadow-card);
+}
+
+.bpb-module-card.active {
+  border-color: var(--bpb-chloro);
+  border-width: 1.5px;
+}
+
+.bpb-module-card.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bpb-module-card .card-number {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--bpb-chloro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bpb-module-card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.bpb-module-card .card-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* ── BADGE ───────────────────────────────────────────────────── */
+.bpb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--bpb-radius-pill);
+}
+
+.bpb-badge-green {
+  background: var(--bpb-chloro-light);
+  color: #0F6E56;
+}
+
+.bpb-badge-pollen {
+  background: rgba(240, 180, 41, 0.15);
+  color: var(--bpb-pollen-dark);
+}
+
+.bpb-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── BARRE DE PROGRESSION ────────────────────────────────────── */
+.bpb-progress {
+  height: 4px;
+  background: #E8F0EA;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.bpb-progress-fill {
+  height: 100%;
+  background: var(--bpb-chloro);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.bpb-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #888;
+}
+
+.bpb-progress-meta .cta {
+  color: var(--bpb-chloro);
+  font-weight: 500;
+}
+
+/* ── BOUTONS ─────────────────────────────────────────────────── */
+.bpb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--bpb-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: var(--bpb-radius-btn);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.bpb-btn:active { transform: scale(0.97); }
+
+.bpb-btn-primary {
+  background: var(--bpb-chloro);
+  color: #ffffff;
+}
+
+.bpb-btn-primary:hover { opacity: 0.88; }
+
+.bpb-btn-secondary {
+  background: var(--bpb-chloro-light);
+  color: var(--bpb-forest);
+}
+
+.bpb-btn-secondary:hover { opacity: 0.85; }
+
+.bpb-btn-ghost {
+  background: transparent;
+  color: var(--bpb-chloro);
+  border: 1px solid var(--bpb-border);
+}
+
+.bpb-btn-ghost:hover {
+  background: var(--bpb-chloro-light);
+}
+
+.bpb-btn-pollen {
+  background: var(--bpb-pollen);
+  color: var(--bpb-forest);
+}
+
+.bpb-btn-pollen:hover { opacity: 0.88; }
+
+/* ── POPUP / TOOLTIP SVG ─────────────────────────────────────── */
+.bpb-popup {
+  background: #ffffff;
+  border: 1px solid var(--bpb-border);
+  border-radius: var(--bpb-radius-card);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(13, 46, 26, 0.12);
+  max-width: 300px;
+}
+
+.bpb-popup h4 {
+  font-family: var(--bpb-font-display);
+  font-size: 16px;
+  color: var(--bpb-forest);
+  margin-bottom: 6px;
+}
+
+.bpb-popup p {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* ── SCORE / STAT ────────────────────────────────────────────── */
+.bpb-stat {
+  background: var(--bpb-chloro-light);
+  border-radius: var(--bpb-radius-card);
+  padding: 1rem;
+  text-align: center;
+}
+
+.bpb-stat-number {
+  font-family: var(--bpb-font-display);
+  font-size: 36px;
+  color: var(--bpb-forest);
+  line-height: 1;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.bpb-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--bpb-chloro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── ZONES D'INTERACTION SVG ─────────────────────────────────── */
+.bpb-svg-hotspot {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bpb-svg-hotspot:hover { opacity: 0.75; }
+
+.bpb-svg-label {
+  font-family: var(--bpb-font-body);
+  font-size: 13px;
+  fill: var(--bpb-forest);
+}
+
+/* ── FEEDBACK DRAG & DROP ────────────────────────────────────── */
+.bpb-drop-zone {
+  border: 2px dashed var(--bpb-border);
+  border-radius: var(--bpb-radius-btn);
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.bpb-drop-zone.drag-over {
+  border-color: var(--bpb-chloro);
+  background: var(--bpb-chloro-light);
+  color: var(--bpb-forest);
+}
+
+.bpb-drop-zone.correct {
+  border-color: var(--bpb-chloro);
+  background: var(--bpb-chloro-light);
+}
+
+.bpb-drop-zone.incorrect {
+  border-color: #E24B4A;
+  background: #FCEBEB;
+}
+
+/* ── TOGGLE FR / AR ──────────────────────────────────────────── */
+.bpb-lang-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--bpb-radius-pill);
+  padding: 3px;
+  gap: 2px;
+}
+
+.bpb-lang-toggle button {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: var(--bpb-radius-pill);
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--bpb-font-body);
+  transition: background 0.2s, color 0.2s;
+}
+
+.bpb-lang-toggle button.active {
+  background: #ffffff;
+  color: var(--bpb-forest);
+}
+
+/* ── DIRECTION RTL (arabe) ───────────────────────────────────── */
+[dir="rtl"] {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  text-align: right;
+}
+
+[dir="rtl"] .bpb-nav {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .bpb-nav-pills {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .bpb-progress-meta {
+  flex-direction: row-reverse;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .bpb-nav {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bpb-nav-pills {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bpb-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .bpb-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── UTILITAIRES ─────────────────────────────────────────────── */
+.bpb-text-forest  { color: var(--bpb-forest); }
+.bpb-text-chloro  { color: var(--bpb-chloro); }
+.bpb-text-pollen  { color: var(--bpb-pollen-dark); }
+.bpb-text-muted   { color: #888888; }
+
+.bpb-bg-dew       { background-color: var(--bpb-dew); }
+.bpb-bg-forest    { background-color: var(--bpb-forest); }
+.bpb-bg-chloro    { background-color: var(--bpb-chloro); }
+.bpb-bg-light     { background-color: var(--bpb-chloro-light); }
+
+.bpb-mt-1  { margin-top: 0.5rem; }
+.bpb-mt-2  { margin-top: 1rem; }
+.bpb-mt-3  { margin-top: 1.5rem; }
+.bpb-mb-1  { margin-bottom: 0.5rem; }
+.bpb-mb-2  { margin-bottom: 1rem; }
+.bpb-mb-3  { margin-bottom: 1.5rem; }
+
+/* ════════════════════════════════════════════════════════════
+   v2.1 — AMÉLIORATIONS DESIGN (propagées à toutes les pages)
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Transition entre pages (glissement fluide) ── */
+@view-transition { navigation: auto; }
+/* Fondu d'entrée (fallback universel) — pas de transform sur body
+   pour ne pas casser les overlays position:fixed (loupe, etc.) */
+@keyframes bpbPageIn { from { opacity: 0; } to { opacity: 1; } }
+body { animation: bpbPageIn .45s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  @view-transition { navigation: none; }
+}
+
+/* ── Fond botanique thématique (motif feuilles très subtil) ── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%232D8C5A' stroke-width='1.5'%3E%3Cpath d='M24 16 C11 29 11 51 24 63 C37 51 37 29 24 16 Z'/%3E%3Cpath d='M24 21 L24 58'/%3E%3Cpath d='M70 46 C57 59 57 81 70 93 C83 81 83 59 70 46 Z'/%3E%3Cpath d='M70 51 L70 88'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* ── Retour tactile global sur les boutons ── */
+button, .bpb-btn, a.bpb-btn {
+  transition: transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease, opacity .2s, background .2s, color .2s, border-color .2s;
+}
+button:active { transform: scale(.97); }
+
+/* ── Boutons modernes : lift + ombre colorée ── */
+.bpb-btn-primary { box-shadow: 0 2px 8px rgba(45,140,90,.25); }
+.bpb-btn-primary:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 7px 20px rgba(45,140,90,.35); }
+.bpb-btn-pollen { box-shadow: 0 2px 8px rgba(240,180,41,.30); }
+.bpb-btn-pollen:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 7px 20px rgba(240,180,41,.42); }
+.bpb-btn-secondary:hover, .bpb-btn-ghost:hover { transform: translateY(-1px); }
+.bpb-btn:active { transform: scale(.97); }
+
+/* ── Pills de navigation : léger soulèvement ── */
+.bpb-nav-pill { transition: background .2s, color .2s, transform .15s; }
+.bpb-nav-pill:hover { transform: translateY(-1px); }
+
+/* ── Cartes module : élévation plus marquée au survol ── */
+.bpb-module-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(13,46,26,.10); }
+

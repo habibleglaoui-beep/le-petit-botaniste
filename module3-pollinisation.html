@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 — La Pollinisation | Le Petit Botaniste</title>
+<meta name="description" content="Simulation interactive de la pollinisation — entomophile, anémophile, autogame et formation du tube pollinique. Démarche d'investigation en 5 phases. Bilingue FR/AR.">
+<meta name="keywords" content="pollinisation, tube pollinique, entomophile, anémophile, autogame, SVT, TC scientifique, Maroc">
+<meta name="author" content="Le Petit Botaniste">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Module 3 — La Pollinisation | Le Petit Botaniste">
+<meta property="og:description" content="Simulation interactive de la pollinisation et formation du tube pollinique. Bilingue FR/AR.">
+<meta property="og:image" content="logo.png">
+<link rel="canonical" href="module3-pollinisation.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{
+  --green-dark:#1b4332;--green-mid:#2d6a4f;--green-light:#52b788;--green-pale:#d8f3dc;
+  --yellow:#ffd166;--orange:#f4a261;--blue:#4fc3f7;--purple:#ab47bc;--red:#e63946;
+  --shadow:0 6px 24px rgba(0,0,0,.12);
+  /* bpb overrides */
+  --bpb-forest:#1b4332;--bpb-chloro:#2d6a4f;--bpb-chloro-light:#d8f3dc;
+  --bpb-serum:#52b788;--bpb-dew:#f0faf2;--bpb-border:#95d5b2;
+  --bpb-radius-btn:20px;--bpb-radius-card:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:var(--bpb-dew);
+  min-height:100vh;padding:0;display:flex;flex-direction:column;align-items:center;
+}
+/* header → bpb-nav (brand.css) */
+.logo{font-size:14px;color:#fff;font-weight:700;}
+/* .lang-btn → remplacé par .bpb-lang-toggle (brand.css) */
+.card{width:100%;max-width:1080px;background:white;border-radius:20px;
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;}
+.card-title{
+  background:linear-gradient(90deg,var(--green-dark),var(--green-mid));
+  color:white;font-size:19px;font-family:Georgia,serif;font-style:italic;
+  padding:14px 26px;text-align:center;
+}
+
+/* TABS */
+.type-tabs{display:flex;background:#f8fdf9;border-bottom:2px solid var(--green-pale);}
+.type-tab{
+  flex:1;padding:11px 8px;text-align:center;cursor:pointer;
+  font-size:13px;font-weight:700;color:#888;border-bottom:3px solid transparent;
+  transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.type-tab.active{color:var(--green-mid);border-bottom-color:var(--green-mid);background:white;}
+
+/* LAYOUT */
+.body-wrap{display:grid;grid-template-columns:1fr 320px;gap:0;}
+.scene-col{padding:18px;border-right:2px solid var(--green-pale);
+  display:flex;flex-direction:column;align-items:center;gap:14px;}
+.info-col{display:flex;flex-direction:column;gap:0;}
+
+/* SCENE SVG */
+.scene-box{
+  background:linear-gradient(180deg,#e0f7fa 0%,#e8f5e9 60%,#c8e6c9 100%);
+  border-radius:16px;width:100%;position:relative;overflow:hidden;
+  border:2px solid var(--green-pale);
+}
+
+/* CONTROLS */
+.anim-bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;}
+/* .btn/.btn-green/.btn-outline → remplacés par .bpb-btn (brand.css) */
+.bpb-btn:disabled{background:#bbb;cursor:not-allowed;opacity:.6;}
+.btn-gray{background:#eee;color:#555;border:2px solid #ddd;}
+
+/* STEP INDICATOR */
+.step-dots{display:flex;gap:6px;justify-content:center;}
+.sdot{width:10px;height:10px;border-radius:50%;background:#ddd;transition:.2s;}
+.sdot.active{background:var(--green-mid);transform:scale(1.3);}
+.sdot.done{background:var(--green-light);}
+
+/* INFO PANEL */
+.panel-title{
+  padding:14px 16px 10px;font-size:15px;font-weight:800;color:var(--green-dark);
+  border-bottom:2px solid var(--green-pale);display:flex;align-items:center;gap:8px;
+}
+.info-steps{padding:12px 14px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.info-step{
+  background:var(--green-pale);border-radius:10px;padding:11px 13px;
+  border-left:4px solid var(--green-light);transition:.2s;cursor:pointer;
+}
+.info-step.active{background:#b7e4c7;border-color:var(--green-mid);}
+.info-step h4{font-size:13px;color:var(--green-dark);margin-bottom:4px;}
+.info-step p{font-size:11px;color:#444;line-height:1.65;}
+.info-step .badge{
+  display:inline-block;margin-top:6px;padding:2px 9px;border-radius:8px;
+  font-size:10px;font-weight:700;background:var(--green-mid);color:white;margin-right:4px;
+}
+
+/* COMPARISON TABLE */
+.compare-wrap{padding:14px;flex:1;}
+.compare-title{font-size:13px;font-weight:800;color:var(--green-dark);margin-bottom:10px;}
+.compare-table{width:100%;border-collapse:collapse;font-size:11px;}
+.compare-table th{background:var(--green-mid);color:white;padding:7px 10px;text-align:left;}
+.compare-table td{padding:6px 10px;border-bottom:1px solid var(--green-pale);vertical-align:top;}
+.compare-table tr:hover td{background:var(--green-pale);}
+
+/* KEY BOX */
+.key-box{margin:0 14px 14px;background:var(--green-pale);border-radius:10px;
+  padding:12px;font-size:11px;color:var(--green-dark);line-height:1.7;}
+.key-box h4{font-size:12px;font-weight:800;margin-bottom:6px;color:var(--green-mid);}
+
+/* POLLEN ANIM */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes pollenFly{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  50%{opacity:.8;}
+  100%{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0;}
+}
+.pollen-particle{animation:pollenFly 1.8s ease-in-out forwards;}
+
+@keyframes insectFly{
+  0%{transform:translateX(0);}
+  30%{transform:translateX(60px) translateY(-20px);}
+  60%{transform:translateX(130px) translateY(10px);}
+  100%{transform:translateX(190px) translateY(0);}
+}
+@keyframes windBlow{
+  0%{transform:translateX(0);opacity:1;}
+  100%{transform:translateX(160px);opacity:0;}
+}
+@keyframes stigmateGlow{
+  0%,100%{filter:brightness(1);}
+  50%{filter:brightness(1.6) drop-shadow(0 0 6px gold);}
+}
+
+@media(max-width:700px){.body-wrap{grid-template-columns:1fr;}}
+
+/* ── BARRE TEASER → EXPÉRIENCES ── */
+.teaser-bar{position:relative;overflow:hidden;background:linear-gradient(90deg,#F0B429,#FFD56A,#F0B429);border-bottom:2px solid #C98A12;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px;flex-wrap:wrap;text-align:center;text-decoration:none;cursor:pointer;}
+.teaser-bar .t-badge{display:inline-flex;align-items:center;gap:6px;background:#0D2E1A;color:#F0B429;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:100px;white-space:nowrap;animation:tPulse 1.8s ease-in-out infinite;}
+@keyframes tPulse{0%,100%{box-shadow:0 0 0 0 rgba(13,46,26,.45)}50%{box-shadow:0 0 0 7px rgba(13,46,26,0)}}
+.teaser-bar .t-text{color:#0D2E1A;font-size:14px;font-weight:600;}
+.teaser-bar .t-text b{color:#7a4d00;text-decoration:underline;text-underline-offset:2px;}
+.teaser-bar .t-cta{background:#0D2E1A;color:#fff;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:100px;white-space:nowrap;transition:transform .15s;}
+.teaser-bar:hover .t-cta{transform:translateX(3px);}
+.teaser-spark{display:inline-block;animation:tSpark 1.8s ease-in-out infinite;}
+@keyframes tSpark{0%,100%{opacity:.7;transform:rotate(0) scale(1)}50%{opacity:1;transform:rotate(15deg) scale(1.25)}}
+.teaser-bar::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:tShimmer 4s ease-in-out infinite;pointer-events:none;}
+@keyframes tShimmer{0%{left:-60%}55%,100%{left:130%}}
+.teaser-bar .t-ar{display:none;}
+[dir="rtl"] .teaser-bar .t-fr{display:none;}
+[dir="rtl"] .teaser-bar .t-ar{display:inline;}
+</style>
+</head>
+<body>
+
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="#" style="text-decoration:none">
+    <div class="bpb-nav-logo-icon">🌿</div>
+    <span class="bpb-nav-name">Labo SVT Maroc</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="index.html">🏠</a>
+    <a class="bpb-nav-pill" href="module1-dissection-florale.html">🌸 M1</a>
+    <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html">🔬 M2</a>
+    <a class="bpb-nav-pill active" href="module3-pollinisation.html">🦋 M3</a>
+    <a class="bpb-nav-pill" href="module4-double-fecondation.html">🌱 M4</a>
+    <a class="bpb-nav-pill" href="module5-graine-fruit.html">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<!-- BARRE TEASER → EXPÉRIENCES -->
+<a class="teaser-bar" href="experiences-module3.html">
+  <span class="t-badge"><span class="teaser-spark">✨</span> <span class="t-fr">Nouveau</span><span class="t-ar">جديد</span></span>
+  <span class="t-text"><span class="t-fr">Découvrez 4 <b>expériences animées</b> sur la pollinisation !</span><span class="t-ar">اكتشف 4 <b>تجارب متحركة</b> حول التلقيح !</span></span>
+  <span class="t-cta"><span class="t-fr">Découvrir →</span><span class="t-ar">اكتشف ←</span></span>
+</a>
+
+<div class="card">
+  <div class="card-title" id="card-title">Module 3 — La Pollinisation</div>
+
+  <div class="type-tabs">
+    <div class="type-tab active" id="tab-ento" onclick="selectType('entomo')">
+      🐝 <span id="lbl-ento">Entomophile (insectes)</span>
+    </div>
+    <div class="type-tab" id="tab-anemo" onclick="selectType('anemo')">
+      🌬️ <span id="lbl-anemo">Anémophile (vent)</span>
+    </div>
+    <div class="type-tab" id="tab-auto" onclick="selectType('auto')">
+      🌸 <span id="lbl-auto">Autopollinisation</span>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+
+    <!-- LEFT: ANIMATED SCENE -->
+    <div class="scene-col">
+      <div class="scene-box" id="scene-box">
+        <svg id="scene-svg" viewBox="0 0 580 340" width="100%" style="display:block;">
+          <!-- Sky gradient -->
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e0f7fa"/>
+              <stop offset="100%" stop-color="#e8f5e9"/>
+            </linearGradient>
+            <linearGradient id="groundG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c8e6c9"/>
+              <stop offset="100%" stop-color="#a5d6a7"/>
+            </linearGradient>
+          </defs>
+          <rect width="580" height="340" fill="url(#skyG)"/>
+          <rect y="285" width="580" height="55" fill="url(#groundG)" rx="4"/>
+
+          <!-- Static scene content -->
+          <g id="scene-static"></g>
+          <!-- Animated elements -->
+          <g id="scene-anim"></g>
+          <!-- Labels -->
+          <g id="scene-labels"></g>
+        </svg>
+      </div>
+
+      <!-- Step dots -->
+      <div class="step-dots" id="step-dots"></div>
+
+      <!-- Step caption -->
+      <div style="background:var(--green-pale);border-radius:10px;padding:10px 16px;
+                  text-align:center;width:100%;font-size:13px;color:var(--green-dark);
+                  font-weight:600;min-height:42px;line-height:1.5" id="step-caption"></div>
+
+      <div class="anim-bar">
+        <button class="bpb-btn bpb-btn-ghost" id="btn-prev" onclick="prevStep()">← <span id="lbl-prev">Précédent</span></button>
+        <button class="bpb-btn bpb-btn-primary"   id="btn-next" onclick="nextStep()">▶ <span id="lbl-next">Étape suivante</span></button>
+        <button class="btn btn-gray"    id="btn-reset" onclick="resetAnim()">↺</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="info-col">
+      <div class="panel-title">
+        <span id="panel-icon">🐝</span>
+        <span id="panel-title">Pollinisation entomophile</span>
+      </div>
+      <div class="info-steps" id="info-steps"></div>
+      <div class="key-box" id="key-box">
+        <h4 id="key-title">🔑 À retenir</h4>
+        <div id="key-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE (below) -->
+  <div style="border-top:2px solid var(--green-pale);padding:18px 20px;">
+    <div class="compare-title" id="cmp-title">📊 Comparaison des types de pollinisation</div>
+    <table class="compare-table">
+      <thead><tr>
+        <th id="th1">Type</th>
+        <th id="th2">Vecteur</th>
+        <th id="th3">Fleur adaptée</th>
+        <th id="th4">Exemple</th>
+        <th id="th5">Avantage</th>
+      </tr></thead>
+      <tbody id="cmp-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const L={cur:'fr'};
+let currentType='entomo';
+let currentStep=0;
+let started=false;
+let animTimer=null;
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const TYPES = {
+  entomo:{
+    icon:'🐝',
+    name_fr:'Pollinisation entomophile', name_ar:'التلقيح الحشري',
+    key_fr:`La pollinisation <b>entomophile</b> est réalisée par des <b>insectes</b> (abeilles, papillons, bourdons…). Les fleurs ont évolué pour <b>attirer</b> ces pollinisateurs : couleurs vives, nectar sucré, parfum, pollen collant.`,
+    key_ar:`التلقيح <b>الحشري</b> تقوم به <b>الحشرات</b> (نحل، فراشات...). تطوّرت الأزهار <b>لجذب</b> هذه الملقّحات: ألوان زاهية، رحيق سكّري، عطر، وحبوب لقاح لزجة.`,
+    steps:[
+      { fr:'La fleur produit du nectar et un parfum pour attirer les insectes pollinisateurs.',
+        ar:'تنتج الزهرة رحيقاً وعطراً لجذب الحشرات الملقّحة.' },
+      { fr:'L\'insecte se pose sur la fleur pour se nourrir du nectar.',
+        ar:'تحط الحشرة على الزهرة للتغذّي على الرحيق.' },
+      { fr:'Les grains de pollen collants s\'accrochent au corps de l\'insecte.',
+        ar:'تلتصق حبوب اللقاح اللزجة بجسم الحشرة.' },
+      { fr:'L\'insecte visite une autre fleur : le pollen se dépose sur le stigmate.',
+        ar:'تزور الحشرة زهرة أخرى: تترسّب حبوب اللقاح على الميسم.' },
+      { fr:'La pollinisation est réalisée → la fécondation peut avoir lieu.',
+        ar:'تمّ التلقيح ← يمكن أن يحدث الإخصاب.' }
+    ],
+    info:[
+      { h_fr:'① Attraction', h_ar:'① الجذب',
+        p_fr:'Les fleurs entomophiles produisent du <b>nectar</b> (source d\'énergie) et émettent des <b>parfums</b>. Leurs couleurs vives (jaune, violet, rouge) sont visibles par les insectes.',
+        p_ar:'تنتج أزهار التلقيح الحشري <b>رحيقاً</b> (مصدر طاقة) وتطلق <b>عطوراً</b>. ألوانها الزاهية مرئية للحشرات.',
+        tags_fr:['Nectar','Parfum','Couleurs vives'], tags_ar:['رحيق','عطر','ألوان زاهية'] },
+      { h_fr:'② Contact insecte-anthère', h_ar:'② تماس الحشرة مع المتك',
+        p_fr:'En visitant la fleur, l\'insecte frôle les <b>anthères</b>. Les grains de pollen <b>collants</b> (et parfois épineux) s\'attachent aux poils et pattes de l\'insecte.',
+        p_ar:'عند زيارة الزهرة، تلامس الحشرةُ <b>المتوك</b>. تتعلّق حبوب اللقاح <b>اللزجة</b> بشعر وأرجل الحشرة.',
+        tags_fr:['Pollen collant','Anthères','Transfert'], tags_ar:['لقاح لزج','متك','نقل'] },
+      { h_fr:'③ Dépôt sur le stigmate', h_ar:'③ الترسّب على الميسم',
+        p_fr:'Sur une autre fleur, le pollen tombe sur le <b>stigmate</b> (sommet du pistil) qui est <b>poisseux</b> pour retenir les grains. C\'est la <b>pollinisation croisée</b>.',
+        p_ar:'على زهرة أخرى، يسقط اللقاح على <b>الميسم</b> (قمة المدقة) الذي هو <b>لزج</b> لاحتجاز الحبوب. هذا هو <b>التلقيح المتقاطع</b>.',
+        tags_fr:['Stigmate','Pollinisation croisée','Allogamie'], tags_ar:['ميسم','تلقيح متقاطع','تهجين'] }
+    ]
+  },
+  anemo:{
+    icon:'🌬️',
+    name_fr:'Pollinisation anémophile', name_ar:'التلقيح الهوائي',
+    key_fr:`La pollinisation <b>anémophile</b> est assurée par le <b>vent</b>. Les fleurs sont petites, sans parfum ni nectar. Elles produisent des <b>quantités énormes</b> de pollen léger et sec (transporté par le vent). Exemple : <b>maïs, graminées, chêne</b>.`,
+    key_ar:`التلقيح <b>الهوائي</b> تقوم به <b>الرياح</b>. الأزهار صغيرة بلا عطر أو رحيق. تنتج <b>كميات ضخمة</b> من حبوب اللقاح الخفيفة والجافة. مثال: <b>الذرة، النجيليات، البلوط</b>.`,
+    steps:[
+      { fr:'La plante produit une grande quantité de pollen léger et sec.',
+        ar:'تنتج النبتة كميات كبيرة من حبوب اللقاح الخفيفة والجافة.' },
+      { fr:'Le vent soulève et transporte les grains de pollen dans l\'air.',
+        ar:'ترفع الريح حبوب اللقاح وتحملها في الهواء.' },
+      { fr:'Le pollen voyage sur de longues distances porté par le vent.',
+        ar:'تسافر حبوب اللقاح لمسافات طويلة محمولةً بالريح.' },
+      { fr:'Certains grains atterrissent par hasard sur le stigmate d\'une autre fleur.',
+        ar:'تسقط بعض الحبوب مصادفةً على ميسم زهرة أخرى.' },
+      { fr:'Pollinisation réalisée → malgré un rendement faible (perte énorme de pollen).',
+        ar:'تمّ التلقيح ← رغم مردودية ضعيفة (ضياع كبير من اللقاح).' }
+    ],
+    info:[
+      { h_fr:'① Pollen adapté au vent', h_ar:'① لقاح متكيّف مع الريح',
+        p_fr:'Le pollen anémophile est <b>très léger</b>, <b>sec</b>, lisse (pas de crochets), produit en <b>très grande quantité</b>. Certains grains ont des <b>poches d\'air</b> (pin) pour flotter.',
+        p_ar:'حبوب اللقاح الهوائية <b>خفيفة جداً</b>، جافة، ناعمة، تُنتج بكميات <b>ضخمة جداً</b>. بعضها له <b>جيوب هوائية</b> (الصنوبر) للطفو.',
+        tags_fr:['Léger','Sec','Grande quantité'], tags_ar:['خفيف','جاف','كميات ضخمة'] },
+      { h_fr:'② Fleur réduite', h_ar:'② زهرة مختزلة',
+        p_fr:'Les fleurs anémophiles sont <b>petites</b>, souvent sans pétales, ni parfum, ni nectar. Leurs étamines sont <b>pendantes et exposées</b> au vent. Stigmate long et plumeux.',
+        p_ar:'أزهار التلقيح الهوائي <b>صغيرة</b>، غالباً بلا بتلات أو عطر أو رحيق. الأسدية <b>متدلية ومكشوفة</b> للريح. الميسم طويل وريشي.',
+        tags_fr:['Fleur réduite','Stigmate plumeux','Étamines exposées'], tags_ar:['زهرة مختزلة','ميسم ريشي','أسدية مكشوفة'] },
+      { h_fr:'③ Rendement et hasard', h_ar:'③ المردودية والصدفة',
+        p_fr:'La pollinisation anémophile est basée sur le <b>hasard</b>. Pour compenser, la plante produit des <b>millions de grains</b> de pollen. La plupart sont perdus : seule une infime partie atteint un stigmate.',
+        p_ar:'التلقيح الهوائي يعتمد على <b>الصدفة</b>. للتعويض، تنتج النبتة <b>ملايين الحبوب</b>. معظمها يضيع: جزء ضئيل فقط يصل إلى الميسم.',
+        tags_fr:['Hasard','Millions de grains','Perte importante'], tags_ar:['صدفة','ملايين الحبوب','ضياع كبير'] }
+    ]
+  },
+  auto:{
+    icon:'🌸',
+    name_fr:'Autopollinisation', name_ar:'التلقيح الذاتي',
+    key_fr:`L\'<b>autopollinisation</b> = le pollen d\'une fleur tombe sur le <b>stigmate de la même fleur</b> (ou d\'une fleur du même individu). Avantage : <b>toujours possible</b>, même sans pollinisateur. Inconvénient : pas de brassage génétique → moins de diversité. Exemple : <b>tomate, blé, pois</b>.`,
+    key_ar:`<b>التلقيح الذاتي</b> = يسقط لقاح زهرة على <b>ميسم نفس الزهرة</b>. ميزة: <b>ممكن دائماً</b> حتى بدون ملقّح. عيب: لا خلط جيني → أقل تنوّعاً. مثال: <b>الطماطم، القمح، البازلاء</b>.`,
+    steps:[
+      { fr:'Les anthères et le stigmate arrivent à maturité en même temps (homogamie).',
+        ar:'تنضج الأسدية والميسم في نفس الوقت (تزامن النضج).' },
+      { fr:'Les grains de pollen tombent spontanément des anthères.',
+        ar:'تسقط حبوب اللقاح تلقائياً من المتك.' },
+      { fr:'Le pollen tombe directement sur le stigmate de la même fleur.',
+        ar:'يسقط اللقاح مباشرةً على ميسم نفس الزهرة.' },
+      { fr:'Le pollen germe sur le stigmate → tube pollinique vers l\'ovule.',
+        ar:'ينبت اللقاح على الميسم ← أنبوب لقاحي نحو البويضة.' },
+      { fr:'Fécondation assurée même sans vent ni insecte → adaptation avantageuse.',
+        ar:'الإخصاب مضمون حتى بدون ريح أو حشرة ← تكيّف مفيد.' }
+    ],
+    info:[
+      { h_fr:'① Conditions de l\'autopollinisation', h_ar:'① شروط التلقيح الذاتي',
+        p_fr:'L\'autopollinisation nécessite que les <b>étamines et pistil soient mûrs simultanément</b> (homogamie). La fleur peut rester <b>fermée</b> (cléistogamie) pour garantir l\'autopollinisation.',
+        p_ar:'يشترط التلقيح الذاتي نضج <b>الأسدية والمدقة في آنٍ واحد</b>. يمكن أن تبقى الزهرة <b>مغلقة</b> (كليستوغاميا) لضمان التلقيح الذاتي.',
+        tags_fr:['Homogamie','Fleur fermée','Simultanéité'], tags_ar:['تزامن النضج','زهرة مغلقة','تزامن'] },
+      { h_fr:'② Avantages', h_ar:'② المزايا',
+        p_fr:'✔ Toujours réalisable (pas besoin de pollinisateur) ✔ Reproduction garantie dans des environnements difficiles ✔ Transmission fidèle des caractères parentaux.',
+        p_ar:'✔ ممكن دائماً (لا حاجة لملقّح) ✔ التكاثر مضمون في البيئات القاسية ✔ نقل أمين للصفات الوراثية.',
+        tags_fr:['Fiable','Sans pollinisateur','Adaptation'], tags_ar:['موثوق','بدون ملقّح','تكيّف'] },
+      { h_fr:'③ Inconvénients', h_ar:'③ العيوب',
+        p_fr:'✘ Pas de brassage génétique → <b>consanguinité</b> ✘ Moins de diversité génétique ✘ Espèces moins adaptables aux changements environnementaux.',
+        p_ar:'✘ لا خلط جيني → <b>تزاوج داخلي</b> ✘ تنوّع جيني أقل ✘ تكيّف أضعف مع التغيّرات البيئية.',
+        tags_fr:['Consanguinité','Moins de diversité','Risque'], tags_ar:['تزاوج داخلي','تنوّع أقل','خطر'] }
+    ]
+  }
+};
+
+const CMP_DATA_FR = [
+  ['🐝 Entomophile','Insectes (abeilles, papillons…)','Grande, colorée, parfumée, nectar, pollen collant','Hibiscus, Rose, Cerisier','Pollinisation ciblée — efficace'],
+  ['🌬️ Anémophile','Vent','Petite, sans pétales, pollen léger et abondant','Maïs, Blé, Chêne','Pas besoin d\'insectes'],
+  ['🌊 Hydrophile','Eau','Fleurs submergées ou aquatiques','Zostère, Élodée','Milieu aquatique'],
+  ['🌸 Autopollinisation','Même fleur (gravité)','Étamines proches du stigmate','Tomate, Blé, Pois','Reproduction assurée seule'],
+];
+const CMP_DATA_AR = [
+  ['🐝 حشري','حشرات (نحل، فراشات...)','كبيرة، ملوّنة، عطرة، رحيق، لقاح لزج','كركديه، ورد، كرز','تلقيح دقيق — فعّال'],
+  ['🌬️ هوائي','الريح','صغيرة، بلا بتلات، لقاح خفيف وكثير','ذرة، قمح، بلوط','لا حاجة لحشرات'],
+  ['🌊 مائي','الماء','أزهار مغمورة أو مائية','زوستيرا، إليديا','الوسط المائي'],
+  ['🌸 ذاتي','نفس الزهرة (الجاذبية)','أسدية قريبة من الميسم','طماطم، قمح، بازلاء','تكاثر مضمون وحده'],
+];
+
+// ═══════════════════════════════════════════
+// SCENE DRAWING
+// ═══════════════════════════════════════════
+function drawScene(type, step){
+  const ns='http://www.w3.org/2000/svg';
+  const st=document.getElementById('scene-static');
+  const an=document.getElementById('scene-anim');
+  const lb=document.getElementById('scene-labels');
+  st.innerHTML=''; an.innerHTML=''; lb.innerHTML='';
+
+  if(type==='entomo') drawEntomo(step,st,an,lb,ns);
+  else if(type==='anemo') drawAnemo(step,st,an,lb,ns);
+  else drawAuto(step,st,an,lb,ns);
+}
+
+// ── ENTOMO SCENE ────────────────────────────
+function drawEntomo(step,st,an,lb,ns){
+  // Two flowers
+  drawFlower(st,ns,110,240,'#e91e8c',5,'Fleur A','زهرة أ',true);
+  drawFlower(st,ns,390,240,'#ff7043',5,'Fleur B','زهرة ب',false);
+
+  // Step-based animation
+  if(step===0){
+    // Nectar drops + perfume waves
+    addNectar(st,ns,110,220);
+    addPerfume(an,ns,110,185);
+    addLabel(lb,ns,110,170,tx('Nectar + Parfum','رحيق + عطر'),'#f57c00');
+  }
+  if(step===1){
+    // Bee on flower A
+    drawBee(an,ns,115,198,0);
+    addLabel(lb,ns,115,175,tx('Insecte sur la fleur','الحشرة على الزهرة'),'#f9a825');
+  }
+  if(step===2){
+    // Bee with pollen dots
+    drawBee(an,ns,115,198,0,true);
+    addPollenDots(an,ns,115,198);
+    addLabel(lb,ns,115,172,tx('Pollen collant sur l\'insecte','لقاح لزج على الحشرة'),'#388e3c');
+  }
+  if(step===3){
+    // Bee moving to flower B
+    const bee=drawBee(an,ns,115,198,0,true);
+    bee.style.animation='insectFly 2s ease-in-out forwards';
+    addLabel(lb,ns,250,155,tx('Transport du pollen →','← نقل اللقاح'),'#388e3c');
+    // Pollen on stigmate of B
+    setTimeout(()=>addPollenOnStigmate(an,ns,388,210),1800);
+  }
+  if(step===4){
+    // Complete: both flowers, pollen on B stigmate, check
+    drawBee(an,ns,395,198,0,false);
+    addPollenOnStigmate(an,ns,388,210);
+    addCheckMark(an,ns,390,165);
+    addLabel(lb,ns,390,148,tx('Pollinisation ✓','تلقيح ✓'),'#2d6a4f');
+    addArrow(lb,ns,110,240,390,240,'#388e3c');
+  }
+}
+
+// ── ANEMO SCENE ─────────────────────────────
+function drawAnemo(step,st,an,lb,ns){
+  drawFlowerAnemo(st,ns,90,260,'Fleur source','الزهرة المصدر');
+  drawFlowerAnemo(st,ns,440,260,'Fleur cible','الزهرة الهدف');
+
+  if(step===0){
+    // Many pollen grains around anthers
+    for(let i=0;i<12;i++){
+      const px=75+Math.random()*40, py=220+Math.random()*30;
+      addPollenGrain(st,ns,px,py,'#ffd54f',5);
+    }
+    addLabel(lb,ns,90,200,tx('Production massive de pollen','إنتاج ضخم من اللقاح'),'#f57c00');
+  }
+  if(step===1){
+    // Wind arrows
+    for(let i=0;i<5;i++){
+      const y=180+i*18;
+      addWindArrow(an,ns,50,y,i*0.3);
+    }
+    addLabel(lb,ns,250,155,tx('Le vent souffle →','← تهبّ الريح'),'#1565c0');
+  }
+  if(step===2){
+    // Pollen flying across
+    for(let i=0;i<14;i++){
+      const py=170+Math.random()*80;
+      const pg=addPollenGrain(an,ns,70+Math.random()*30,py,'#ffd54f',4);
+      pg.style.animation=`windBlow ${1+Math.random()}s ${Math.random()*0.5}s ease-in forwards`;
+      pg.style.setProperty('--dx','280px');
+    }
+    addLabel(lb,ns,250,155,tx('Pollen transporté sur de longues distances','اللقاح ينتقل لمسافات بعيدة'),'#1565c0');
+  }
+  if(step===3){
+    // A few grains on target flower stigmate, many lost
+    for(let i=0;i<6;i++){
+      const px=120+Math.random()*260, py=120+Math.random()*100;
+      addPollenGrain(an,ns,px,py,'#ffd54f',3);
+    }
+    addPollenOnStigmate(an,ns,438,220);
+    addLabel(lb,ns,440,200,tx('Pollen sur le stigmate','لقاح على الميسم'),'#388e3c');
+    addLabel(lb,ns,220,130,tx('(pertes importantes)','(ضياع كبير)'),'#e63946');
+  }
+  if(step===4){
+    addPollenOnStigmate(an,ns,438,220);
+    addCheckMark(an,ns,440,185);
+    addLabel(lb,ns,440,168,tx('Pollinisation ✓','تلقيح ✓'),'#2d6a4f');
+    // Loss stats
+    addLabel(lb,ns,210,130,tx('99% du pollen perdu','99% من اللقاح ضائع'),'#e63946');
+  }
+}
+
+// ── AUTO SCENE ──────────────────────────────
+function drawAuto(step,st,an,lb,ns){
+  // Single flower, centered
+  drawFlower(st,ns,290,240,'#ff9800',5,'','',false);
+
+  if(step===0){
+    // Anther and stigmate labeled
+    addLabel(lb,ns,330,190,tx('Anthère (pollen)','متك (لقاح)'),'#f57c00');
+    addLabel(lb,ns,260,195,tx('Stigmate','ميسم'),'#c62828');
+    addArrow(lb,ns,310,200,280,205,'#888');
+  }
+  if(step===1){
+    // Pollen grains on anthers
+    for(let i=0;i<8;i++){
+      const a=(i*45-90)*Math.PI/180;
+      const px=290+55*Math.cos(a), py=240+55*Math.sin(a);
+      addPollenGrain(an,ns,px-5,py,'#ffd54f',5);
+    }
+    addLabel(lb,ns,290,170,tx('Grains de pollen','حبوب اللقاح'),'#f57c00');
+  }
+  if(step===2){
+    // Pollen falling (straight down arc to stigmate)
+    const arrow=document.createElementNS(ns,'path');
+    arrow.setAttribute('d','M295 195 Q300 218 285 222');
+    arrow.setAttribute('stroke','#f57c00');arrow.setAttribute('stroke-width','2.5');
+    arrow.setAttribute('fill','none');arrow.setAttribute('marker-end','url(#arrAuto)');
+    // marker
+    const defs=document.getElementById('diag-svg')?.querySelector('defs') || document.createElementNS(ns,'defs');
+    const mkr=document.createElementNS(ns,'marker');
+    mkr.setAttribute('id','arrAuto');mkr.setAttribute('markerWidth','6');mkr.setAttribute('markerHeight','6');
+    mkr.setAttribute('refX','5');mkr.setAttribute('refY','3');mkr.setAttribute('orient','auto');
+    const mpath=document.createElementNS(ns,'path');
+    mpath.setAttribute('d','M0,0 L6,3 L0,6Z');mpath.setAttribute('fill','#f57c00');
+    mkr.appendChild(mpath);
+    const svgDefs=document.getElementById('scene-svg').querySelector('defs');
+    if(svgDefs) svgDefs.appendChild(mkr);
+    an.appendChild(arrow);
+    addPollenGrain(an,ns,284,220,'#ffd54f',6);
+    addLabel(lb,ns,290,155,tx('Chute du pollen → stigmate','سقوط اللقاح ← الميسم'),'#f57c00');
+  }
+  if(step===3){
+    // Tube pollinique
+    const tube=document.createElementNS(ns,'line');
+    tube.setAttribute('x1','288');tube.setAttribute('y1','225');
+    tube.setAttribute('x2','288');tube.setAttribute('y2','270');
+    tube.setAttribute('stroke','#c62828');tube.setAttribute('stroke-width','2.5');
+    tube.setAttribute('stroke-dasharray','4,2');
+    an.appendChild(tube);
+    addLabel(lb,ns,320,250,tx('Tube pollinique','أنبوب لقاحي'),'#c62828');
+    addCircle(an,ns,288,278,8,'#c62828');
+    addLabel(lb,ns,320,280,tx('Ovule','بويضة'),'#c62828');
+  }
+  if(step===4){
+    addCheckMark(an,ns,290,165);
+    addLabel(lb,ns,290,148,tx('Autopollinisation ✓','تلقيح ذاتي ✓'),'#2d6a4f');
+    addLabel(lb,ns,290,320,tx('Sans vent ni insecte !','بدون ريح أو حشرة!'),'#f57c00');
+  }
+}
+
+// ═══════════════════════════════════════════
+// SVG HELPERS
+// ═══════════════════════════════════════════
+function mkEl(ns,tag,attrs){
+  const el=document.createElementNS(ns,tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  return el;
+}
+function drawFlower(g,ns,cx,cy,color,petals,lbl_fr,lbl_ar,withStigmate){
+  // Stem
+  g.appendChild(mkEl(ns,'line',{x1:cx,y1:cy,x2:cx,y2:cy+45,stroke:'#388e3c','stroke-width':'3','stroke-linecap':'round'}));
+  // Leaves
+  g.appendChild(mkEl(ns,'ellipse',{cx:cx-16,cy:cy+25,rx:'14',ry:'7',fill:'#4caf50',transform:`rotate(-30,${cx-16},${cy+25})`}));
+  // Petals
+  for(let i=0;i<petals;i++){
+    const a=(i*360/petals-90)*Math.PI/180;
+    const px=cx+38*Math.cos(a),py=cy+38*Math.sin(a);
+    g.appendChild(mkEl(ns,'ellipse',{cx:px,cy:py,rx:'14',ry:'20',fill:color,opacity:'.85',
+      transform:`rotate(${i*360/petals},${px},${py})`}));
+  }
+  // Center disc
+  g.appendChild(mkEl(ns,'circle',{cx,cy,r:'16',fill:'#ffd54f'}));
+  // Anthers (orange dots on rim)
+  for(let i=0;i<5;i++){
+    const a=(i*72-90)*Math.PI/180;
+    g.appendChild(mkEl(ns,'circle',{cx:cx+13*Math.cos(a),cy:cy+13*Math.sin(a),r:'4',fill:'#f57c00'}));
+  }
+  // Stigmate (center top)
+  if(withStigmate){
+    g.appendChild(mkEl(ns,'circle',{cx,cy:cy-7,r:'5',fill:'#c62828',opacity:'.9'}));
+  }
+  // Label
+  const lbl=lbl_fr||lbl_ar ? (L.cur==='ar'?lbl_ar:lbl_fr) : '';
+  if(lbl){
+    const t=document.createElementNS(ns,'text');
+    t.setAttribute('x',cx);t.setAttribute('y',cy+70);
+    t.setAttribute('text-anchor','middle');t.setAttribute('font-size','11');
+    t.setAttribute('fill','#555');t.setAttribute('font-weight','700');
+    t.textContent=lbl;g.appendChild(t);
+  }
+}
+function drawFlowerAnemo(g,ns,cx,cy,lbl_fr,lbl_ar){
+  // Grass/wheat style
+  g.appendChild(mkEl(ns,'line',{x1:cx,y1:cy,x2:cx,y2:cy+30,stroke:'#6a994e','stroke-width':'3'}));
+  // Hanging anthers
+  for(let i=0;i<4;i++){
+    const ox=(i-1.5)*12;
+    g.appendChild(mkEl(ns,'line',{x1:cx+ox,y1:cy-10,x2:cx+ox,y2:cy+10,stroke:'#6a994e','stroke-width':'2'}));
+    g.appendChild(mkEl(ns,'ellipse',{cx:cx+ox,cy:cy+12,rx:'5',ry:'9',fill:'#a5c261'}));
+  }
+  // Feathery stigmate
+  g.appendChild(mkEl(ns,'line',{x1:cx,y1:cy-10,x2:cx-12,y2:cy-28,stroke:'#e0c040','stroke-width':'2','stroke-linecap':'round'}));
+  g.appendChild(mkEl(ns,'line',{x1:cx,y1:cy-10,x2:cx+12,y2:cy-28,stroke:'#e0c040','stroke-width':'2','stroke-linecap':'round'}));
+  g.appendChild(mkEl(ns,'line',{x1:cx,y1:cy-10,x2:cx,y2:cy-32,stroke:'#e0c040','stroke-width':'2','stroke-linecap':'round'}));
+  const t=document.createElementNS(ns,'text');
+  t.setAttribute('x',cx);t.setAttribute('y',cy+50);
+  t.setAttribute('text-anchor','middle');t.setAttribute('font-size','11');
+  t.setAttribute('fill','#555');t.setAttribute('font-weight','700');
+  t.textContent=L.cur==='ar'?lbl_ar:lbl_fr;g.appendChild(t);
+}
+function drawBee(g,ns,x,y,rotate,withPollen){
+  const grp=document.createElementNS(ns,'g');
+  grp.setAttribute('transform',`translate(${x},${y}) rotate(${rotate})`);
+  // Body
+  grp.appendChild(mkEl(ns,'ellipse',{cx:'0',cy:'0',rx:'14',ry:'9',fill:'#ffd54f',stroke:'#333','stroke-width':'.8'}));
+  // Stripes
+  grp.appendChild(mkEl(ns,'line',{x1:'-5',y1:'-9',x2:'-5',y2:'9',stroke:'#333','stroke-width':'1.5'}));
+  grp.appendChild(mkEl(ns,'line',{x1:'3',y1:'-9',x2:'3',y2:'9',stroke:'#333','stroke-width':'1.5'}));
+  // Head
+  grp.appendChild(mkEl(ns,'circle',{cx:'15',cy:'0',r:'7',fill:'#ffd54f',stroke:'#333','stroke-width':'.8'}));
+  // Wings
+  grp.appendChild(mkEl(ns,'ellipse',{cx:'0',cy:'-12',rx:'10',ry:'6',fill:'#e0f7fa',opacity:'.7'}));
+  grp.appendChild(mkEl(ns,'ellipse',{cx:'6',cy:'-12',rx:'10',ry:'6',fill:'#e0f7fa',opacity:'.7'}));
+  if(withPollen){
+    grp.appendChild(mkEl(ns,'circle',{cx:'-8',cy:'5',r:'4',fill:'#ffa000',opacity:'.85'}));
+    grp.appendChild(mkEl(ns,'circle',{cx:'5',cy:'-5',r:'3',fill:'#ffa000',opacity:'.85'}));
+  }
+  g.appendChild(grp);
+  return grp;
+}
+function addPollenGrain(g,ns,x,y,color,r){
+  const c=mkEl(ns,'circle',{cx:x,cy:y,r:r||4,fill:color,opacity:'.9'});
+  g.appendChild(c);return c;
+}
+function addPollenDots(g,ns,x,y){
+  for(let i=0;i<6;i++){
+    const px=x+Math.cos(i*60*Math.PI/180)*20;
+    const py=y+Math.sin(i*60*Math.PI/180)*20;
+    g.appendChild(mkEl(ns,'circle',{cx:px,cy:py,r:'3',fill:'#ffa000',opacity:'.8'}));
+  }
+}
+function addNectar(g,ns,x,y){
+  for(let i=0;i<5;i++){
+    g.appendChild(mkEl(ns,'ellipse',{cx:x-15+i*8,cy:y-5,rx:'3',ry:'5',fill:'#ffd54f',opacity:'.7'}));
+  }
+}
+function addPerfume(g,ns,x,y){
+  for(let i=0;i<4;i++){
+    const t=document.createElementNS(ns,'text');
+    t.setAttribute('x',x-30+i*16);t.setAttribute('y',y-i*8);
+    t.setAttribute('font-size','14');t.setAttribute('opacity','.5');
+    t.setAttribute('fill','#ab47bc');t.textContent='~';
+    g.appendChild(t);
+  }
+}
+function addWindArrow(g,ns,x,y,delay){
+  const arr=mkEl(ns,'line',{x1:x,y1:y,x2:x+200,y2:y,stroke:'#1565c0','stroke-width':'1.5',
+    opacity:'.4','stroke-dasharray':'8,4','marker-end':'url(#windArr)'});
+  // Add marker if not exists
+  const svg=document.getElementById('scene-svg');
+  if(!svg.querySelector('#windArr')){
+    const defs=svg.querySelector('defs');
+    const mkr=document.createElementNS(ns,'marker');
+    mkr.setAttribute('id','windArr');mkr.setAttribute('markerWidth','6');mkr.setAttribute('markerHeight','6');
+    mkr.setAttribute('refX','5');mkr.setAttribute('refY','3');mkr.setAttribute('orient','auto');
+    const mp=document.createElementNS(ns,'path');mp.setAttribute('d','M0,0 L6,3 L0,6Z');mp.setAttribute('fill','#1565c0');
+    mkr.appendChild(mp);defs.appendChild(mkr);
+  }
+  arr.style.animation=`windBlow 1.5s ${delay}s ease-in infinite`;
+  g.appendChild(arr);
+}
+function addPollenOnStigmate(g,ns,x,y){
+  for(let i=0;i<5;i++){
+    g.appendChild(mkEl(ns,'circle',{cx:x-4+i*2,cy:y+Math.random()*4,r:'3',fill:'#ffd54f',opacity:'.9'}));
+  }
+  g.appendChild(mkEl(ns,'circle',{cx:x,cy:y-4,r:'6',fill:'#c62828',opacity:'.5'}));
+}
+function addCheckMark(g,ns,x,y){
+  const c=mkEl(ns,'circle',{cx:x,cy:y,r:'16',fill:'#2d6a4f'});
+  const t=document.createElementNS(ns,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y+5);
+  t.setAttribute('text-anchor','middle');t.setAttribute('font-size','18');t.setAttribute('fill','white');
+  t.textContent='✓';
+  g.appendChild(c);g.appendChild(t);
+}
+function addLabel(g,ns,x,y,text,color){
+  const bg=mkEl(ns,'rect',{x:x-2,y:y-13,width:text.length*7,height:'16',rx:'4',fill:'white',opacity:'.75'});
+  const t=document.createElementNS(ns,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y);
+  t.setAttribute('font-size','11');t.setAttribute('fill',color||'#333');
+  t.setAttribute('font-weight','700');
+  t.textContent=text;
+  g.appendChild(bg);g.appendChild(t);
+}
+function addArrow(g,ns,x1,y1,x2,y2,color){
+  g.appendChild(mkEl(ns,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':'1.5',
+    opacity:'.5','stroke-dasharray':'6,3'}));
+}
+function addCircle(g,ns,cx,cy,r,fill){
+  g.appendChild(mkEl(ns,'circle',{cx,cy,r,fill,opacity:'.8'}));
+}
+
+// ═══════════════════════════════════════════
+// STEP DOTS
+// ═══════════════════════════════════════════
+function renderStepDots(){
+  const n=TYPES[currentType].steps.length;
+  const dots=document.getElementById('step-dots');
+  dots.innerHTML='';
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.className='sdot'+(i<currentStep?' done':i===currentStep?' active':'');
+    dots.appendChild(d);
+  }
+}
+
+// ═══════════════════════════════════════════
+// INFO PANEL
+// ═══════════════════════════════════════════
+function renderInfoPanel(){
+  const data=TYPES[currentType];
+  document.getElementById('panel-icon').textContent=data.icon;
+  document.getElementById('panel-title').textContent=tx(data.name_fr,data.name_ar);
+  const container=document.getElementById('info-steps');
+  container.innerHTML='';
+  data.info.forEach((it,i)=>{
+    const div=document.createElement('div');
+    div.className='info-step'+(i===(currentStep<data.info.length?currentStep:data.info.length-1)?' active':'');
+    div.onclick=()=>{currentStep=i;update();};
+    let tags=(L.cur==='ar'?it.tags_ar:it.tags_fr).map(t=>`<span class="badge">${t}</span>`).join('');
+    div.innerHTML=`<h4>${tx(it.h_fr,it.h_ar)}</h4><p>${tx(it.p_fr,it.p_ar)}</p><div style="margin-top:6px">${tags}</div>`;
+    container.appendChild(div);
+  });
+  document.getElementById('key-title').textContent=tx('🔑 À retenir','🔑 للتذكر');
+  document.getElementById('key-content').innerHTML=tx(data.key_fr,data.key_ar);
+}
+
+// ═══════════════════════════════════════════
+// COMPARISON TABLE
+// ═══════════════════════════════════════════
+function renderCmpTable(){
+  const rows=L.cur==='ar'?CMP_DATA_AR:CMP_DATA_FR;
+  const body=document.getElementById('cmp-body');
+  body.innerHTML='';
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=r.map(c=>`<td>${c}</td>`).join('');
+    if(i%2===0) tr.style.background='#f9fdf9';
+    body.appendChild(tr);
+  });
+  document.getElementById('cmp-title').textContent=tx('📊 Comparaison des types de pollinisation','📊 مقارنة أنواع التلقيح');
+  document.getElementById('th1').textContent=tx('Type','النوع');
+  document.getElementById('th2').textContent=tx('Vecteur','الناقل');
+  document.getElementById('th3').textContent=tx('Fleur adaptée','الزهرة المتكيّفة');
+  document.getElementById('th4').textContent=tx('Exemple','مثال');
+  document.getElementById('th5').textContent=tx('Avantage','الميزة');
+}
+
+// ═══════════════════════════════════════════
+// CAPTION
+// ═══════════════════════════════════════════
+function updateCaption(){
+  const steps=TYPES[currentType].steps;
+  const idx=Math.min(currentStep,steps.length-1);
+  if(!started){
+    document.getElementById('step-caption').textContent=
+      tx('Cliquez sur "▶ Démarrer" pour lancer la simulation.','انقر على "▶ ابدأ" لبدء المحاكاة.');
+  } else {
+    document.getElementById('step-caption').textContent=
+      currentStep>=steps.length
+        ? tx('✅ Pollinisation terminée ! Consultez le tableau récapitulatif.',
+             '✅ انتهى التلقيح! راجع الجدول التلخيصي.')
+        : tx(steps[idx].fr, steps[idx].ar);
+  }
+}
+
+// ═══════════════════════════════════════════
+// INFO PANEL — affiche intro ou étapes selon started
+// ═══════════════════════════════════════════
+function renderInfoPanel(){
+  const data=TYPES[currentType];
+  document.getElementById('panel-icon').textContent=data.icon;
+  document.getElementById('panel-title').textContent=tx(data.name_fr,data.name_ar);
+  const container=document.getElementById('info-steps');
+  container.innerHTML='';
+
+  if(!started){
+    // Intro message — pas encore de fiches
+    const intro=document.createElement('div');
+    intro.style.cssText='padding:16px 8px;text-align:center;color:#888;font-size:13px;line-height:1.7;';
+    intro.innerHTML=`<div style="font-size:38px;margin-bottom:10px">${data.icon}</div>
+      <div style="font-weight:700;color:var(--green-dark);font-size:14px;margin-bottom:8px">
+        ${tx(data.name_fr,data.name_ar)}</div>
+      <div style="font-size:12px;color:#666">
+        ${tx('Cliquez sur <b>▶ Démarrer</b> pour suivre les étapes de la pollinisation une par une.',
+             'انقر على <b>▶ ابدأ</b> لمتابعة خطوات التلقيح واحدة تلو الأخرى.')}
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        ${TYPES[currentType].steps.map((_,i)=>`<div style="width:28px;height:28px;border-radius:50%;
+          background:var(--green-pale);border:2px solid var(--green-light);
+          display:flex;align-items:center;justify-content:center;
+          font-size:11px;font-weight:700;color:var(--green-mid)">${i+1}</div>`).join('')}
+      </div>`;
+    container.appendChild(intro);
+    // Hide key box until started
+    document.getElementById('key-box').style.display='none';
+    return;
+  }
+
+  // Started: show info cards progressively
+  document.getElementById('key-box').style.display='block';
+  const visibleCount=Math.min(currentStep, data.info.length);
+  for(let i=0;i<visibleCount;i++){
+    const it=data.info[i];
+    const div=document.createElement('div');
+    const isActive=(i===visibleCount-1);
+    div.className='info-step'+(isActive?' active':'');
+    div.style.animation=isActive?'fadeInUp .35s ease':'none';
+    div.onclick=()=>{};
+    let tags=(L.cur==='ar'?it.tags_ar:it.tags_fr).map(t=>`<span class="badge">${t}</span>`).join('');
+    div.innerHTML=`<h4>${tx(it.h_fr,it.h_ar)}</h4><p>${tx(it.p_fr,it.p_ar)}</p><div style="margin-top:6px">${tags}</div>`;
+    container.appendChild(div);
+  }
+  if(visibleCount===0){
+    const hint=document.createElement('div');
+    hint.style.cssText='padding:10px 8px;color:#aaa;font-size:12px;font-style:italic;text-align:center';
+    hint.textContent=tx('Continuez les étapes…','تابع الخطوات…');
+    container.appendChild(hint);
+  }
+  document.getElementById('key-title').textContent=tx('🔑 À retenir','🔑 للتذكر');
+  document.getElementById('key-content').innerHTML=tx(data.key_fr,data.key_ar);
+}
+
+// ═══════════════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════════════
+function updateControls(){
+  const max=TYPES[currentType].steps.length;
+  const btnNext=document.getElementById('btn-next');
+  const btnPrev=document.getElementById('btn-prev');
+  // Bouton Précédent inutile en mode auto — caché
+  btnPrev.style.display='none';
+  if(!started){
+    document.getElementById('lbl-next').textContent=tx('▶  Démarrer','▶  ابدأ');
+    btnNext.disabled=false;
+    btnNext.style.background='var(--green-mid)';
+  } else if(currentStep<max){
+    document.getElementById('lbl-next').textContent=tx('En cours…','جارٍ…');
+    btnNext.disabled=true;
+    btnNext.style.background='#aaa';
+  } else {
+    document.getElementById('lbl-next').textContent=tx('Terminé ✓','انتهى ✓');
+    btnNext.disabled=true;
+    btnNext.style.background='#2dc653';
+  }
+}
+
+// ═══════════════════════════════════════════
+// STEP DOTS — vides avant démarrage
+// ═══════════════════════════════════════════
+function renderStepDots(){
+  const n=TYPES[currentType].steps.length;
+  const dots=document.getElementById('step-dots');
+  dots.innerHTML='';
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    if(!started){ d.className='sdot'; }
+    else { d.className='sdot'+(i<currentStep-1?' done':i===currentStep-1?' active':''); }
+    dots.appendChild(d);
+  }
+}
+
+// ═══════════════════════════════════════════
+// MAIN UPDATE
+// ═══════════════════════════════════════════
+function update(){
+  const sceneStep = !started ? -1 : currentStep-1;
+  drawScene(currentType, sceneStep);
+  renderStepDots();
+  renderInfoPanel();
+  updateCaption();
+  updateControls();
+}
+
+const STEP_DELAY = 2200; // ms entre chaque étape
+
+function nextStep(){
+  if(started) return; // déjà en cours
+  startAutoPlay();
+}
+function prevStep(){ /* désactivé en mode auto */ }
+
+function startAutoPlay(){
+  started=true;
+  currentStep=0;
+  update();
+  playNextStep();
+}
+
+function playNextStep(){
+  const max=TYPES[currentType].steps.length;
+  if(currentStep>=max){
+    // Fin de l'animation
+    document.getElementById('btn-next').disabled=true;
+    document.getElementById('lbl-next').textContent=tx('Terminé ✓','انتهى ✓');
+    return;
+  }
+  currentStep++;
+  update();
+  animTimer=setTimeout(playNextStep, STEP_DELAY);
+}
+
+function resetAnim(){
+  if(animTimer){ clearTimeout(animTimer); animTimer=null; }
+  currentStep=0; started=false; update();
+}
+
+function selectType(t){
+  if(animTimer){clearTimeout(animTimer);animTimer=null;}
+  currentType=t; currentStep=0; started=false;
+  document.getElementById('tab-ento').classList.toggle('active',t==='entomo');
+  document.getElementById('tab-anemo').classList.toggle('active',t==='anemo');
+  document.getElementById('tab-auto').classList.toggle('active',t==='auto');
+  update();
+}
+
+// ═══════════════════════════════════════════
+// LANG
+// ═══════════════════════════════════════════
+function setLang(l){
+  L.cur=l;
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+  document.documentElement.lang=l;
+  document.body.style.direction=l==='ar'?'rtl':'ltr';
+  document.getElementById('card-title').textContent=
+    tx('Module 3 — La Pollinisation','الوحدة 3 — التلقيح');
+  document.getElementById('lbl-ento').textContent=tx('Entomophile (insectes)','حشري (حشرات)');
+  document.getElementById('lbl-anemo').textContent=tx('Anémophile (vent)','هوائي (ريح)');
+  document.getElementById('lbl-auto').textContent=tx('Autopollinisation','تلقيح ذاتي');
+  renderCmpTable();
+  update();
+}
+function tx(fr,ar){return L.cur==='ar'?ar:fr;}
+
+// INIT
+window.onload=()=>{renderCmpTable();update();};
+</script>
+</body>
+</html>

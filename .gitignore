@@ -1,0 +1,9 @@
+node_modules/
+package.json
+package-lock.json
+_crop_exp1.js
+_*.png
+*.BACKUP.html
+.claude/
+.DS_Store
+Thumbs.db

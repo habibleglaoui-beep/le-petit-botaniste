@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 — Formation de la graine & du fruit | Le Petit Botaniste</title>
+<meta name="description" content="Module 5 : après la double fécondation, l'ovule fécondé devient la graine et l'ovaire devient le fruit. Simulation animée. Le Petit Botaniste, SVT TC Scientifique Maroc.">
+<meta name="keywords" content="graine, fruit, ovule, ovaire, embryon, albumen, tégument, SVT, TC Scientifique, Maroc">
+<meta property="og:title" content="Module 5 — Formation de la graine & du fruit | Le Petit Botaniste">
+<meta property="og:description" content="De l'ovule fécondé à la graine, et de l'ovaire au fruit — simulation animée.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://le-petit-botaniste.github.io/module5-graine-fruit.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{--bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C98A12;--bpb-dew:#F0F7F3;--bpb-border:#D9EBE0;--bpb-radius-card:14px;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bpb-dew);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#222;}
+.page-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 44px;}
+.mod-card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:24px 26px;margin-bottom:20px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.mod-badge{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--bpb-chloro);text-transform:uppercase;}
+.mod-title{font-size:28px;font-weight:800;color:var(--bpb-forest);margin:6px 0;}
+.mod-sub{font-size:14.5px;color:#555;line-height:1.6;margin:0;}
+.card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.sec-title{font-size:18px;font-weight:700;color:var(--bpb-forest);display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.sec-title::before{content:"";width:5px;height:20px;background:var(--bpb-pollen);border-radius:3px;}
+.sec-sub{font-size:13px;color:#777;margin-bottom:18px;}
+
+.transfo{display:grid;grid-template-columns:1fr 48px 1fr;gap:10px;align-items:center;margin:10px 0 4px;}
+@media(max-width:560px){.transfo{grid-template-columns:1fr 30px 1fr;}}
+.tbox{position:relative;background:#f7faf8;border:1px solid var(--bpb-border);border-radius:12px;height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.tbox svg,.tbox img{max-width:100%;max-height:100%;display:block;}
+.tbox .after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;}
+.tbox .after img{width:100%;height:100%;object-fit:contain;}
+.arrow{font-size:26px;color:var(--bpb-chloro);text-align:center;}
+.tlabel{text-align:center;font-size:13px;font-weight:700;color:var(--bpb-forest);margin-top:6px;}
+.tlabel .sub{display:block;font-size:11px;font-weight:500;color:#888;}
+
+.play.run .after{animation:fadeIn 1.4s ease forwards;}
+@keyframes fadeIn{to{opacity:1;}}
+#row2.after-delay .after{animation-delay:1.4s;}
+
+.sim-btn{margin-top:18px;background:var(--bpb-chloro);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;padding:11px 22px;cursor:pointer;transition:background .15s,transform .15s;display:inline-flex;align-items:center;gap:8px;}
+.sim-btn:hover{background:var(--bpb-forest);transform:translateY(-1px);}
+.bilan{font-size:14px;line-height:1.8;color:#444;margin:0;}
+.bilan b{color:var(--bpb-forest);}
+.eq{background:var(--bpb-pollen);color:var(--bpb-forest);font-weight:700;border-radius:8px;padding:2px 8px;font-size:13px;white-space:nowrap;}
+
+[dir="rtl"] .bpb-nav{flex-direction:row-reverse;}
+[dir="rtl"] .sec-title::before{order:1;}
+[dir="rtl"] .arrow{transform:scaleX(-1);}
+[dir="rtl"]{text-align:right;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="index.html">🏠</a>
+    <a class="bpb-nav-pill" href="module1-dissection-florale.html">🌸 M1</a>
+    <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html">🔬 M2</a>
+    <a class="bpb-nav-pill" href="module3-pollinisation.html">🦋 M3</a>
+    <a class="bpb-nav-pill" href="module4-double-fecondation.html">🌱 M4</a>
+    <a class="bpb-nav-pill active" href="module5-graine-fruit.html">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <div class="mod-card">
+    <div class="mod-badge" id="lbl-badge">Module 05 · Biologie végétale</div>
+    <div class="mod-title" id="lbl-title">Formation de la graine & du fruit</div>
+    <div class="mod-sub" id="lbl-sub">Après la double fécondation : l'ovule fécondé se transforme en graine, et l'ovaire en fruit.</div>
+  </div>
+
+  <div class="card" id="stage">
+    <div class="sec-title" id="sim-title">Simulation — De la fleur fécondée au fruit</div>
+    <div class="sec-sub" id="sim-sub">Lance la simulation pour observer les deux transformations simultanées.</div>
+
+    <!-- RANGÉE 1 : OVULE → GRAINE (schéma SVG) -->
+    <div class="transfo" id="row1">
+      <div>
+        <div class="tbox">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Ovule fécondé">
+            <ellipse cx="100" cy="100" rx="70" ry="88" fill="#3f9d4e"/>
+            <ellipse cx="100" cy="100" rx="56" ry="74" fill="#bcd9f5"/>
+            <circle cx="100" cy="80" r="16" fill="#caa11e"/><text x="100" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3n</text>
+            <circle cx="100" cy="128" r="18" fill="#e25a2b"/><text x="100" y="133" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2n</text>
+          </svg>
+        </div>
+        <div class="tlabel" id="t1a">Ovule fécondé <span class="sub">zygote (2n) + albumen (3n)</span></div>
+      </div>
+      <div class="arrow">➜</div>
+      <div>
+        <div class="tbox">
+          <div class="after">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Graine">
+              <ellipse cx="100" cy="100" rx="74" ry="92" fill="#7a4a23"/>
+              <ellipse cx="100" cy="100" rx="62" ry="80" fill="#e9d9a8"/>
+              <path d="M100 60 q-18 18 -10 50 q4 16 10 24 q6 -8 10 -24 q8 -32 -10 -50 z" fill="#5aa469"/>
+              <circle cx="100" cy="135" r="9" fill="#3f7a4c"/>
+            </svg>
+          </div>
+        </div>
+        <div class="tlabel" id="t1b">Graine <span class="sub">tégument + embryon + albumen</span></div>
+      </div>
+    </div>
+
+    <!-- RANGÉE 2 : OVAIRE → FRUIT (images réelles) -->
+    <div class="transfo" id="row2">
+      <div>
+        <div class="tbox"><img src="exp-fleur-complete.png" alt="Ovaire dans la fleur"></div>
+        <div class="tlabel" id="t2a">Ovaire <span class="sub">paroi de l'ovaire</span></div>
+      </div>
+      <div class="arrow">➜</div>
+      <div>
+        <div class="tbox"><div class="after"><img src="exp-fruit.png" alt="Fruit"></div></div>
+        <div class="tlabel" id="t2b">Fruit <span class="sub">protège et disperse les graines</span></div>
+      </div>
+    </div>
+
+    <button class="sim-btn" onclick="playSim()"><span>▶</span> <span id="sim-btn-lbl">Lancer la simulation</span></button>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" id="bilan-title">Bilan</div>
+    <p class="bilan" id="bilan-text">Après la double fécondation, chaque <b>ovule fécondé</b> devient une <b>graine</b> (tégument protecteur + embryon issu du zygote + albumen de réserve), tandis que la <b>paroi de l'ovaire</b> se développe pour former le <b>fruit</b> qui protège les graines et favorise leur dispersion. <span class="eq">Ovule → Graine</span> &nbsp; <span class="eq">Ovaire → Fruit</span></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:var(--bpb-forest);padding:24px;margin-top:8px;">
+  <div style="max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;">
+        <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+      </div>
+      <span style="font-size:13px;color:rgba(255,255,255,.7)" id="footer-name">Le Petit Botaniste · TC Scientifique · Maroc</span>
+    </div>
+    <div style="display:flex;gap:20px;">
+      <a href="index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-home">Accueil</a>
+      <a href="module4-double-fecondation.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-prev">← Module 4</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let curLang='fr';
+function playSim(){
+  const st=document.getElementById('stage');
+  st.classList.remove('run'); void st.offsetWidth; st.classList.add('play','run');
+  document.getElementById('row2').classList.add('after-delay');
+}
+const TR={
+  fr:{'lbl-badge':'Module 05 · Biologie végétale','lbl-title':'Formation de la graine & du fruit',
+    'lbl-sub':"Après la double fécondation : l'ovule fécondé se transforme en graine, et l'ovaire en fruit.",
+    'sim-title':'Simulation — De la fleur fécondée au fruit','sim-sub':'Lance la simulation pour observer les deux transformations simultanées.',
+    'sim-btn-lbl':'Lancer la simulation','bilan-title':'Bilan',
+    't1a':'Ovule fécondé <span class="sub">zygote (2n) + albumen (3n)</span>',
+    't1b':'Graine <span class="sub">tégument + embryon + albumen</span>',
+    't2a':'Ovaire <span class="sub">paroi de l\'ovaire</span>','t2b':'Fruit <span class="sub">protège et disperse les graines</span>',
+    'footer-home':'Accueil','footer-prev':'← Module 4',
+    'bilan-text':'Après la double fécondation, chaque <b>ovule fécondé</b> devient une <b>graine</b> (tégument protecteur + embryon issu du zygote + albumen de réserve), tandis que la <b>paroi de l\'ovaire</b> se développe pour former le <b>fruit</b> qui protège les graines et favorise leur dispersion. <span class="eq">Ovule → Graine</span> &nbsp; <span class="eq">Ovaire → Fruit</span>'},
+  ar:{'lbl-badge':'الوحدة 05 · بيولوجيا النبات','lbl-title':'تكوّن البذرة والثمرة',
+    'lbl-sub':'بعد الإخصاب المضاعف: تتحول البويضة المخصبة إلى بذرة، والمبيض إلى ثمرة.',
+    'sim-title':'محاكاة — من الزهرة المُخصَبة إلى الثمرة','sim-sub':'شغّل المحاكاة لملاحظة التحولين معاً.',
+    'sim-btn-lbl':'تشغيل المحاكاة','bilan-title':'الحصيلة',
+    't1a':'البويضة المخصبة <span class="sub">اللاقحة (2n) + السويداء (3n)</span>',
+    't1b':'البذرة <span class="sub">غلاف + جنين + سويداء</span>',
+    't2a':'المبيض <span class="sub">جدار المبيض</span>','t2b':'الثمرة <span class="sub">تحمي البذور وتنشرها</span>',
+    'footer-home':'الرئيسية','footer-prev':'← الوحدة 4',
+    'bilan-text':'بعد الإخصاب المضاعف، تصبح كل <b>بويضة مخصبة</b> <b>بذرة</b> (غلاف واقٍ + جنين من اللاقحة + سويداء ادّخار)، بينما ينمو <b>جدار المبيض</b> ليُكوّن <b>الثمرة</b> التي تحمي البذور وتساعد على نشرها. <span class="eq">البويضة ← البذرة</span> &nbsp; <span class="eq">المبيض ← الثمرة</span>'}
+};
+function setLang(l){
+  curLang=l;const d=TR[l];
+  for(const k in d){const el=document.getElementById(k);if(el)el.innerHTML=d[k];}
+  document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+}
+</script>
+</body>
+</html>

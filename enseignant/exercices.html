@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercices & Évaluation | Espace enseignant — Le Petit Botaniste</title>
+<meta name="description" content="Créez des QCM, importez vos exercices (Google Forms, Doc, PDF), évaluez les réponses des élèves selon la docimologie et exportez les résultats en Excel.">
+<link rel="stylesheet" href="../brand.css">
+<style>
+:root{--bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-chloro-light:#EAF5EE;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C8920A;--bpb-dew:#F0F7F3;--bpb-border:#C0DEC9;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bpb-dew);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#222;}
+.page-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 50px;}
+.back-link{display:inline-block;font-size:13px;color:var(--bpb-chloro);text-decoration:none;margin-bottom:12px;font-weight:600;}
+.hero{background:linear-gradient(135deg,var(--bpb-forest),#15412a);border-radius:16px;padding:28px 30px;color:#fff;margin-bottom:20px;}
+.hero h1{font-size:24px;font-weight:800;margin:0 0 6px;}
+.hero p{font-size:14px;color:rgba(255,255,255,.82);margin:0;line-height:1.6;}
+.card{background:#fff;border:1px solid var(--bpb-border);border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(13,46,26,.08);}
+.sec-title{font-size:17px;font-weight:700;color:var(--bpb-forest);display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.sec-sub{font-size:13px;color:#777;margin-bottom:16px;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--bpb-border);border-radius:100px;padding:7px 13px;font-size:13px;cursor:pointer;user-select:none;background:#fff;transition:.15s;}
+.chip input{accent-color:var(--bpb-chloro);}
+.chip:hover{border-color:var(--bpb-chloro);}
+input,select{padding:10px 12px;border:1.5px solid var(--bpb-border);border-radius:9px;font-size:14px;font-family:inherit;}
+input:focus,select:focus{outline:none;border-color:var(--bpb-chloro);}
+.btn{background:var(--bpb-chloro);color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:600;padding:10px 20px;cursor:pointer;transition:.15s;}
+.btn:hover{background:var(--bpb-forest);transform:translateY(-1px);}
+.btn.ghost{background:transparent;color:var(--bpb-chloro);border:1.5px solid var(--bpb-border);}
+.btn.ghost:hover{background:var(--bpb-chloro-light);color:var(--bpb-forest);}
+.btn.pollen{background:var(--bpb-pollen);color:var(--bpb-forest);}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.tab{padding:9px 16px;border-radius:9px;border:1.5px solid var(--bpb-border);background:#fff;font-size:13.5px;font-weight:600;color:#555;cursor:pointer;}
+.tab.active{background:var(--bpb-forest);color:#fff;border-color:var(--bpb-forest);}
+.pane{display:none;} .pane.active{display:block;}
+.q{border:1px solid var(--bpb-border);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+.q .qt{font-weight:600;color:var(--bpb-forest);margin-bottom:10px;font-size:14px;}
+.q label{display:block;padding:8px 12px;border:1px solid var(--bpb-border);border-radius:8px;margin-bottom:6px;cursor:pointer;font-size:13.5px;transition:.12s;}
+.q label:hover{background:var(--bpb-chloro-light);}
+.q label.ok{border-color:var(--bpb-chloro);background:#e7f6ec;}
+.q label.no{border-color:#e74c3c;background:#fdecec;}
+.q label input{margin-right:8px;accent-color:var(--bpb-chloro);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:var(--bpb-forest);color:#fff;padding:9px 12px;text-align:left;font-weight:600;}
+td{padding:8px 12px;border-bottom:1px solid var(--bpb-border);}
+tr:nth-child(even) td{background:#f9fdf9;}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px;}
+.stat{background:var(--bpb-chloro-light);border-radius:12px;padding:14px;text-align:center;}
+.stat b{font-size:26px;color:var(--bpb-forest);display:block;}
+.stat span{font-size:12px;color:var(--bpb-chloro);font-weight:600;}
+.ext-item{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--bpb-border);border-radius:9px;padding:10px 14px;margin-bottom:8px;font-size:13.5px;}
+.ext-item a{color:var(--bpb-chloro);text-decoration:none;font-weight:600;}
+.muted{font-size:12px;color:#999;}
+.facile{color:#1b8a4e;font-weight:700;}.moyen{color:#C8920A;font-weight:700;}.difficile{color:#c0392b;font-weight:700;}
+.empty{font-size:13px;color:#999;text-align:center;padding:20px;}
+</style>
+</head>
+<body>
+
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="../index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="../logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;"></div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="../index.html">🏠</a>
+    <a class="bpb-nav-pill" href="index.html">👩‍🏫 Enseignant</a>
+  </nav>
+</header>
+
+<div class="page-wrap">
+  <a class="back-link" href="index.html">← Espace enseignant</a>
+  <div class="hero">
+    <h1>🧪 Exercices & Évaluation</h1>
+    <p>Créez des QCM, importez vos propres exercices, évaluez les réponses des élèves selon la <b>docimologie</b> et exportez les résultats en Excel.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="tab('create',this)">1 · Créer / Générer</button>
+    <button class="tab" onclick="tab('pass',this)">2 · Passer le QCM</button>
+    <button class="tab" onclick="tab('dash',this)">3 · Tableau de bord (docimologie)</button>
+  </div>
+
+  <!-- 1. CRÉER -->
+  <div class="pane active" id="pane-create">
+    <div class="card">
+      <div class="sec-title">⚙️ Générateur de QCM</div>
+      <div class="sec-sub">Choisissez les modules et le nombre de questions ; le QCM est généré depuis notre banque pédagogique.</div>
+      <div class="row" id="mod-chips" style="margin-bottom:14px;"></div>
+      <div class="row">
+        <label class="muted">Nombre de questions :
+          <select id="nbq"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+        </label>
+        <button class="btn" onclick="generate()">✨ Générer le QCM</button>
+        <span id="gen-msg" class="muted"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title">🔗 Importer un exercice externe</div>
+      <div class="sec-sub">Ajoutez un exercice depuis une source externe (Google Forms, Google Doc, PDF…).</div>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="ext-title" placeholder="Titre de l'exercice" style="flex:1;min-width:180px;">
+        <select id="ext-type"><option>Google Forms</option><option>Google Doc</option><option>PDF</option><option>Autre</option></select>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="ext-url" placeholder="https://… (lien vers l'exercice)" style="flex:1;min-width:220px;">
+        <button class="btn ghost" onclick="addExt()">+ Ajouter</button>
+      </div>
+      <div id="ext-list"></div>
+    </div>
+  </div>
+
+  <!-- 2. PASSER -->
+  <div class="pane" id="pane-pass">
+    <div class="card">
+      <div class="sec-title">📝 Passer le QCM</div>
+      <div class="sec-sub" id="pass-sub">Générez d'abord un QCM dans l'onglet « Créer ». L'élève répond, la correction est automatique.</div>
+      <div class="row" style="margin-bottom:14px;">
+        <input id="student" placeholder="Nom de l'élève" style="flex:1;min-width:200px;">
+      </div>
+      <div id="qcm-area"></div>
+      <div class="row" id="pass-actions" style="display:none;margin-top:10px;">
+        <button class="btn" onclick="submitQcm()">✓ Soumettre & corriger</button>
+        <span id="score-msg" style="font-weight:700;"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DASHBOARD -->
+  <div class="pane" id="pane-dash">
+    <div class="card">
+      <div class="sec-title">📊 Tableau de bord — Docimologie</div>
+      <div class="sec-sub">Évaluation des réponses des élèves selon les indicateurs de la docimologie (science de l'évaluation).</div>
+      <div class="stat-row" id="stats"></div>
+      <h4 style="margin:6px 0 8px;color:var(--bpb-forest)">Résultats des élèves</h4>
+      <div style="overflow-x:auto"><table id="attempts-table"><thead><tr><th>Élève</th><th>Date</th><th>Score</th><th>Note /20</th><th>Réussite</th></tr></thead><tbody id="attempts-body"></tbody></table></div>
+      <div id="attempts-empty" class="empty">Aucune passation pour l'instant. Faites passer le QCM (onglet 2).</div>
+
+      <h4 style="margin:20px 0 8px;color:var(--bpb-forest)">Indice de facilité par question (docimologie)</h4>
+      <div class="muted" style="margin-bottom:8px;">Indice de facilité p = proportion d'élèves ayant trouvé la bonne réponse. <span class="facile">Facile</span> (p&gt;0,80) · <span class="moyen">Moyen</span> (0,40–0,80) · <span class="difficile">Difficile</span> (p&lt;0,40)</div>
+      <div style="overflow-x:auto"><table id="item-table"><thead><tr><th>Question</th><th>Réussite (p)</th><th>Difficulté</th></tr></thead><tbody id="item-body"></tbody></table></div>
+      <div id="item-empty" class="empty">—</div>
+
+      <div class="row" style="margin-top:18px;">
+        <button class="btn pollen" onclick="exportExcel()">⬇ Exporter les résultats en Excel</button>
+        <button class="btn ghost" onclick="resetData()">🗑 Réinitialiser les données</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--bpb-forest);padding:20px;text-align:center;">
+  <span style="font-size:12px;color:rgba(255,255,255,.6)">Le Petit Botaniste · Espace enseignant · TC Scientifique · Maroc</span>
+</footer>
+
+<script>
+/* ── BANQUE DE QCM (par module) ── */
+const BANK=[
+ {m:'M1',q:"Combien de pétales possède la fleur d'Hibiscus ?",o:["5","3","10"],a:0},
+ {m:'M1',q:"L'organe reproducteur femelle de la fleur est :",o:["Le pistil","L'étamine","Le pétale"],a:0},
+ {m:'M1',q:"Le calice est formé de :",o:["Sépales","Pétales","Étamines"],a:0},
+ {m:'M2',q:"L'étamine est formée de :",o:["Anthère + filet","Stigmate + style","Sépale + pétale"],a:0},
+ {m:'M2',q:"Le pollen est produit par :",o:["L'anthère","L'ovaire","Le stigmate"],a:0},
+ {m:'M2',q:"L'ovaire renferme :",o:["Les ovules","Le pollen","Le nectar"],a:0},
+ {m:'M3',q:"La pollinisation est le transport du pollen vers :",o:["Le stigmate","La racine","La feuille"],a:0},
+ {m:'M3',q:"Une fleur enfermée dans un sac ne donne pas de fruit car :",o:["Pas de pollinisation","Trop d'eau","Pas de lumière"],a:0},
+ {m:'M3',q:"Sans étamines, après pollinisation la fleur :",o:["Fane","Devient un fruit","Double de taille"],a:0},
+ {m:'M4',q:"Le tube pollinique pénètre dans l'ovule par :",o:["Le micropyle","Le stigmate","Le style"],a:0},
+ {m:'M4',q:"La double fécondation produit :",o:["Zygote (2n) + albumen (3n)","Deux zygotes","Un seul gamète"],a:0},
+ {m:'M4',q:"Le zygote (2n) donnera :",o:["L'embryon","L'albumen","Le tégument"],a:0},
+ {m:'M5',q:"L'ovule fécondé devient :",o:["La graine","Le fruit","Le pétale"],a:0},
+ {m:'M5',q:"L'ovaire se transforme en :",o:["Fruit","Graine","Racine"],a:0},
+ {m:'M5',q:"L'albumen (3n) sert de :",o:["Réserve nutritive","Protection externe","Organe mâle"],a:0}
+];
+const MODS=[['M1','Dissection florale'],['M2','Appareil reproducteur'],['M3','Pollinisation'],['M4','Double fécondation'],['M5','Graine & fruit']];
+let currentQcm=[];
+const LS={get:k=>JSON.parse(localStorage.getItem(k)||'[]'),set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+
+function tab(id,el){document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('pane-'+id).classList.add('active');el.classList.add('active');if(id==='dash')renderDash();}
+
+/* modules chips */
+document.getElementById('mod-chips').innerHTML=MODS.map(m=>`<label class="chip"><input type="checkbox" value="${m[0]}" checked> ${m[0]} · ${m[1]}</label>`).join('');
+
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
+function generate(){
+  const mods=[...document.querySelectorAll('#mod-chips input:checked')].map(c=>c.value);
+  const n=parseInt(document.getElementById('nbq').value);
+  let pool=BANK.filter(q=>mods.includes(q.m));
+  if(!pool.length){document.getElementById('gen-msg').textContent='⚠️ Sélectionnez au moins un module.';return;}
+  currentQcm=shuffle(pool).slice(0,n).map(q=>{
+    // mélange des options en gardant l'index correct
+    const opts=q.o.map((t,i)=>({t,ok:i===q.a}));const so=shuffle(opts);
+    return {m:q.m,q:q.q,opts:so,a:so.findIndex(o=>o.ok)};
+  });
+  document.getElementById('gen-msg').innerHTML='✓ QCM généré ('+currentQcm.length+' questions). Allez à l\'onglet « Passer le QCM ».';
+  renderQcm();
+}
+function renderQcm(){
+  const area=document.getElementById('qcm-area');
+  if(!currentQcm.length){area.innerHTML='';document.getElementById('pass-actions').style.display='none';return;}
+  area.innerHTML=currentQcm.map((q,qi)=>`<div class="q"><div class="qt">${qi+1}. [${q.m}] ${q.q}</div>${q.opts.map((o,oi)=>`<label data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}"> ${o.t}</label>`).join('')}</div>`).join('');
+  document.getElementById('pass-actions').style.display='flex';
+  document.getElementById('score-msg').textContent='';
+}
+function submitQcm(){
+  const name=document.getElementById('student').value.trim()||'Élève';
+  let correct=0;const perItem=[];
+  currentQcm.forEach((q,qi)=>{
+    const sel=document.querySelector('input[name=q'+qi+']:checked');
+    const chosen=sel?parseInt(sel.value):-1;const ok=chosen===q.a;
+    if(ok)correct++;perItem.push(ok?1:0);
+    // feedback visuel
+    document.querySelectorAll('label[data-q="'+qi+'"]').forEach(l=>{
+      const oi=parseInt(l.dataset.o);l.classList.remove('ok','no');
+      if(oi===q.a)l.classList.add('ok');else if(oi===chosen)l.classList.add('no');
+    });
+  });
+  const total=currentQcm.length;const note=Math.round(correct/total*20*10)/10;
+  document.getElementById('score-msg').innerHTML=`Score : ${correct}/${total} — Note : <b>${note}/20</b>`;
+  const att=LS.get('lpb_attempts');
+  att.push({name,date:new Date().toLocaleDateString('fr-FR'),correct,total,note,items:perItem,qids:currentQcm.map(q=>q.q)});
+  LS.set('lpb_attempts',att);
+}
+
+/* IMPORT EXTERNE */
+function addExt(){
+  const t=document.getElementById('ext-title').value.trim(),u=document.getElementById('ext-url').value.trim(),ty=document.getElementById('ext-type').value;
+  if(!t||!u){alert('Titre et lien requis.');return;}
+  const ex=LS.get('lpb_external');ex.push({t,u,ty});LS.set('lpb_external',ex);
+  document.getElementById('ext-title').value='';document.getElementById('ext-url').value='';renderExt();
+}
+function renderExt(){
+  const ex=LS.get('lpb_external');const el=document.getElementById('ext-list');
+  el.innerHTML=ex.length?ex.map((e,i)=>`<div class="ext-item"><span>📄 <b>${e.ty}</b> — ${e.t} · <a href="${e.u}" target="_blank" rel="noopener">ouvrir ↗</a></span><button class="btn ghost" style="padding:4px 10px" onclick="delExt(${i})">✕</button></div>`).join(''):'<div class="muted">Aucun exercice externe ajouté.</div>';
+}
+function delExt(i){const ex=LS.get('lpb_external');ex.splice(i,1);LS.set('lpb_external',ex);renderExt();}
+
+/* DASHBOARD DOCIMOLOGIE */
+function renderDash(){
+  const att=LS.get('lpb_attempts');
+  const body=document.getElementById('attempts-body');
+  document.getElementById('attempts-empty').style.display=att.length?'none':'block';
+  body.innerHTML=att.map(a=>`<tr><td>${a.name}</td><td>${a.date}</td><td>${a.correct}/${a.total}</td><td>${a.note}</td><td>${a.note>=10?'✅':'❌'}</td></tr>`).join('');
+  // stats classe
+  const sr=document.getElementById('stats');
+  if(att.length){
+    const moy=Math.round(att.reduce((s,a)=>s+a.note,0)/att.length*10)/10;
+    const taux=Math.round(att.filter(a=>a.note>=10).length/att.length*100);
+    sr.innerHTML=`<div class="stat"><b>${att.length}</b><span>Passations</span></div><div class="stat"><b>${moy}/20</b><span>Moyenne classe</span></div><div class="stat"><b>${taux}%</b><span>Taux de réussite</span></div>`;
+  } else sr.innerHTML='';
+  // indice de facilité par item (regroupé par énoncé)
+  const ib=document.getElementById('item-body');const map={};
+  att.forEach(a=>a.qids.forEach((q,i)=>{map[q]=map[q]||{n:0,c:0};map[q].n++;map[q].c+=a.items[i];}));
+  const keys=Object.keys(map);
+  document.getElementById('item-empty').style.display=keys.length?'none':'block';
+  ib.innerHTML=keys.map(q=>{const p=map[q].c/map[q].n;const cls=p>0.8?'facile':(p>=0.4?'moyen':'difficile');const lab=p>0.8?'Facile':(p>=0.4?'Moyen':'Difficile');return `<tr><td>${q}</td><td>${(p*100).toFixed(0)}%</td><td class="${cls}">${lab}</td></tr>`;}).join('');
+}
+function exportExcel(){
+  const att=LS.get('lpb_attempts');
+  if(!att.length){alert('Aucun résultat à exporter.');return;}
+  let rows=[['Élève','Date','Bonnes réponses','Total','Note/20','Réussite']];
+  att.forEach(a=>rows.push([a.name,a.date,a.correct,a.total,a.note,a.note>=10?'Oui':'Non']));
+  rows.push([]);rows.push(['Indice de facilité par question (docimologie)']);
+  rows.push(['Question','Réussite %','Difficulté']);
+  const map={};att.forEach(a=>a.qids.forEach((q,i)=>{map[q]=map[q]||{n:0,c:0};map[q].n++;map[q].c+=a.items[i];}));
+  Object.keys(map).forEach(q=>{const p=map[q].c/map[q].n;rows.push([q,(p*100).toFixed(0)+'%',p>0.8?'Facile':(p>=0.4?'Moyen':'Difficile')]);});
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resultats_petit_botaniste.csv';a.click();
+}
+function resetData(){if(confirm('Effacer toutes les passations enregistrées ?')){localStorage.removeItem('lpb_attempts');renderDash();}}
+
+renderExt();
+</script>
+</body>
+</html>

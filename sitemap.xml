@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/index.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/index.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/module1-dissection-florale.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/module1-dissection-florale.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/module1-dissection-florale.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/module2-appareil-reproducteur.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/module2-appareil-reproducteur.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/module2-appareil-reproducteur.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/experiences-module3.html</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/experiences-module3.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/experiences-module3.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/module3-pollinisation.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/module3-pollinisation.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/module3-pollinisation.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/module4-double-fecondation.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/module4-double-fecondation.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/module4-double-fecondation.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/module5-graine-fruit.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/module5-graine-fruit.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/module5-graine-fruit.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/enseignant/index.html</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://le-petit-botaniste.github.io/enseignant/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://le-petit-botaniste.github.io/enseignant/index.html"/>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/enseignant/exercices.html</loc>
+    <lastmod>2026-06-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://le-petit-botaniste.github.io/enseignant/guide.html</loc>
+    <lastmod>2026-06-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+
+</urlset>

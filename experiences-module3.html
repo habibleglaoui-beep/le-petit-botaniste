@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expériences — Pollinisation de l'Hibiscus | Le Petit Botaniste</title>
+<meta name="description" content="4 expériences animées sur la pollinisation de l'Hibiscus : fleur enfermée, pollinisation au pinceau, fleurs sans étamines, fleur sans pistil. Le rôle des organes reproducteurs. Le Petit Botaniste, SVT TC Scientifique Maroc.">
+<meta name="keywords" content="expériences, pollinisation, hibiscus, étamines, pistil, fruit, fécondation, SVT, TC Scientifique, Maroc, animation">
+<meta property="og:title" content="Expériences — Pollinisation de l'Hibiscus | Le Petit Botaniste">
+<meta property="og:description" content="4 simulations animées qui démontrent le rôle des étamines et du pistil dans la formation du fruit.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://le-petit-botaniste.github.io/experiences-module3.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{--bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C98A12;--bpb-dew:#F0F7F3;--bpb-chloro-light:#EAF5EE;--bpb-border:#D9EBE0;--bpb-radius-card:14px;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bpb-dew);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#222;}
+.page-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 50px;}
+
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--bpb-chloro);text-decoration:none;margin-bottom:14px;font-weight:600;}
+.back-link:hover{color:var(--bpb-forest);}
+
+.hero{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:26px 28px;margin-bottom:22px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.hero .h-badge{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--bpb-chloro);text-transform:uppercase;}
+.hero h1{font-size:28px;font-weight:800;color:var(--bpb-forest);margin:6px 0;}
+.hero p{font-size:14.5px;color:#555;line-height:1.7;margin:0;}
+.progress-note{margin-top:14px;font-size:12.5px;color:var(--bpb-pollen-dark);font-weight:600;background:#fff8e8;border:1px solid #f0d79a;border-radius:8px;padding:8px 12px;display:inline-block;}
+
+/* CARTE EXPÉRIENCE */
+.exp-card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:22px 24px;margin-bottom:22px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.exp-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.exp-no{flex:none;width:38px;height:38px;border-radius:10px;background:var(--bpb-forest);color:var(--bpb-pollen);font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.exp-title{font-size:18px;font-weight:700;color:var(--bpb-forest);}
+.exp-scenario{font-size:13.5px;color:#555;line-height:1.7;margin:4px 0 16px;}
+
+.exp-stage{position:relative;background:#fff;border:1px solid var(--bpb-border);border-radius:12px;overflow:hidden;direction:ltr;}
+.exp-stage svg{display:block;width:100%;height:auto;background:#fff;}
+.day-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--bpb-forest);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;opacity:0;white-space:nowrap;z-index:4;}
+.stage-result{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(13,46,26,.92),rgba(13,46,26,0));color:#fff;padding:26px 18px 14px;font-size:13.5px;text-align:center;opacity:0;}
+.stage-result b{color:var(--bpb-pollen);}
+
+.exp-controls{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center;}
+.btn-play{background:var(--bpb-chloro);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;padding:11px 22px;cursor:pointer;transition:background .15s,transform .15s;display:inline-flex;align-items:center;gap:8px;}
+.btn-play:hover{background:var(--bpb-forest);transform:translateY(-1px);}
+
+.exp-conclusion{margin-top:16px;background:var(--bpb-chloro-light);border-left:4px solid var(--bpb-chloro);border-radius:8px;padding:12px 16px;font-size:13.5px;color:#1d5e40;line-height:1.6;}
+.exp-conclusion b{color:var(--bpb-forest);}
+
+/* ── ANIMATIONS PARTAGÉES ── */
+.exp-stage use{transform-box:fill-box;transform-origin:center;}
+.fruit-out{opacity:0;transform:scale(0);}
+@keyframes wilt{to{transform:translateY(16px) scale(.82) rotate(-3deg);filter:grayscale(1) brightness(1.15);opacity:.45;}}
+@keyframes fadeFlower{to{opacity:0;transform:scale(.6);}}
+@keyframes growFruit{from{opacity:0;transform:scale(0);}60%{opacity:1;}to{opacity:1;transform:scale(1);}}
+@keyframes dayPop{0%{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.9);}18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}80%{opacity:1;}100%{opacity:0;}}
+@keyframes fadeIn{to{opacity:1;}}
+@keyframes fadeOut{to{opacity:0;}}
+/* Scène à base d'images réelles (Exp 1) */
+.img-stage .scene-row{display:flex;justify-content:center;align-items:flex-end;gap:16px;padding:22px 12px 18px;flex-wrap:nowrap;}
+.flower-slot{width:31%;max-width:165px;}
+.slot-img{position:relative;height:175px;}
+@media(max-width:560px){.img-stage .scene-row{gap:8px;}.slot-img{height:130px;}}
+.slot-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;}
+.slot-img .slot-result{opacity:0;}
+.slot-label{display:block;text-align:center;margin-top:8px;font-size:12.5px;font-weight:700;color:#555;}
+/* déplacement de l'outil (main + pinceau) de A vers B */
+@keyframes toolPath{
+  0%{opacity:0;transform:translate(-10px,150px);}
+  9%{opacity:1;transform:translate(-10px,0);}
+  15%{transform:translate(-2px,-9px);}
+  21%{transform:translate(-16px,-3px);}
+  28%{transform:translate(-6px,-9px);}
+  46%{transform:translate(315px,0);}
+  56%{transform:translate(305px,-9px);}
+  62%{transform:translate(322px,-3px);}
+  69%{transform:translate(312px,-9px);}
+  84%{transform:translate(330px,150px);opacity:0;}
+  100%{opacity:0;}
+}
+
+/* EXP 1 (images réelles, sans outil) */
+#exp1.play .day-badge{animation:dayPop 1.9s ease forwards .3s;}
+#exp1.play .slot-init{animation:fadeOut 1.2s ease forwards 2s;}
+#exp1.play .slot-result{animation:fadeIn 1.2s ease forwards 2.2s;}
+#exp1.play .stage-result{animation:fadeIn .8s ease forwards 3.7s;}
+
+/* EXP 2 (images réelles + main/pinceau) */
+.scene-2{justify-content:space-between !important;padding-left:5% !important;padding-right:11% !important;}
+.tool-img{position:absolute;width:116px;top:14%;left:17%;opacity:0;z-index:6;pointer-events:none;}
+@keyframes toolImgPath{
+  0%{opacity:0;left:13%;top:-12%;}
+  9%{opacity:1;left:17%;top:14%;}
+  14%{left:17%;top:8%;}19%{left:18%;top:20%;}24%{left:17%;top:10%;}30%{left:17%;top:14%;}
+  50%{left:75%;top:14%;}
+  55%{left:75%;top:8%;}60%{left:76%;top:20%;}65%{left:75%;top:10%;}71%{left:75%;top:14%;}
+  85%{left:79%;top:74%;opacity:0;}
+  100%{opacity:0;}
+}
+#exp2.play .tool-img,#exp3.play .tool-img,#exp4.play .tool-img{animation:toolImgPath 5s ease-in-out forwards;}
+#exp2.play .day-badge,#exp3.play .day-badge,#exp4.play .day-badge{animation:dayPop 2s ease forwards 4.5s;}
+#exp2.play .slot-init,#exp3.play .slot-init,#exp4.play .slot-init{animation:fadeOut 1.2s ease forwards 5.2s;}
+#exp2.play .slot-result,#exp3.play .slot-result,#exp4.play .slot-result{animation:fadeIn 1.2s ease forwards 5.4s;}
+#exp2.play .stage-result,#exp3.play .stage-result,#exp4.play .stage-result{animation:fadeIn .8s ease forwards 6.9s;}
+
+.stage-label{font-family:'Segoe UI',Arial;font-size:13px;font-weight:700;fill:#555;}
+
+[dir="rtl"] .bpb-nav{flex-direction:row-reverse;}
+[dir="rtl"] .exp-head{flex-direction:row-reverse;}
+[dir="rtl"] .exp-conclusion{border-left:none;border-right:4px solid var(--bpb-chloro);}
+[dir="rtl"]{text-align:right;}
+
+/* Prédiction (interactivité guidée) */
+.predict{background:#f4faf6;border:1px dashed var(--bpb-border);border-radius:10px;padding:12px 14px;margin-top:14px;}
+.pr-q{font-size:13.5px;font-weight:600;color:var(--bpb-forest);display:block;margin-bottom:8px;}
+.pr-opts{display:flex;gap:8px;flex-wrap:wrap;}
+.pr-opt{border:1.5px solid var(--bpb-border);background:#fff;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;transition:.15s;}
+.pr-opt:hover{border-color:var(--bpb-chloro);}
+.pr-opt.ok{border-color:var(--bpb-chloro);background:#e7f6ec;color:#0F6E56;font-weight:700;}
+.pr-opt.no{border-color:#e74c3c;background:#fdecec;color:#a32d2d;}
+.pr-fb{display:block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--bpb-chloro);min-height:16px;}
+.predict .ar{display:none;}
+[dir="rtl"] .predict .fr{display:none;}[dir="rtl"] .predict .ar{display:inline;}
+</style>
+</head>
+<body>
+
+<!-- DÉFINITIONS SVG RÉUTILISABLES -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <!-- Fleur complète -->
+    <symbol id="hib-complete" viewBox="0 0 120 120">
+      <g fill="#d6336c" stroke="#b02a5b" stroke-width="1.5">
+        <ellipse cx="60" cy="32" rx="20" ry="30"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(72 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(144 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(216 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(288 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="11" fill="#f7d774"/>
+      <rect x="57" y="30" width="6" height="32" rx="3" fill="#e8a23b"/>
+      <circle cx="53" cy="34" r="3.2" fill="#f0a500"/><circle cx="67" cy="32" r="3.2" fill="#f0a500"/><circle cx="60" cy="27" r="3.2" fill="#f0a500"/>
+      <line x1="60" y1="60" x2="60" y2="20" stroke="#c0392b" stroke-width="2.5"/>
+      <circle cx="60" cy="18" r="4" fill="#a93226"/>
+    </symbol>
+    <!-- Fleur sans étamines -->
+    <symbol id="hib-no-stamens" viewBox="0 0 120 120">
+      <g fill="#d6336c" stroke="#b02a5b" stroke-width="1.5">
+        <ellipse cx="60" cy="32" rx="20" ry="30"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(72 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(144 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(216 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(288 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="11" fill="#f7d774"/>
+      <line x1="60" y1="60" x2="60" y2="20" stroke="#c0392b" stroke-width="2.5"/>
+      <circle cx="60" cy="18" r="4" fill="#a93226"/>
+    </symbol>
+    <!-- Fleur sans pistil -->
+    <symbol id="hib-no-pistil" viewBox="0 0 120 120">
+      <g fill="#d6336c" stroke="#b02a5b" stroke-width="1.5">
+        <ellipse cx="60" cy="32" rx="20" ry="30"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(72 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(144 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(216 60 60)"/>
+        <ellipse cx="60" cy="32" rx="20" ry="30" transform="rotate(288 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="11" fill="#f7d774"/>
+      <rect x="57" y="30" width="6" height="32" rx="3" fill="#e8a23b"/>
+      <circle cx="53" cy="34" r="3.2" fill="#f0a500"/><circle cx="67" cy="32" r="3.2" fill="#f0a500"/><circle cx="60" cy="27" r="3.2" fill="#f0a500"/>
+    </symbol>
+    <!-- Fruit (capsule) -->
+    <symbol id="fruit" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="54" rx="21" ry="27" fill="#5aa469" stroke="#3d7a4c" stroke-width="2"/>
+      <path d="M60 30 q-7 12 0 24 q7 -12 0 -24" fill="#cfe8d4" opacity=".6"/>
+      <g stroke="#3d7a4c" stroke-width="2.5" fill="none"><path d="M60 80 l-12 14"/><path d="M60 80 l12 14"/><path d="M60 82 l0 14"/></g>
+    </symbol>
+    <!-- Sac de toile -->
+    <symbol id="bag" viewBox="0 0 120 130">
+      <path d="M28 28 q32 -16 64 0 l5 92 q-37 12 -74 0 z" fill="#e8e4d0" fill-opacity=".5" stroke="#b9b288" stroke-width="1.5"/>
+      <line x1="28" y1="32" x2="92" y2="32" stroke="#9a946f" stroke-width="2.5"/>
+      <g stroke="#c9c4a4" stroke-width=".7" opacity=".7">
+        <line x1="42" y1="28" x2="46" y2="118"/><line x1="60" y1="24" x2="60" y2="122"/><line x1="78" y1="28" x2="74" y2="118"/>
+        <line x1="29" y1="55" x2="93" y2="55"/><line x1="29" y1="82" x2="94" y2="82"/>
+      </g>
+    </symbol>
+    <!-- Outil : main + pinceau -->
+    <symbol id="tool" viewBox="0 0 120 130">
+      <g transform="rotate(18 60 70)">
+        <rect x="54" y="46" width="9" height="48" rx="4" fill="#8a5a2b"/>
+        <rect x="52" y="40" width="13" height="9" rx="2" fill="#bdbdbd"/>
+        <path d="M52 40 q-5 -12 7 -17 q11 4 6 15 z" fill="#e0a96d" stroke="#c98a4f" stroke-width="1"/>
+      </g>
+      <ellipse cx="60" cy="100" rx="22" ry="14" fill="#f0c39a" stroke="#d8a47a" stroke-width="1.5"/>
+      <path d="M44 96 q16 -10 32 0" fill="none" stroke="#d8a47a" stroke-width="1.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAVBAR -->
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="index.html">🏠</a>
+    <a class="bpb-nav-pill" href="module1-dissection-florale.html">🌸 M1</a>
+    <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html">🔬 M2</a>
+    <a class="bpb-nav-pill active" href="module3-pollinisation.html">🦋 M3</a>
+    <a class="bpb-nav-pill" href="module4-double-fecondation.html">🌱 M4</a>
+    <a class="bpb-nav-pill" href="module5-graine-fruit.html">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <a class="back-link" href="module3-pollinisation.html" id="back">← Retour au Module 3</a>
+
+  <div class="hero">
+    <div class="h-badge" id="h-badge">Module 03 · Expériences</div>
+    <h1 id="h-title">Le rôle des organes reproducteurs</h1>
+    <p id="h-intro">Quatre expériences historiques sur la fleur d'Hibiscus permettent de comprendre le rôle des étamines (♂) et du pistil (♀) dans la formation du fruit. Lance chaque animation pour observer le résultat après 15 jours.</p>
+    <div class="progress-note" id="h-note">🧪 4 premières expériences sur 8 — les 4 suivantes arrivent bientôt.</div>
+  </div>
+
+  <!-- EXP 1 -->
+  <div class="exp-card">
+    <div class="exp-head"><div class="exp-no">1</div><div class="exp-title" id="e1-title">La fleur enfermée</div></div>
+    <p class="exp-scenario" id="e1-scenario">Une fleur d'Hibiscus est enfermée dans un sac de toile fine pendant 15 jours. Les fleurs voisines, restées libres, ne sont pas couvertes. Observons ce qu'il advient.</p>
+    <div class="exp-stage img-stage" id="exp1">
+      <div class="day-badge" id="e1-day">⏳ 15 jours…</div>
+      <div class="scene-row">
+        <div class="flower-slot">
+          <div class="slot-img">
+            <img class="slot-init" src="exp-sac-toile.png" alt="Fleur d'Hibiscus enfermée dans un sac de toile">
+            <img class="slot-result" src="exp-fleur-fanee.png" alt="Fleur d'Hibiscus fanée">
+          </div>
+          <span class="slot-label" id="e1-lab1">Enfermée</span>
+        </div>
+        <div class="flower-slot">
+          <div class="slot-img">
+            <img class="slot-init" src="exp-fleur-complete.png" alt="Fleur d'Hibiscus libre">
+            <img class="slot-result" src="exp-fruit.png" alt="Fruit d'Hibiscus">
+          </div>
+          <span class="slot-label" id="e1-lab2">Libre</span>
+        </div>
+        <div class="flower-slot">
+          <div class="slot-img">
+            <img class="slot-init" src="exp-fleur-complete.png" alt="Fleur d'Hibiscus libre">
+            <img class="slot-result" src="exp-fruit.png" alt="Fruit d'Hibiscus">
+          </div>
+          <span class="slot-label" id="e1-lab3">Libre</span>
+        </div>
+      </div>
+      <div class="stage-result" id="e1-result">La fleur enfermée <b>fane</b> · les fleurs libres deviennent des <b>fruits</b></div>
+    </div>
+    <div class="predict">
+      <span class="pr-q"><span class="fr">💭 Avant de lancer — que va-t-il se passer après 15 jours ?</span><span class="ar">💭 قبل التشغيل — ماذا سيحدث بعد 15 يوماً؟</span></span>
+      <div class="pr-opts">
+        <button class="pr-opt" onclick="predict(this,true)"><span class="fr">La fleur fane</span><span class="ar">تذبل الزهرة</span></button>
+        <button class="pr-opt" onclick="predict(this,false)"><span class="fr">Elle devient un fruit</span><span class="ar">تصبح ثمرة</span></button>
+      </div>
+      <span class="pr-fb"></span>
+    </div>
+    <div class="exp-controls"><button class="btn-play" onclick="playExp('exp1')"><span>▶</span> <span id="e1-btn">Lancer l'expérience</span></button></div>
+    <div class="exp-conclusion" id="e1-conc"><b>Conclusion :</b> isolée des insectes et du vent, la fleur enfermée n'est pas pollinisée → pas de fruit. <b>La pollinisation est indispensable</b> à la formation du fruit.</div>
+  </div>
+
+  <!-- EXP 2 -->
+  <div class="exp-card">
+    <div class="exp-head"><div class="exp-no">2</div><div class="exp-title" id="e2-title">Pollinisation au pinceau (A → B)</div></div>
+    <p class="exp-scenario" id="e2-scenario">À l'aide d'un pinceau, on frotte le sommet de la fleur A (étamines + stigmate), puis on dépose le pollen sur le sommet d'une fleur B. Toutes deux sont complètes.</p>
+    <div class="exp-stage img-stage tool-stage" id="exp2">
+      <div class="day-badge" id="e2-day">⏳ 15 jours…</div>
+      <div class="scene-row scene-2">
+        <div class="flower-slot">
+          <div class="slot-img"><img src="exp-fleur-complete.png" alt="Fleur A"></div>
+          <span class="slot-label" id="e2-lab1">Fleur A</span>
+        </div>
+        <div class="flower-slot">
+          <div class="slot-img">
+            <img class="slot-init" src="exp-fleur-complete.png" alt="Fleur B initiale">
+            <img class="slot-result" src="exp-fruit.png" alt="Fruit">
+          </div>
+          <span class="slot-label" id="e2-lab2">Fleur B</span>
+        </div>
+      </div>
+      <img class="tool-img" src="exp-pinceau-main.png" alt="Main tenant un pinceau">
+      <div class="stage-result" id="e2-result">Le pollen de A féconde B → B devient un <b>fruit</b></div>
+    </div>
+    <div class="predict">
+      <span class="pr-q"><span class="fr">💭 Avant de lancer — que va-t-il se passer après 15 jours ?</span><span class="ar">💭 قبل التشغيل — ماذا سيحدث بعد 15 يوماً؟</span></span>
+      <div class="pr-opts">
+        <button class="pr-opt" onclick="predict(this,false)"><span class="fr">La fleur fane</span><span class="ar">تذبل الزهرة</span></button>
+        <button class="pr-opt" onclick="predict(this,true)"><span class="fr">Elle devient un fruit</span><span class="ar">تصبح ثمرة</span></button>
+      </div>
+      <span class="pr-fb"></span>
+    </div>
+    <div class="exp-controls"><button class="btn-play" onclick="playExp('exp2')"><span>▶</span> <span id="e2-btn">Lancer l'expérience</span></button></div>
+    <div class="exp-conclusion" id="e2-conc"><b>Conclusion :</b> le pinceau transporte le pollen des <b>étamines</b> de A vers le <b>stigmate</b> de B. Cette pollinisation permet la fécondation → B se transforme en fruit.</div>
+  </div>
+
+  <!-- EXP 3 -->
+  <div class="exp-card">
+    <div class="exp-head"><div class="exp-no">3</div><div class="exp-title" id="e3-title">Fleurs sans étamines (A → B)</div></div>
+    <p class="exp-scenario" id="e3-scenario">On arrache les étamines des deux fleurs A et B. On frotte A avec le pinceau, puis on le passe sur B. Aucune des deux fleurs ne possède d'étamines.</p>
+    <div class="exp-stage img-stage tool-stage" id="exp3">
+      <div class="day-badge" id="e3-day">⏳ 15 jours…</div>
+      <div class="scene-row scene-2">
+        <div class="flower-slot">
+          <div class="slot-img"><img src="exp3-fleur-sansetam.png" alt="Fleur A sans étamines"></div>
+          <span class="slot-label" id="e3-lab1">Fleur A (sans étamines)</span>
+        </div>
+        <div class="flower-slot">
+          <div class="slot-img">
+            <img class="slot-init" src="exp3-fleur-sansetam.png" alt="Fleur B sans étamines">
+            <img class="slot-result" src="exp3-fleur-fanee.png" alt="Fleur B fanée">
+          </div>
+          <span class="slot-label" id="e3-lab2">Fleur B (sans étamines)</span>
+        </div>
+      </div>
+      <img class="tool-img" src="exp-pinceau-main.png" alt="Main tenant un pinceau">
+      <div class="stage-result" id="e3-result">Aucun pollen disponible → B <b>fane</b></div>
+    </div>
+    <div class="predict">
+      <span class="pr-q"><span class="fr">💭 Avant de lancer — que va-t-il se passer après 15 jours ?</span><span class="ar">💭 قبل التشغيل — ماذا سيحدث بعد 15 يوماً؟</span></span>
+      <div class="pr-opts">
+        <button class="pr-opt" onclick="predict(this,true)"><span class="fr">La fleur fane</span><span class="ar">تذبل الزهرة</span></button>
+        <button class="pr-opt" onclick="predict(this,false)"><span class="fr">Elle devient un fruit</span><span class="ar">تصبح ثمرة</span></button>
+      </div>
+      <span class="pr-fb"></span>
+    </div>
+    <div class="exp-controls"><button class="btn-play" onclick="playExp('exp3')"><span>▶</span> <span id="e3-btn">Lancer l'expérience</span></button></div>
+    <div class="exp-conclusion" id="e3-conc"><b>Conclusion :</b> sans étamines, il n'y a <b>pas de pollen</b> à transporter. La fécondation est impossible → B fane. <b>Les étamines (organe mâle) sont indispensables.</b></div>
+  </div>
+
+  <!-- EXP 4 -->
+  <div class="exp-card">
+    <div class="exp-head"><div class="exp-no">4</div><div class="exp-title" id="e4-title">Fleur A sans pistil → B complète</div></div>
+    <p class="exp-scenario" id="e4-scenario">On arrache le pistil de la fleur A (elle garde ses étamines). On frotte A avec le pinceau, puis on le passe sur une fleur B complète.</p>
+    <div class="exp-stage img-stage tool-stage" id="exp4">
+      <div class="day-badge" id="e4-day">⏳ 15 jours…</div>
+      <div class="scene-row scene-2">
+        <div class="flower-slot">
+          <div class="slot-img"><img src="exp4-fleur-sanspistil.png?v=3" alt="Fleur A sans pistil"></div>
+          <span class="slot-label" id="e4-lab1">Fleur A (sans pistil)</span>
+        </div>
+        <div class="flower-slot">
+          <div class="slot-img">
+            <img class="slot-init" src="exp4-fleur-complete.png?v=4" alt="Fleur B complète">
+            <img class="slot-result" src="exp4-fruit.png?v=3" alt="Fruit">
+          </div>
+          <span class="slot-label" id="e4-lab2">Fleur B (complète)</span>
+        </div>
+      </div>
+      <img class="tool-img" src="exp-pinceau-main.png" alt="Main tenant un pinceau">
+      <div class="stage-result" id="e4-result">Le pollen de A féconde le pistil de B → B devient un <b>fruit</b></div>
+    </div>
+    <div class="predict">
+      <span class="pr-q"><span class="fr">💭 Avant de lancer — que va-t-il se passer après 15 jours ?</span><span class="ar">💭 قبل التشغيل — ماذا سيحدث بعد 15 يوماً؟</span></span>
+      <div class="pr-opts">
+        <button class="pr-opt" onclick="predict(this,false)"><span class="fr">La fleur fane</span><span class="ar">تذبل الزهرة</span></button>
+        <button class="pr-opt" onclick="predict(this,true)"><span class="fr">Elle devient un fruit</span><span class="ar">تصبح ثمرة</span></button>
+      </div>
+      <span class="pr-fb"></span>
+    </div>
+    <div class="exp-controls"><button class="btn-play" onclick="playExp('exp4')"><span>▶</span> <span id="e4-btn">Lancer l'expérience</span></button></div>
+    <div class="exp-conclusion" id="e4-conc"><b>Conclusion :</b> A produit toujours du pollen (étamines), et B possède un <b>pistil</b>. Le pollen féconde B → c'est <b>le pistil (organe femelle) qui se transforme en fruit</b>.</div>
+  </div>
+
+</div><!-- fin page-wrap -->
+
+<!-- FOOTER -->
+<footer style="background:var(--bpb-forest);padding:24px;margin-top:16px;">
+  <div style="max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;">
+        <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+      </div>
+      <span style="font-size:13px;color:rgba(255,255,255,.7)" id="footer-name">Le Petit Botaniste · TC Scientifique · Maroc</span>
+    </div>
+    <div style="display:flex;gap:20px;">
+      <a href="index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-home">Accueil</a>
+      <a href="module3-pollinisation.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-m2">Module 3</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let curLang='fr';
+function playExp(id){
+  const s=document.getElementById(id);
+  s.classList.remove('play'); void s.offsetWidth; s.classList.add('play');
+}
+
+/* ══════════════ TRADUCTIONS ══════════════ */
+const TR={
+  fr:{
+    'back':'← Retour au Module 3',
+    'h-badge':'Module 03 · Expériences','h-title':'Le rôle des organes reproducteurs',
+    'h-intro':"Quatre expériences historiques sur la fleur d'Hibiscus permettent de comprendre le rôle des étamines (♂) et du pistil (♀) dans la formation du fruit. Lance chaque animation pour observer le résultat après 15 jours.",
+    'h-note':'🧪 4 premières expériences sur 8 — les 4 suivantes arrivent bientôt.',
+    'e1-title':'La fleur enfermée',
+    'e1-scenario':"Une fleur d'Hibiscus est enfermée dans un sac de toile fine pendant 15 jours. Les fleurs voisines, restées libres, ne sont pas couvertes. Observons ce qu'il advient.",
+    'e1-day':'⏳ 15 jours…','e1-lab1':'Enfermée','e1-lab2':'Libre','e1-lab3':'Libre','e1-btn':"Lancer l'expérience",
+    'e2-title':'Pollinisation au pinceau (A → B)',
+    'e2-scenario':"À l'aide d'un pinceau, on frotte le sommet de la fleur A (étamines + stigmate), puis on dépose le pollen sur le sommet d'une fleur B. Toutes deux sont complètes.",
+    'e2-day':'⏳ 15 jours…','e2-lab1':'Fleur A','e2-lab2':'Fleur B','e2-btn':"Lancer l'expérience",
+    'e3-title':'Fleurs sans étamines (A → B)',
+    'e3-scenario':"On arrache les étamines des deux fleurs A et B. On frotte A avec le pinceau, puis on le passe sur B. Aucune des deux fleurs ne possède d'étamines.",
+    'e3-day':'⏳ 15 jours…','e3-lab1':'Fleur A (sans étamines)','e3-lab2':'Fleur B (sans étamines)','e3-btn':"Lancer l'expérience",
+    'e4-title':'Fleur A sans pistil → B complète',
+    'e4-scenario':"On arrache le pistil de la fleur A (elle garde ses étamines). On frotte A avec le pinceau, puis on le passe sur une fleur B complète.",
+    'e4-day':'⏳ 15 jours…','e4-lab1':'Fleur A (sans pistil)','e4-lab2':'Fleur B (complète)','e4-btn':"Lancer l'expérience",
+    'footer-home':'Accueil','footer-m2':'Module 3'
+  },
+  ar:{
+    'back':'العودة إلى الوحدة 3 ←',
+    'h-badge':'الوحدة 03 · التجارب','h-title':'دور الأعضاء التناسلية',
+    'h-intro':'أربع تجارب تاريخية على زهرة الخبّاز تتيح فهم دور السداة (♂) والمدقة (♀) في تكوّن الثمرة. شغّل كل رسم متحرك لملاحظة النتيجة بعد 15 يوماً.',
+    'h-note':'🧪 أول 4 تجارب من أصل 8 — التجارب الأربع التالية قريباً.',
+    'e1-title':'الزهرة المحجوزة',
+    'e1-scenario':'تُحجز زهرة خبّاز داخل كيس قماشي رقيق لمدة 15 يوماً. الزهور المجاورة الحرة غير مغطاة. لنلاحظ ما يحدث.',
+    'e1-day':'⏳ 15 يوماً…','e1-lab1':'محجوزة','e1-lab2':'حرة','e1-lab3':'حرة','e1-btn':'تشغيل التجربة',
+    'e2-title':'التلقيح بالفرشاة (A ← B)',
+    'e2-scenario':'بواسطة فرشاة، نحُكّ قمة الزهرة A (السداة + الميسم)، ثم نضع اللقاح على قمة زهرة B. كلتاهما كاملتان.',
+    'e2-day':'⏳ 15 يوماً…','e2-lab1':'الزهرة A','e2-lab2':'الزهرة B','e2-btn':'تشغيل التجربة',
+    'e3-title':'زهور بدون سداة (A ← B)',
+    'e3-scenario':'ننزع السداة من الزهرتين A و B. نحُكّ A بالفرشاة ثم نمرّرها على B. لا تملك أيّ منهما سداة.',
+    'e3-day':'⏳ 15 يوماً…','e3-lab1':'الزهرة A (بدون سداة)','e3-lab2':'الزهرة B (بدون سداة)','e3-btn':'تشغيل التجربة',
+    'e4-title':'زهرة A بدون مدقة ← B كاملة',
+    'e4-scenario':'ننزع المدقة من الزهرة A (تحتفظ بسداتها). نحُكّ A بالفرشاة ثم نمرّرها على زهرة B كاملة.',
+    'e4-day':'⏳ 15 يوماً…','e4-lab1':'الزهرة A (بدون مدقة)','e4-lab2':'الزهرة B (كاملة)','e4-btn':'تشغيل التجربة',
+    'footer-home':'الرئيسية','footer-m2':'الوحدة 3'
+  }
+};
+/* Résultats et conclusions (avec gras) gérés en innerHTML */
+const RICH={
+  fr:{
+    'e1-result':'La fleur enfermée <b>fane</b> · les fleurs libres deviennent des <b>fruits</b>',
+    'e1-conc':'<b>Conclusion :</b> isolée des insectes et du vent, la fleur enfermée n\'est pas pollinisée → pas de fruit. <b>La pollinisation est indispensable</b> à la formation du fruit.',
+    'e2-result':'Le pollen de A féconde B → B devient un <b>fruit</b>',
+    'e2-conc':'<b>Conclusion :</b> le pinceau transporte le pollen des <b>étamines</b> de A vers le <b>stigmate</b> de B. Cette pollinisation permet la fécondation → B se transforme en fruit.',
+    'e3-result':'Aucun pollen disponible → B <b>fane</b>',
+    'e3-conc':'<b>Conclusion :</b> sans étamines, il n\'y a <b>pas de pollen</b> à transporter. La fécondation est impossible → B fane. <b>Les étamines (organe mâle) sont indispensables.</b>',
+    'e4-result':'Le pollen de A féconde le pistil de B → B devient un <b>fruit</b>',
+    'e4-conc':'<b>Conclusion :</b> A produit toujours du pollen (étamines), et B possède un <b>pistil</b>. Le pollen féconde B → c\'est <b>le pistil (organe femelle) qui se transforme en fruit</b>.'
+  },
+  ar:{
+    'e1-result':'الزهرة المحجوزة <b>تذبل</b> · الزهور الحرة تصبح <b>ثماراً</b>',
+    'e1-conc':'<b>الخلاصة:</b> بمعزل عن الحشرات والرياح، لا تتلقّح الزهرة المحجوزة ← لا ثمرة. <b>التلقيح ضروري</b> لتكوّن الثمرة.',
+    'e2-result':'لقاح A يُخصِب B ← تصبح B <b>ثمرة</b>',
+    'e2-conc':'<b>الخلاصة:</b> تنقل الفرشاة اللقاح من <b>سداة</b> A إلى <b>ميسم</b> B. هذا التلقيح يسمح بالإخصاب ← تتحول B إلى ثمرة.',
+    'e3-result':'لا لقاح متوفر ← B <b>تذبل</b>',
+    'e3-conc':'<b>الخلاصة:</b> بدون سداة، لا يوجد <b>لقاح</b> يُنقل. الإخصاب مستحيل ← تذبل B. <b>السداة (العضو الذكري) ضرورية.</b>',
+    'e4-result':'لقاح A يُخصِب مدقة B ← تصبح B <b>ثمرة</b>',
+    'e4-conc':'<b>الخلاصة:</b> A تنتج اللقاح دائماً (السداة)، وB تملك <b>مدقة</b>. اللقاح يُخصِب B ← <b>المدقة (العضو الأنثوي) هي التي تتحول إلى ثمرة</b>.'
+  }
+};
+function setLang(l){
+  curLang=l;
+  const d=TR[l];
+  for(const k in d){const el=document.getElementById(k);if(el)el.textContent=d[k];}
+  const r=RICH[l];
+  for(const k in r){const el=document.getElementById(k);if(el)el.innerHTML=r[k];}
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+}
+
+function predict(btn,ok){
+  var box=btn.closest('.predict');
+  box.querySelectorAll('.pr-opt').forEach(b=>{b.disabled=true;b.classList.remove('ok','no');});
+  btn.classList.add(ok?'ok':'no');
+  box.querySelector('.pr-fb').innerHTML = ok
+   ? '<span class="fr">✓ Bonne intuition ! Lance l\'expérience pour confirmer.</span><span class="ar">✓ توقع جيد! شغّل التجربة للتأكد.</span>'
+   : '<span class="fr">🤔 Lance l\'expérience pour découvrir le vrai résultat.</span><span class="ar">🤔 شغّل التجربة لاكتشاف النتيجة.</span>';
+}
+</script>
+</body>
+</html>

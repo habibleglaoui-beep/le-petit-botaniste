@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 — Appareil reproducteur | Le Petit Botaniste</title>
+<meta name="description" content="Module 2 : structure de l'étamine (organe mâle) et du pistil (organe femelle) de la fleur, observés à la loupe binoculaire. Le Petit Botaniste, plateforme SVT pour TC Scientifique au Maroc.">
+<meta name="keywords" content="appareil reproducteur, étamine, pistil, anthère, ovaire, ovule, loupe binoculaire, SVT, TC Scientifique, Maroc">
+<meta property="og:title" content="Module 2 — Appareil reproducteur | Le Petit Botaniste">
+<meta property="og:description" content="Observation de l'étamine et du pistil à la loupe binoculaire — organes mâles et femelles de la fleur.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://le-petit-botaniste.github.io/module2-appareil-reproducteur.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{--bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C98A12;--bpb-dew:#F0F7F3;--bpb-chloro-light:#EAF5EE;--bpb-border:#D9EBE0;--bpb-radius-card:14px;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bpb-dew);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#222;}
+.page-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 40px;}
+
+/* HEADER MODULE */
+.mod-card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:26px 28px;margin-bottom:22px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.mod-badge{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--bpb-chloro);text-transform:uppercase;}
+.mod-title{font-size:30px;font-weight:800;color:var(--bpb-forest);margin:6px 0 6px;}
+.mod-sub{font-size:15px;color:#555;margin-bottom:16px;}
+.mod-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.mod-tag{font-size:12px;border:1px solid var(--bpb-border);border-radius:100px;padding:6px 12px;color:#555;}
+
+/* CARDS / SECTIONS */
+.card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.sec-title{font-size:19px;font-weight:700;color:var(--bpb-forest);display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.sec-title::before{content:"";width:5px;height:20px;background:var(--bpb-pollen);border-radius:3px;}
+.sec-sub{font-size:13px;color:#777;margin-bottom:18px;}
+
+/* COURS ORGANE (image + texte) */
+.organ-block{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;}
+@media(max-width:680px){.organ-block{grid-template-columns:1fr;}}
+.organ-photo{border-radius:12px;overflow:hidden;border:1px solid var(--bpb-border);background:#fdfdf6;display:flex;align-items:center;justify-content:center;}
+.organ-photo img{width:100%;display:block;}
+.organ-txt h3{font-size:17px;color:var(--bpb-forest);margin:0 0 4px;}
+.organ-txt .org-ar{font-size:13px;color:var(--bpb-chloro);font-style:italic;margin-bottom:10px;}
+.organ-txt p{font-size:14px;line-height:1.7;color:#444;margin:0 0 12px;}
+.parts-list{list-style:none;padding:0;margin:0;}
+.parts-list li{font-size:13.5px;color:#333;padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--bpb-border);}
+.parts-list li:last-child{border-bottom:none;}
+.parts-list li::before{content:"▸";position:absolute;left:6px;color:var(--bpb-pollen-dark);font-weight:700;}
+.parts-list b{color:var(--bpb-forest);}
+.badge-sex{display:inline-block;font-size:12px;font-weight:700;padding:4px 12px;border-radius:100px;margin-bottom:10px;}
+.badge-male{background:#e8f0fb;color:#2156a8;}
+.badge-female{background:#fdeaf2;color:#b03371;}
+
+/* TABLEAU COMPARATIF */
+.cmp-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.cmp-table th{background:var(--bpb-forest);color:#fff;padding:10px 14px;text-align:left;font-weight:600;}
+.cmp-table th:first-child{border-radius:8px 0 0 0;}
+.cmp-table th:last-child{border-radius:0 8px 0 0;}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid var(--bpb-border);vertical-align:top;}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:nth-child(even) td{background:#f9fdf9;}
+
+/* APPEL LOUPE */
+.loupe-cta{background:linear-gradient(135deg,var(--bpb-forest),#15412a);border-radius:var(--bpb-radius-card);padding:28px;text-align:center;color:#fff;margin-bottom:20px;}
+.loupe-cta h2{font-size:20px;margin:0 0 8px;}
+.loupe-cta p{font-size:14px;color:rgba(255,255,255,.8);margin:0 0 18px;line-height:1.6;}
+.loupe-open-btn{display:inline-flex;align-items:center;gap:10px;background:var(--bpb-pollen);color:var(--bpb-forest);border:none;border-radius:12px;font-size:15px;font-weight:700;padding:14px 26px;cursor:pointer;transition:transform .15s,background .15s;}
+.loupe-open-btn:hover{background:#fff;transform:translateY(-2px);}
+.loupe-open-btn .lens{font-size:20px;}
+
+/* ── OVERLAY LOUPE BINOCULAIRE ── */
+.loupe-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(8,20,12,.92);backdrop-filter:blur(3px);}
+.loupe-overlay.open{display:flex;animation:loupeFadeIn .4s ease;}
+@keyframes loupeFadeIn{from{opacity:0}to{opacity:1}}
+.loupe-scope{position:relative;width:min(86vw,560px);height:min(86vw,560px);max-height:80vh;border-radius:50%;
+  overflow:hidden;background:#fff;border:14px solid #11271a;
+  box-shadow:0 0 0 6px #0a160e,0 0 60px rgba(0,0,0,.6),inset 0 0 50px rgba(0,0,0,.25);
+  animation:scopeZoom .7s cubic-bezier(.2,.9,.25,1);}
+@keyframes scopeZoom{0%{transform:scale(.2);opacity:0;filter:blur(8px);}60%{opacity:1;}100%{transform:scale(1);filter:blur(0);}}
+.loupe-img{width:100%;height:100%;object-fit:contain;display:block;background:#fdfdf6;}
+.loupe-locator{position:absolute;bottom:14px;right:14px;width:78px;background:rgba(255,255,255,.94);
+  border:2px solid var(--bpb-forest);border-radius:10px;padding:6px 6px 4px;z-index:6;
+  box-shadow:0 3px 12px rgba(0,0,0,.35);text-align:center;}
+.loupe-locator img{width:100%;display:block;}
+.loupe-locator .locator-ring{position:absolute;left:50%;bottom:30px;width:30px;height:30px;
+  transform:translateX(-50%);border:2.5px solid var(--bpb-pollen);border-radius:50%;
+  box-shadow:0 0 0 3px rgba(240,180,41,.35);animation:locPulse 1.4s ease-in-out infinite;}
+@keyframes locPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(1.18);opacity:.7}}
+.loupe-locator .locator-tag{display:block;margin-top:2px;font-size:9px;font-weight:700;color:var(--bpb-forest);}
+.loupe-scope::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 70px 18px rgba(10,22,14,.35);}
+.loupe-cross{position:absolute;inset:0;pointer-events:none;z-index:5;}
+.loupe-cross::before,.loupe-cross::after{content:"";position:absolute;background:rgba(17,39,26,.25);}
+.loupe-cross::before{left:50%;top:8%;bottom:8%;width:1px;transform:translateX(-.5px);}
+.loupe-cross::after{top:50%;left:8%;right:8%;height:1px;transform:translateY(-.5px);}
+.loupe-caption{text-align:center;color:#fff;margin-top:14px;}
+.loupe-title{font-size:18px;font-weight:700;}
+.loupe-sub{font-size:13px;color:var(--bpb-pollen);margin-top:2px;}
+.loupe-close{position:absolute;top:18px;right:24px;width:44px;height:44px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;z-index:10;transition:background .15s;}
+.loupe-close:hover{background:rgba(255,255,255,.25);}
+.loupe-zoomlabel{position:absolute;top:18px;left:24px;color:#fff;font-size:13px;font-weight:600;
+  background:rgba(255,255,255,.12);padding:7px 13px;border-radius:20px;z-index:10;}
+.loupe-switch{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;}
+.loupe-switch button{padding:9px 16px;border:none;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;transition:background .15s;}
+.loupe-switch button.active{background:var(--bpb-pollen);color:var(--bpb-forest);}
+
+/* ── BARRE TEASER NOUVEAUTÉ ── */
+.teaser-bar{position:relative;overflow:hidden;background:linear-gradient(90deg,#F0B429,#FFD56A,#F0B429);
+  border-bottom:2px solid #C98A12;display:flex;align-items:center;justify-content:center;
+  gap:14px;padding:12px 20px;flex-wrap:wrap;text-align:center;}
+.teaser-bar .t-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bpb-forest);color:var(--bpb-pollen);
+  font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:100px;
+  white-space:nowrap;animation:tPulse 1.8s ease-in-out infinite;}
+@keyframes tPulse{0%,100%{box-shadow:0 0 0 0 rgba(13,46,26,.45)}50%{box-shadow:0 0 0 7px rgba(13,46,26,0)}}
+.teaser-bar .t-text{color:var(--bpb-forest);font-size:14px;font-weight:600;}
+.teaser-bar .t-text b{color:#7a4d00;text-decoration:underline;text-underline-offset:2px;}
+.teaser-bar .t-cta{background:var(--bpb-forest);color:#fff;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:100px;white-space:nowrap;transition:transform .15s;}
+.teaser-bar:hover .t-cta{transform:translateX(3px);background:#15412a;}
+.teaser-bar:hover{filter:brightness(1.04);}
+.teaser-spark{display:inline-block;animation:tSpark 1.8s ease-in-out infinite;}
+@keyframes tSpark{0%,100%{opacity:.7;transform:rotate(0) scale(1)}50%{opacity:1;transform:rotate(15deg) scale(1.25)}}
+.teaser-bar::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);
+  animation:tShimmer 4s ease-in-out infinite;pointer-events:none;}
+@keyframes tShimmer{0%{left:-60%}55%,100%{left:130%}}
+
+[dir="rtl"] .bpb-nav{flex-direction:row-reverse;}
+[dir="rtl"] .sec-title::before{order:1;}
+[dir="rtl"] .parts-list li{padding:7px 26px 7px 0;}
+[dir="rtl"] .parts-list li::before{left:auto;right:6px;}
+[dir="rtl"] .cmp-table th{text-align:right;}
+[dir="rtl"]{text-align:right;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="index.html">🏠</a>
+    <a class="bpb-nav-pill" href="module1-dissection-florale.html">🌸 M1</a>
+    <a class="bpb-nav-pill active" href="module2-appareil-reproducteur.html">🔬 M2</a>
+    <a class="bpb-nav-pill" href="module3-pollinisation.html">🦋 M3</a>
+    <a class="bpb-nav-pill" href="module4-double-fecondation.html">🌱 M4</a>
+    <a class="bpb-nav-pill" href="module5-graine-fruit.html">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+
+<div class="page-wrap">
+
+  <!-- EN-TÊTE MODULE -->
+  <div class="mod-card">
+    <div class="mod-badge" id="lbl-badge">Module 02 · Biologie végétale</div>
+    <div class="mod-title" id="lbl-title">Appareil reproducteur</div>
+    <div class="mod-sub" id="lbl-sub">Structure de l'étamine (♂) et du pistil (♀) observée à la loupe binoculaire</div>
+    <div class="mod-tags">
+      <span class="mod-tag" id="tag1">🌸 Hibiscus</span>
+      <span class="mod-tag" id="tag2">📋 TC Scientifique</span>
+      <span class="mod-tag" id="tag3">⏱ 40 min</span>
+    </div>
+  </div>
+
+  <!-- COURS : APPAREIL MÂLE -->
+  <div class="card">
+    <div class="sec-title" id="male-title">L'appareil reproducteur mâle — l'étamine</div>
+    <div class="sec-sub" id="male-sub">L'ensemble des étamines forme l'androcée.</div>
+    <div class="organ-block">
+      <div class="organ-photo"><img src="etamine-loupe.png" alt="Étamine observée à la loupe binoculaire : anthère et filet" id="male-img"></div>
+      <div class="organ-txt">
+        <span class="badge-sex badge-male" id="male-badge">♂ Organe mâle</span>
+        <h3 id="male-h">L'étamine</h3>
+        <div class="org-ar" id="male-arname">السداة</div>
+        <p id="male-p">L'étamine est l'organe reproducteur mâle de la fleur. Elle produit les grains de pollen qui contiennent les gamètes mâles. Elle se compose de deux parties :</p>
+        <ul class="parts-list">
+          <li id="male-l1"><b>L'anthère</b> : renflement au sommet, formé de sacs polliniques qui produisent et libèrent les grains de pollen.</li>
+          <li id="male-l2"><b>Le filet</b> : fine tige qui porte l'anthère et la relie au réceptacle de la fleur.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURS : APPAREIL FEMELLE -->
+  <div class="card">
+    <div class="sec-title" id="female-title">L'appareil reproducteur femelle — le pistil</div>
+    <div class="sec-sub" id="female-sub">Le pistil (ou carpelle) forme le gynécée.</div>
+    <div class="organ-block">
+      <div class="organ-photo"><img src="pistil-hd.png?v=1" alt="Pistil : stigmate, style et ovaire" id="female-img"></div>
+      <div class="organ-txt">
+        <span class="badge-sex badge-female" id="female-badge">♀ Organe femelle</span>
+        <h3 id="female-h">Le pistil</h3>
+        <div class="org-ar" id="female-arname">المدقة</div>
+        <p id="female-p">Le pistil est l'organe reproducteur femelle de la fleur. Il renferme les ovules qui contiennent les gamètes femelles. Il se compose de trois parties :</p>
+        <ul class="parts-list">
+          <li id="female-l1"><b>Le stigmate</b> : sommet collant qui retient les grains de pollen lors de la pollinisation.</li>
+          <li id="female-l2"><b>Le style</b> : colonne qui relie le stigmate à l'ovaire et que traverse le tube pollinique.</li>
+          <li id="female-l3"><b>L'ovaire</b> : base renflée qui contient les ovules ; il deviendra le fruit après la fécondation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLEAU COMPARATIF -->
+  <div class="card">
+    <div class="sec-title" id="cmp-title">Comparaison des deux appareils</div>
+    <div class="sec-sub" id="cmp-sub">Organes mâle et femelle de la fleur d'Hibiscus.</div>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th id="cth1">Critère</th>
+          <th id="cth2">♂ Étamine (androcée)</th>
+          <th id="cth3">♀ Pistil (gynécée)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="cr1">Parties</td>
+          <td id="cr1a">Anthère + filet</td>
+          <td id="cr1b">Stigmate + style + ovaire</td>
+        </tr>
+        <tr>
+          <td id="cr2">Produit</td>
+          <td id="cr2a">Grains de pollen</td>
+          <td id="cr2b">Ovules</td>
+        </tr>
+        <tr>
+          <td id="cr3">Gamètes</td>
+          <td id="cr3a">Gamètes mâles</td>
+          <td id="cr3b">Gamètes femelles</td>
+        </tr>
+        <tr>
+          <td id="cr4">Devenir</td>
+          <td id="cr4a">Libère le pollen puis se fane</td>
+          <td id="cr4b">L'ovaire devient le fruit</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- APPEL LOUPE BINOCULAIRE -->
+  <div class="loupe-cta">
+    <h2 id="cta-h">🔬 Observation à la loupe binoculaire</h2>
+    <p id="cta-p">Comme au laboratoire, observe en détail l'étamine et la coupe de l'ovaire grâce à un zoom optique réaliste.</p>
+    <button class="loupe-open-btn" onclick="openLoupe('male')"><span class="lens">⚲</span><span id="cta-btn">Lancer la loupe binoculaire</span></button>
+  </div>
+
+</div><!-- fin page-wrap -->
+
+<!-- ════════ OVERLAY LOUPE BINOCULAIRE ════════ -->
+<div class="loupe-overlay" id="loupe-overlay" onclick="if(event.target===this)closeLoupe()">
+  <button class="loupe-close" onclick="closeLoupe()" aria-label="Fermer">✕</button>
+  <span class="loupe-zoomlabel" id="loupe-zoomlabel">⚲ Loupe binoculaire ×40</span>
+  <div class="loupe-scope" id="loupe-scope">
+    <div class="loupe-cross"></div>
+    <!-- MÂLE : étamine (photo réelle loupe binoculaire) -->
+    <img id="img-male" class="loupe-img" src="etamine-loupe.png" alt="Étamine observée à la loupe binoculaire — anthère et filet" style="display:none">
+    <!-- FEMELLE : coupe transversale de l'ovaire (photo réelle loupe) -->
+    <img id="img-ovaire" class="loupe-img" src="ovaire-coupe.png" alt="Coupe transversale de l'ovaire — loges et ovules" style="display:none">
+    <!-- Encart de LOCALISATION : pistil avec repère sur la base gonflée (ovaire) -->
+    <div id="locator" class="loupe-locator" style="display:none">
+      <img src="pistil-schema.png" alt="Localisation de la coupe sur le pistil">
+      <span class="locator-ring"></span>
+      <span class="locator-tag" id="locator-tag">Coupe ici</span>
+    </div>
+  </div>
+  <div class="loupe-caption" id="loupe-caption"></div>
+  <div class="loupe-switch">
+    <button id="sw-male" onclick="switchLoupe('male')">♂ Étamine</button>
+    <button id="sw-ovaire" onclick="switchLoupe('ovaire')">⊘ Coupe ovaire</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:var(--bpb-forest);padding:24px;margin-top:16px;">
+  <div style="max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;">
+        <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+      </div>
+      <span style="font-size:13px;color:rgba(255,255,255,.7)" id="footer-name">Le Petit Botaniste · TC Scientifique · Maroc</span>
+    </div>
+    <div style="display:flex;gap:20px;">
+      <a href="index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-home">Accueil</a>
+      <a href="enseignant/index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-ens">Enseignant</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let curLang='fr';
+
+/* ══════════════ LOUPE BINOCULAIRE ══════════════ */
+const LOUPE_TXT = {
+  male:  {fr:{t:'Étamine — appareil reproducteur ♂', s:'Anthère (sacs polliniques) + filet'},
+          ar:{t:'السداة — العضو التناسلي الذكري ♂', s:'المتك (أكياس اللقاح) + الخيط'}},
+  ovaire:{fr:{t:'Coupe transversale de l\'ovaire ♀', s:'Loges renfermant les ovules — réalisée à la base gonflée du pistil'},
+          ar:{t:'مقطع عرضي للمبيض ♀', s:'الحجرات التي تحتوي على البويضات — في القاعدة المنتفخة للمدقة'}}
+};
+const LOCATOR_TAG = { fr:'Coupe ici', ar:'القطع هنا' };
+function openLoupe(type){
+  switchLoupe(type||'male');
+  document.getElementById('loupe-overlay').classList.add('open');
+}
+function switchLoupe(type){
+  ['male','ovaire'].forEach(t=>{
+    document.getElementById('img-'+t).style.display = (t===type)?'block':'none';
+    document.getElementById('sw-'+t).classList.toggle('active', t===type);
+  });
+  document.getElementById('locator').style.display = (type==='ovaire') ? 'block' : 'none';
+  document.getElementById('locator-tag').textContent = LOCATOR_TAG[curLang] || LOCATOR_TAG.fr;
+  const txt = LOUPE_TXT[type][curLang] || LOUPE_TXT[type].fr;
+  document.getElementById('loupe-caption').innerHTML =
+    '<div class="loupe-title">'+txt.t+'</div><div class="loupe-sub">'+txt.s+'</div>';
+  const scope = document.getElementById('loupe-scope');
+  scope.style.animation='none'; void scope.offsetWidth; scope.style.animation='';
+}
+function closeLoupe(){
+  document.getElementById('loupe-overlay').classList.remove('open');
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLoupe(); });
+
+/* ══════════════ TRADUCTIONS ══════════════ */
+const TEASER = {
+  fr:'Découvrez 4 <b>expériences animées</b> sur le rôle de l\'étamine ♂ et du pistil ♀ !',
+  ar:'اكتشف 4 <b>تجارب متحركة</b> حول دور السداة ♂ والمدقة ♀ !'
+};
+const TR = {
+  fr:{
+    'teaser-badge':'Nouveau','teaser-cta':'Découvrir →',
+    'lbl-badge':'Module 02 · Biologie végétale',
+    'lbl-title':'Appareil reproducteur',
+    'lbl-sub':"Structure de l'étamine (♂) et du pistil (♀) observée à la loupe binoculaire",
+    'tag1':'🌸 Hibiscus','tag2':'📋 TC Scientifique','tag3':'⏱ 40 min',
+    'male-title':"L'appareil reproducteur mâle — l'étamine",
+    'male-sub':"L'ensemble des étamines forme l'androcée.",
+    'male-badge':'♂ Organe mâle','male-h':"L'étamine",'male-arname':'السداة',
+    'male-p':"L'étamine est l'organe reproducteur mâle de la fleur. Elle produit les grains de pollen qui contiennent les gamètes mâles. Elle se compose de deux parties :",
+    'male-l1':"L'anthère : renflement au sommet, formé de sacs polliniques qui produisent et libèrent les grains de pollen.",
+    'male-l2':"Le filet : fine tige qui porte l'anthère et la relie au réceptacle de la fleur.",
+    'female-title':"L'appareil reproducteur femelle — le pistil",
+    'female-sub':'Le pistil (ou carpelle) forme le gynécée.',
+    'female-badge':'♀ Organe femelle','female-h':'Le pistil','female-arname':'المدقة',
+    'female-p':"Le pistil est l'organe reproducteur femelle de la fleur. Il renferme les ovules qui contiennent les gamètes femelles. Il se compose de trois parties :",
+    'female-l1':'Le stigmate : sommet collant qui retient les grains de pollen lors de la pollinisation.',
+    'female-l2':'Le style : colonne qui relie le stigmate à l\'ovaire et que traverse le tube pollinique.',
+    'female-l3':"L'ovaire : base renflée qui contient les ovules ; il deviendra le fruit après la fécondation.",
+    'cmp-title':'Comparaison des deux appareils','cmp-sub':"Organes mâle et femelle de la fleur d'Hibiscus.",
+    'cth1':'Critère','cth2':'♂ Étamine (androcée)','cth3':'♀ Pistil (gynécée)',
+    'cr1':'Parties','cr1a':'Anthère + filet','cr1b':'Stigmate + style + ovaire',
+    'cr2':'Produit','cr2a':'Grains de pollen','cr2b':'Ovules',
+    'cr3':'Gamètes','cr3a':'Gamètes mâles','cr3b':'Gamètes femelles',
+    'cr4':'Devenir','cr4a':'Libère le pollen puis se fane','cr4b':"L'ovaire devient le fruit",
+    'cta-h':'🔬 Observation à la loupe binoculaire',
+    'cta-p':"Comme au laboratoire, observe en détail l'étamine et la coupe de l'ovaire grâce à un zoom optique réaliste.",
+    'cta-btn':'Lancer la loupe binoculaire',
+    'footer-home':'Accueil','footer-ens':'Enseignant'
+  },
+  ar:{
+    'teaser-badge':'جديد','teaser-cta':'اكتشف ←',
+    'lbl-badge':'الوحدة 02 · بيولوجيا النبات',
+    'lbl-title':'الجهاز التناسلي',
+    'lbl-sub':'بنية السداة (♂) والمدقة (♀) مُلاحَظة بالمجهر الثنائي',
+    'tag1':'🌸 الخبّاز','tag2':'📋 الجذع المشترك العلمي','tag3':'⏱ 40 دقيقة',
+    'male-title':'الجهاز التناسلي الذكري — السداة',
+    'male-sub':'مجموع السداة يُكوّن الطلع (المذكار).',
+    'male-badge':'♂ عضو ذكري','male-h':'السداة','male-arname':'Étamine',
+    'male-p':'السداة هي العضو التناسلي الذكري للزهرة. تُنتج حبوب اللقاح التي تحتوي على الأعراس الذكرية. تتكوّن من جزأين:',
+    'male-l1':'المتك: انتفاخ في القمة، مكوّن من أكياس لقاحية تُنتج وتُحرّر حبوب اللقاح.',
+    'male-l2':'الخيط: ساق رفيعة تحمل المتك وتربطه بمحور الزهرة.',
+    'female-title':'الجهاز التناسلي الأنثوي — المدقة',
+    'female-sub':'المدقة (الكربلة) تُكوّن المتاع.',
+    'female-badge':'♀ عضو أنثوي','female-h':'المدقة','female-arname':'Pistil',
+    'female-p':'المدقة هي العضو التناسلي الأنثوي للزهرة. تحتوي على البويضات التي تحمل الأعراس الأنثوية. تتكوّن من ثلاثة أجزاء:',
+    'female-l1':'الميسم: القمة اللزجة التي تحتجز حبوب اللقاح أثناء التلقيح.',
+    'female-l2':'القلم: عمود يربط الميسم بالمبيض ويعبره الأنبوب اللقاحي.',
+    'female-l3':'المبيض: قاعدة منتفخة تحتوي على البويضات؛ يتحوّل إلى ثمرة بعد الإخصاب.',
+    'cmp-title':'مقارنة بين الجهازين','cmp-sub':'الأعضاء الذكرية والأنثوية لزهرة الخبّاز.',
+    'cth1':'المعيار','cth2':'♂ السداة (المذكار)','cth3':'♀ المدقة (المتاع)',
+    'cr1':'الأجزاء','cr1a':'متك + خيط','cr1b':'ميسم + قلم + مبيض',
+    'cr2':'المُنتَج','cr2a':'حبوب اللقاح','cr2b':'البويضات',
+    'cr3':'الأعراس','cr3a':'أعراس ذكرية','cr3b':'أعراس أنثوية',
+    'cr4':'المصير','cr4a':'يُحرّر اللقاح ثم يذبل','cr4b':'المبيض يتحوّل إلى ثمرة',
+    'cta-h':'🔬 ملاحظة بالمجهر الثنائي',
+    'cta-p':'كما في المختبر، لاحِظ بالتفصيل السداة ومقطع المبيض بفضل تكبير بصري واقعي.',
+    'cta-btn':'تشغيل المجهر الثنائي',
+    'footer-home':'الرئيسية','footer-ens':'الأستاذ'
+  }
+};
+function setLang(l){
+  curLang=l;
+  const d=TR[l];
+  for(const k in d){const el=document.getElementById(k);if(el)el.textContent=d[k];}
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  var fimg=document.getElementById('female-img');
+  if(fimg) fimg.src=(l==='ar')?'pistil-hd-ar.png?v=2':'pistil-hd.png?v=1';
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+  // si la loupe est ouverte, rafraîchir sa légende
+  if(document.getElementById('loupe-overlay').classList.contains('open')){
+    const cur=document.getElementById('sw-ovaire').classList.contains('active')?'ovaire':'male';
+    switchLoupe(cur);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide pédagogique TICE | Espace enseignant — Le Petit Botaniste</title>
+<meta name="description" content="Guide d'intégration pédagogique des simulations Le Petit Botaniste dans une séance de cours ou de TP, selon la démarche d'investigation et le scénario TICE.">
+<link rel="stylesheet" href="../brand.css">
+<style>
+:root{--bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-chloro-light:#EAF5EE;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C8920A;--bpb-dew:#F0F7F3;--bpb-border:#C0DEC9;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bpb-dew);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#222;}
+.page-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 50px;}
+.back-link{display:inline-block;font-size:13px;color:var(--bpb-chloro);text-decoration:none;margin-bottom:12px;font-weight:600;}
+.hero{background:linear-gradient(135deg,var(--bpb-forest),#15412a);border-radius:16px;padding:30px 32px;color:#fff;margin-bottom:20px;}
+.hero h1{font-size:25px;font-weight:800;margin:0 0 6px;}
+.hero p{font-size:14px;color:rgba(255,255,255,.82);margin:0;line-height:1.6;}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.meta span{font-size:12px;background:rgba(255,255,255,.12);padding:5px 11px;border-radius:100px;}
+.card{background:#fff;border:1px solid var(--bpb-border);border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(13,46,26,.08);}
+.sec-title{font-size:18px;font-weight:700;color:var(--bpb-forest);display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.sec-title::before{content:"";width:5px;height:20px;background:var(--bpb-pollen);border-radius:3px;display:inline-block;}
+.sec-sub{font-size:13px;color:#777;margin-bottom:16px;}
+ul{margin:0;padding-left:20px;} li{font-size:14px;line-height:1.8;color:#444;}
+.va{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.va-item{background:var(--bpb-chloro-light);border-radius:10px;padding:14px;}
+.va-item h4{margin:0 0 4px;color:var(--bpb-forest);font-size:14px;}
+.va-item p{margin:0;font-size:12.5px;color:#555;line-height:1.5;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:var(--bpb-forest);color:#fff;padding:10px 12px;text-align:left;font-weight:600;vertical-align:top;}
+td{padding:10px 12px;border-bottom:1px solid var(--bpb-border);vertical-align:top;}
+tr:nth-child(even) td{background:#f9fdf9;}
+.phase{font-weight:700;color:var(--bpb-forest);}
+.dur{white-space:nowrap;font-weight:600;color:var(--bpb-pollen-dark);}
+.rn a{color:var(--bpb-chloro);text-decoration:none;font-weight:600;}
+.warn{background:#fff8e8;border:1px solid #f0d79a;border-radius:10px;padding:14px 16px;font-size:13.5px;color:#6b4a00;line-height:1.7;}
+.print-btn{background:var(--bpb-chloro);color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:600;padding:10px 20px;cursor:pointer;}
+@media print{.bpb-nav,.back-link,.print-btn,footer{display:none;} body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="../index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="../logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;"></div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="../index.html">🏠</a>
+    <a class="bpb-nav-pill" href="index.html">👩‍🏫 Enseignant</a>
+  </nav>
+</header>
+
+<div class="page-wrap">
+  <a class="back-link" href="index.html">← Espace enseignant</a>
+  <div class="hero">
+    <h1>📘 Guide pédagogique d'intégration TICE</h1>
+    <p>Comment intégrer les simulations « Le Petit Botaniste » dans une séance de cours ou de TP, selon la démarche d'investigation.</p>
+    <div class="meta">
+      <span>📚 SVT — TC Scientifique</span><span>🧬 Unité 2 : Reproduction sexuée des plantes à fleurs</span><span>⏱ 2 h</span><span>👥 Cours / TP</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">🎯 Objectifs visés par les ressources numériques</div>
+    <div class="sec-sub">Les simulations couvrent les objectifs de l'unité.</div>
+    <ul>
+      <li>Reconnaître l'organisation d'une fleur d'angiosperme et réaliser le diagramme floral (M1).</li>
+      <li>Décrire la structure de l'étamine et du pistil — appareils reproducteurs ♂/♀ (M2).</li>
+      <li>Comprendre la pollinisation et le rôle des organes via l'expérimentation (M3).</li>
+      <li>Expliquer la migration du tube pollinique et la double fécondation (M4).</li>
+      <li>Suivre la formation de la graine et du fruit (M5).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">✨ Valeur ajoutée pédagogique (TICE)</div>
+    <div class="va">
+      <div class="va-item"><h4>Visualiser l'invisible</h4><p>Tube pollinique, double fécondation : des phénomènes microscopiques rendus observables.</p></div>
+      <div class="va-item"><h4>Manipuler sans matériel</h4><p>Loupe binoculaire virtuelle, expériences de pollinisation, sans contrainte de saison ni de labo.</p></div>
+      <div class="va-item"><h4>Apprentissage actif</h4><p>L'élève prédit, manipule, vérifie — démarche d'investigation guidée par l'enseignant.</p></div>
+      <div class="va-item"><h4>Bilingue & accessible</h4><p>FR / AR, gratuit, fonctionne sur tout navigateur, projetable au tableau ou sur tablette.</p></div>
+      <div class="va-item"><h4>Évaluation intégrée</h4><p>Générateur de QCM + tableau de bord docimologique + export Excel.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">🗂️ Déroulement d'une séance (2 h) — Fiche technique</div>
+    <div class="sec-sub">Scénario type intégrant les ressources numériques (RN) à la démarche d'investigation.</div>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th style="width:14%">Phase</th><th style="width:24%">Activité</th><th style="width:22%">Ressource numérique</th><th style="width:20%">Rôle enseignant</th><th style="width:14%">Rôle apprenant</th><th style="width:6%">Durée</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="phase">1. Situation-problème</td>
+          <td>Observer une fleur d'Hibiscus ; poser la question : « Comment la fleur devient-elle un fruit ? »</td>
+          <td class="rn"><a href="../module1-dissection-florale.html" target="_blank">M1 — Dissection florale</a> (projection)</td>
+          <td>Anime, fait émerger les représentations et hypothèses.</td>
+          <td>Observe, formule des hypothèses.</td>
+          <td class="dur">15 min</td>
+        </tr>
+        <tr>
+          <td class="phase">2. Investigation ♂/♀</td>
+          <td>Explorer les organes reproducteurs à la loupe binoculaire virtuelle.</td>
+          <td class="rn"><a href="../module2-appareil-reproducteur.html" target="_blank">M2 — Appareil reproducteur</a></td>
+          <td>Guide, distribue une fiche d'observation.</td>
+          <td>Manipule en binôme, complète la fiche.</td>
+          <td class="dur">20 min</td>
+        </tr>
+        <tr>
+          <td class="phase">3. Investigation — rôle des organes</td>
+          <td>Réaliser les 4 expériences de pollinisation (fleur enfermée, pinceau, sans étamines, sans pistil).</td>
+          <td class="rn"><a href="../experiences-module3.html" target="_blank">M3 — Expériences</a></td>
+          <td>Fait prédire le résultat avant chaque lancement.</td>
+          <td>Prédit, lance, compare, conclut.</td>
+          <td class="dur">25 min</td>
+        </tr>
+        <tr>
+          <td class="phase">4. Modélisation — fécondation</td>
+          <td>Suivre la migration du tube pollinique et la double fécondation (simulation interactive à choix).</td>
+          <td class="rn"><a href="../module4-double-fecondation.html" target="_blank">M4 — Double fécondation</a></td>
+          <td>Questionne, valide les étapes.</td>
+          <td>Répond aux choix, justifie.</td>
+          <td class="dur">20 min</td>
+        </tr>
+        <tr>
+          <td class="phase">5. Structuration</td>
+          <td>Synthèse : ovule → graine, ovaire → fruit. Construire le bilan.</td>
+          <td class="rn"><a href="../module5-graine-fruit.html" target="_blank">M5 — Graine & fruit</a></td>
+          <td>Institutionnalise les savoirs.</td>
+          <td>Rédige le bilan, schématise.</td>
+          <td class="dur">20 min</td>
+        </tr>
+        <tr>
+          <td class="phase">6. Évaluation</td>
+          <td>QCM de fin de séance ; analyse docimologique des réponses.</td>
+          <td class="rn"><a href="exercices.html" target="_blank">Outil Exercices & Évaluation</a></td>
+          <td>Génère le QCM, exporte les résultats (Excel).</td>
+          <td>Compose le QCM.</td>
+          <td class="dur">20 min</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">⚠️ Points d'attention (éthiques & techniques)</div>
+    <div class="warn">
+      • <b>Connexion / projection</b> : vérifier l'accès au site et le vidéoprojecteur avant la séance ; le site fonctionne hors-ligne une fois la page chargée.<br>
+      • <b>Temps d'écran</b> : alterner manipulation numérique et travail sur fiche papier.<br>
+      • <b>Données élèves</b> : le tableau de bord docimologique reste local (navigateur) ; aucune donnée personnelle n'est envoyée en ligne.<br>
+      • <b>Différenciation</b> : binômes hétérogènes ; rejouer les simulations autant que nécessaire pour les élèves en difficulté.
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">🖨️ Imprimer / enregistrer en PDF</button>
+</div>
+
+<footer style="background:var(--bpb-forest);padding:20px;text-align:center;">
+  <span style="font-size:12px;color:rgba(255,255,255,.6)">Le Petit Botaniste · Guide enseignant · TC Scientifique · Maroc</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 — Dissection Florale | Le Petit Botaniste</title>
+<meta name="description" content="Simulation interactive de dissection florale de l'Hibiscus — pièces florales, verticilles et formule. Bilingue FR/AR.">
+<meta name="author" content="Le Petit Botaniste">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Module 1 — Dissection Florale | Le Petit Botaniste">
+<meta property="og:image" content="logo.png">
+<link rel="canonical" href="module1-dissection-florale.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{
+  --bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-chloro-light:#E6F5EE;
+  --bpb-serum:#7DD9A8;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C8920A;
+  --bpb-dew:#F0F7F3;--bpb-border:#C0DEC9;--bpb-radius-card:12px;--bpb-radius-btn:100px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bpb-dew);min-height:100vh;color:#1a1a1a;}
+
+/* ── PAGE LAYOUT ── */
+.page-wrap{max-width:1000px;margin:0 auto;padding:28px 20px 48px;}
+
+/* ── MODULE HEADER ── */
+.mod-header{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:20px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.mod-badge{font-size:11px;font-weight:600;color:var(--bpb-chloro);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.mod-title{font-size:22px;font-weight:700;color:var(--bpb-forest);}
+.mod-sub{font-size:13px;color:#666;margin-top:4px;}
+.mod-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.tag{font-size:11px;padding:4px 10px;border-radius:100px;border:1px solid var(--bpb-border);color:#555;}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);overflow:hidden;margin-bottom:24px;}
+.tab{flex:1;padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#888;border-bottom:3px solid transparent;transition:.2s;text-align:center;}
+.tab.active{color:var(--bpb-chloro);border-bottom-color:var(--bpb-chloro);background:var(--bpb-chloro-light);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ── SECTION TITLES ── */
+.sec-title{font-size:16px;font-weight:700;color:var(--bpb-forest);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.sec-title::before{content:'';width:4px;height:18px;background:var(--bpb-chloro);border-radius:2px;display:inline-block;}
+.sec-sub{font-size:13px;color:#666;margin-bottom:16px;margin-left:12px;}
+
+/* ── CARD ── */
+.card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:20px;margin-bottom:20px;}
+
+/* ── PHOTO OBSERVATION ── */
+.obs-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+@media(max-width:680px){.obs-wrap{grid-template-columns:1fr;}}
+.photo-box{position:relative;border-radius:10px;overflow:hidden;background:#f9f9f9;border:1px solid var(--bpb-border);}
+.photo-box img{width:100%;display:block;}
+.hotspot{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--bpb-chloro);border:2.5px solid #fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .15s,background .15s;z-index:2;}
+.hotspot:hover,.hotspot.active{background:var(--bpb-pollen);transform:scale(1.15);}
+.hotspot-label{position:absolute;background:var(--bpb-forest);color:#fff;font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;z-index:3;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);}
+
+/* ── INFO PANEL ── */
+.info-panel{background:var(--bpb-chloro-light);border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:16px;min-height:120px;}
+.info-panel .organ-name{font-size:17px;font-weight:700;color:var(--bpb-forest);margin-bottom:8px;}
+.info-panel .organ-ar{font-size:14px;color:var(--bpb-chloro);margin-bottom:8px;font-style:italic;}
+.info-panel .organ-def{font-size:13px;color:#444;line-height:1.6;}
+.info-panel .organ-nb{font-size:12px;color:var(--bpb-chloro);font-weight:600;margin-top:8px;padding-top:8px;border-top:1px solid var(--bpb-border);}
+.info-placeholder{text-align:center;color:#aaa;font-size:13px;padding:24px 0;}
+
+/* ── TABLEAU ORGANES ── */
+.organs-table{width:100%;border-collapse:collapse;font-size:13px;}
+.organs-table th{background:var(--bpb-forest);color:#fff;padding:10px 14px;text-align:left;font-weight:600;}
+.organs-table th:first-child{border-radius:8px 0 0 0;}
+.organs-table th:last-child{border-radius:0 8px 0 0;}
+.organs-table td{padding:10px 14px;border-bottom:1px solid var(--bpb-border);vertical-align:top;}
+.organs-table tr:last-child td{border-bottom:none;}
+.organs-table tr:nth-child(even) td{background:#f9fdf9;}
+.org-badge{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+.formule{background:var(--bpb-forest);color:#fff;border-radius:10px;padding:14px 20px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.05em;margin-top:16px;}
+.formule span{color:var(--bpb-pollen);}
+
+/* ── TP SECTION ── */
+.tp-intro{background:#fff8e8;border:1px solid #f0c060;border-radius:var(--bpb-radius-card);padding:14px 18px;margin-bottom:20px;font-size:13px;color:#6b4a00;line-height:1.6;}
+.tp-intro strong{color:#854F0B;}
+.schema-wrap{position:relative;display:inline-block;border-radius:10px;overflow:hidden;border:1px solid var(--bpb-border);}
+.schema-wrap img{display:block;max-width:100%;}
+.arr{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--bpb-forest);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:background .15s,transform .15s;z-index:3;}
+.arr.answered-correct{background:#1b8a4e;}
+.arr.answered-wrong{background:#c0392b;}
+.arr.active{background:var(--bpb-pollen);transform:scale(1.15);}
+.arr:hover{transform:scale(1.1);}
+
+.tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+@media(max-width:680px){.tp-grid{grid-template-columns:1fr;}}
+
+/* ── WORD BANK ── */
+.word-bank-title{font-size:12px;font-weight:600;color:var(--bpb-forest);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.word{padding:6px 12px;background:#fff;border:1.5px solid var(--bpb-border);border-radius:100px;font-size:12px;cursor:pointer;transition:.15s;color:#333;}
+.word:hover{border-color:var(--bpb-chloro);background:var(--bpb-chloro-light);}
+.word.selected{background:var(--bpb-pollen);border-color:var(--bpb-pollen-dark);color:var(--bpb-forest);font-weight:600;}
+.word.used-correct{background:var(--bpb-chloro-light);border-color:var(--bpb-chloro);color:#0F6E56;pointer-events:none;}
+.word.used-wrong{background:#fcebeb;border-color:#e74c3c;color:#a32d2d;pointer-events:none;}
+
+/* ── ACTIVE QUESTION ── */
+.q-panel{background:var(--bpb-chloro-light);border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:14px;margin-bottom:14px;min-height:70px;}
+.q-panel .q-label{font-size:12px;color:var(--bpb-chloro);font-weight:600;text-transform:uppercase;margin-bottom:4px;}
+.q-panel .q-question{font-size:14px;font-weight:600;color:var(--bpb-forest);}
+.q-placeholder{color:#aaa;font-size:13px;}
+
+/* ── SCORE ── */
+.score-box{background:var(--bpb-forest);color:#fff;border-radius:var(--bpb-radius-card);padding:20px;text-align:center;display:none;}
+.score-box .score-num{font-size:42px;font-weight:700;color:var(--bpb-pollen);}
+.score-box .score-label{font-size:14px;color:rgba(255,255,255,.7);margin-top:4px;}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.bpb-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:10px 20px;border-radius:100px;border:none;cursor:pointer;transition:.2s;text-decoration:none;}
+.bpb-btn-primary{background:var(--bpb-chloro);color:#fff;}
+.bpb-btn-primary:hover{opacity:.88;}
+.bpb-btn-ghost{background:transparent;color:var(--bpb-chloro);border:1.5px solid var(--bpb-border);}
+.bpb-btn-ghost:hover{background:var(--bpb-chloro-light);}
+.bpb-btn:disabled{background:#ccc;cursor:not-allowed;opacity:.6;}
+
+/* ── RTL ── */
+[dir="rtl"]{font-family:'Segoe UI',Tahoma,Arial,sans-serif;text-align:right;}
+[dir="rtl"] .bpb-nav{flex-direction:row-reverse;}
+[dir="rtl"] .sec-title::before{order:1;}
+[dir="rtl"] .mod-header{flex-direction:row-reverse;}
+[dir="rtl"] .obs-wrap{direction:rtl;}
+[dir="rtl"] .organs-table th:first-child{border-radius:0 8px 0 0;}
+[dir="rtl"] .organs-table th:last-child{border-radius:8px 0 0 0;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="index.html">🏠</a>
+    <a class="bpb-nav-pill active" href="module1-dissection-florale.html">🌸 M1</a>
+    <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html">🔬 M2</a>
+    <a class="bpb-nav-pill" href="module3-pollinisation.html">🦋 M3</a>
+    <a class="bpb-nav-pill" href="module4-double-fecondation.html">🌱 M4</a>
+    <a class="bpb-nav-pill" href="module5-graine-fruit.html">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<div class="page-wrap">
+
+  <!-- MODULE HEADER -->
+  <div class="mod-header">
+    <div>
+      <div class="mod-badge" id="lbl-badge">Module 01 · Biologie végétale</div>
+      <div class="mod-title" id="lbl-title">Dissection Florale</div>
+      <div class="mod-sub" id="lbl-sub">Observation et identification des pièces florales de l'Hibiscus</div>
+    </div>
+    <div class="mod-tags">
+      <span class="tag" id="tag1">🌸 Hibiscus</span>
+      <span class="tag" id="tag2">📋 TC Scientifique</span>
+      <span class="tag" id="tag3">⏱ 45 min</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('cours')" id="tabbtn-cours">📖 Cours</button>
+    <button class="tab" onclick="showTab('tp')" id="tabbtn-tp">🔬 TP — Légender le schéma</button>
+  </div>
+
+  <!-- ═══════════════ PARTIE COURS ═══════════════ -->
+  <div id="tab-cours" class="tab-content active">
+
+    <!-- SECTION 1 : Observation photo -->
+    <div class="card">
+      <div class="sec-title" id="obs-title">Observation de la fleur d'Hibiscus</div>
+      <div class="sec-sub" id="obs-sub">Cliquez sur les points verts pour identifier chaque organe floral.</div>
+      <div class="obs-wrap">
+        <div class="photo-box" id="photo-box">
+          <img src="hibiscus-real.jpg" alt="Fleur d'Hibiscus" id="hibiscus-img">
+          <!-- Hotspots positionnés sur la photo -->
+          <div class="hotspot" style="top:5%;left:69%" onclick="showInfo('stigmate')" title="Stigmate">S</div>
+          <div class="hotspot" style="top:14%;left:62%" onclick="showInfo('etamine')" title="Étamine">E</div>
+          <div class="hotspot" style="top:53%;left:18%" onclick="showInfo('petale')" title="Pétale">P</div>
+          <div class="hotspot" style="top:80%;left:49%" onclick="showInfo('sepale')" title="Sépale">Sp</div>
+          <div class="hotspot" style="top:88%;left:43%" onclick="showInfo('pedoncule')" title="Pédoncule">Pd</div>
+          <div class="hotspot" style="top:96%;left:42%" onclick="showInfo('tige')" title="Tige">T</div>
+        </div>
+        <div id="info-panel" class="info-panel">
+          <div class="info-placeholder" id="info-placeholder">👆 Cliquez sur un point vert pour afficher les informations sur l'organe.</div>
+          <div id="info-content" style="display:none">
+            <div class="organ-name" id="info-name"></div>
+            <div class="organ-ar" id="info-ar"></div>
+            <div class="organ-def" id="info-def"></div>
+            <div class="organ-nb" id="info-nb"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 : Tableau des organes -->
+    <div class="card">
+      <div class="sec-title" id="table-title">Les pièces florales et leurs verticilles</div>
+      <div class="sec-sub" id="table-sub">La fleur est organisée en 4 verticilles concentriques.</div>
+      <table class="organs-table">
+        <thead>
+          <tr>
+            <th id="th1">Verticille</th>
+            <th id="th2">Pièces florales</th>
+            <th id="th3">Nombre (Hibiscus)</th>
+            <th id="th4">Rôle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="org-badge" style="background:#4caf50"></span><strong id="v1">Calice</strong></td>
+            <td id="v1p">Sépales</td>
+            <td>5</td>
+            <td id="v1r">Protection du bouton floral</td>
+          </tr>
+          <tr>
+            <td><span class="org-badge" style="background:#e91e8c"></span><strong id="v2">Corolle</strong></td>
+            <td id="v2p">Pétales</td>
+            <td>5</td>
+            <td id="v2r">Attraction des pollinisateurs</td>
+          </tr>
+          <tr>
+            <td><span class="org-badge" style="background:#f57c00"></span><strong id="v3">Androcée</strong></td>
+            <td id="v3p">Étamines (anthère + filet)</td>
+            <td>∞ (nombreuses)</td>
+            <td id="v3r">Organe mâle — production du pollen</td>
+          </tr>
+          <tr>
+            <td><span class="org-badge" style="background:#c62828"></span><strong id="v4">Gynécée</strong></td>
+            <td id="v4p">Pistil (stigmate + style + ovaire)</td>
+            <td>1</td>
+            <td id="v4r">Organe femelle — contient les ovules</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="formule">
+        <span id="formule-lbl">Formule florale de l'Hibiscus : </span>
+        <span>✳ S<sub>5</sub> P<sub>5</sub> E<sub>∞</sub> C<sub>(5)</sub></span>
+      </div>
+    </div>
+
+  </div><!-- fin cours -->
+
+  <!-- ═══════════════ PARTIE TP ═══════════════ -->
+  <div id="tab-tp" class="tab-content">
+
+    <div class="tp-intro">
+      <strong id="tp-consigne-lbl">Consigne :</strong>
+      <span id="tp-consigne">Observez le schéma de la fleur ci-dessous. Cliquez sur chaque numéro, puis sélectionnez le nom correspondant dans la banque de mots. Vérifiez vos réponses à la fin.</span>
+    </div>
+
+    <div class="tp-grid">
+      <!-- Schéma à légender -->
+      <div>
+        <div class="sec-title" id="tp-schema-title">Schéma de la fleur</div>
+        <div class="sec-sub" id="tp-schema-sub">Cliquez sur un numéro pour le légender.</div>
+        <div class="schema-wrap" id="schema-wrap">
+          <img src="hibiscus-schema.png.jpeg" alt="Schéma coupe longitudinale fleur" id="schema-img" style="width:100%">
+          <!-- Flèches numérotées positionnées sur le schéma -->
+          <div class="arr" style="top:17%;left:47%" id="arr1" onclick="selectNum(1)">1</div>
+          <div class="arr" style="top:29%;left:57%" id="arr2" onclick="selectNum(2)">2</div>
+          <div class="arr" style="top:37%;left:73%" id="arr3" onclick="selectNum(3)">3</div>
+          <div class="arr" style="top:53%;left:47%" id="arr4" onclick="selectNum(4)">4</div>
+          <div class="arr" style="top:60%;left:62%" id="arr5" onclick="selectNum(5)">5</div>
+          <div class="arr" style="top:71%;left:47%" id="arr6" onclick="selectNum(6)">6</div>
+          <div class="arr" style="top:85%;left:47%" id="arr7" onclick="selectNum(7)">7</div>
+        </div>
+      </div>
+
+      <!-- Panneau de réponses -->
+      <div>
+        <div class="q-panel">
+          <div class="q-label" id="q-label-lbl">Numéro sélectionné</div>
+          <div class="q-question" id="q-question"><span class="q-placeholder" id="q-placeholder">← Cliquez sur un numéro dans le schéma</span></div>
+        </div>
+
+        <div class="word-bank-title" id="wb-title">Banque de mots</div>
+        <div class="word-bank" id="word-bank"></div>
+
+        <div id="score-box" class="score-box">
+          <div class="score-num" id="score-num">—</div>
+          <div class="score-label" id="score-label">Score final</div>
+          <div style="margin-top:12px;font-size:13px;color:rgba(255,255,255,.7)" id="score-detail"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="bpb-btn bpb-btn-primary" onclick="verifier()" id="btn-verif">✓ Vérifier mes réponses</button>
+          <button class="bpb-btn bpb-btn-ghost" onclick="resetTP()" id="btn-reset">↺ Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- fin tp -->
+
+</div><!-- fin page-wrap -->
+
+<!-- FOOTER -->
+<footer style="background:var(--bpb-forest);padding:24px;margin-top:16px;">
+  <div style="max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;">
+        <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+      </div>
+      <span style="font-size:13px;color:rgba(255,255,255,.7)" id="footer-name">Le Petit Botaniste · TC Scientifique · Maroc</span>
+    </div>
+    <div style="display:flex;gap:20px;">
+      <a href="index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-home">Accueil</a>
+      <a href="enseignant/index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-ens">Enseignant</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════
+   DONNÉES ORGANES
+══════════════════════════════════════ */
+const ORGANS = {
+  stigmate:{
+    fr:{name:'Stigmate',ar:'الميسم',def:'Partie supérieure du pistil, collante, qui retient les grains de pollen lors de la pollinisation.',nb:'Nombre : 1 (sommets du style)'},
+    ar:{name:'الميسم',ar:'Stigmate',def:'الجزء العلوي من المتاع، لزج، يحتجز حبوب اللقاح أثناء التلقيح.',nb:'العدد: 1'}
+  },
+  etamine:{
+    fr:{name:'Étamine',ar:'السداة',def:'Organe reproducteur mâle composé du filet (tige fine) et de l\'anthère (sac contenant le pollen).',nb:'Nombre : nombreuses (∞) chez l\'Hibiscus'},
+    ar:{name:'السداة',ar:'Étamine',def:'العضو التناسلي الذكري يتكون من الخيط (ساق رفيعة) والمتك (الكيس الذي يحتوي على حبوب اللقاح).',nb:'العدد: كثيرة (∞) عند الخبّاز'}
+  },
+  petale:{
+    fr:{name:'Pétale',ar:'البتلة',def:'Pièce florale colorée appartenant à la corolle. Attire les insectes pollinisateurs par sa couleur et son nectar.',nb:'Nombre : 5 chez l\'Hibiscus'},
+    ar:{name:'البتلة',ar:'Pétale',def:'قطعة زهرية ملونة تنتمي إلى التويج. تجذب الحشرات الملقحة بلونها ورحيقها.',nb:'العدد: 5 عند الخبّاز'}
+  },
+  sepale:{
+    fr:{name:'Sépale',ar:'السبلة',def:'Pièce foliaire verte appartenant au calice. Protège le bouton floral avant l\'éclosion de la fleur.',nb:'Nombre : 5 chez l\'Hibiscus'},
+    ar:{name:'السبلة',ar:'Sépale',def:'قطعة ورقية خضراء تنتمي إلى الكأس. تحمي البرعم الزهري قبل تفتح الزهرة.',nb:'العدد: 5 عند الخبّاز'}
+  },
+  pedoncule:{
+    fr:{name:'Pédoncule',ar:'عنق الزهرة',def:'Tige qui supporte la fleur, assurant son alimentation en eau et en sels minéraux depuis la plante.',nb:'Partie du rameau floral'},
+    ar:{name:'عنق الزهرة',ar:'Pédoncule',def:'الساق التي تحمل الزهرة، وتضمن تغذيتها بالماء والأملاح المعدنية من النبات.',nb:'جزء من الفرع الزهري'}
+  },
+  tige:{
+    fr:{name:'Tige',ar:'الساق',def:'Organe de soutien et de transport de la sève entre les racines et les feuilles/fleurs.',nb:'Structure principale de la plante'},
+    ar:{name:'الساق',ar:'Tige',def:'عضو الدعم ونقل النسغ بين الجذور والأوراق والأزهار.',nb:'البنية الرئيسية للنبات'}
+  }
+};
+
+/* ══════════════════════════════════════
+   DONNÉES TP
+══════════════════════════════════════ */
+const TP_ANSWERS = {
+  fr:{
+    1:'Stigmate', 2:'Anthère', 3:'Pétale',
+    4:'Ovaire', 5:'Sépale', 6:'Pédoncule', 7:'Tige'
+  },
+  ar:{
+    1:'الميسم', 2:'المتك', 3:'البتلة',
+    4:'المبيض', 5:'السبلة', 6:'عنق الزهرة', 7:'الساق'
+  }
+};
+const TP_WORDS_FR = ['Stigmate','Anthère','Pétale','Ovaire','Sépale','Pédoncule','Tige','Style','Filet'];
+const TP_WORDS_AR = ['الميسم','المتك','البتلة','المبيض','السبلة','عنق الزهرة','الساق','القلم','الخيط'];
+
+let curLang = 'fr';
+let curNum = null;
+let answers = {};
+
+/* ══════════════════════════════════════
+   TABS
+══════════════════════════════════════ */
+function showTab(id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ══════════════════════════════════════
+   PHOTO HOTSPOTS
+══════════════════════════════════════ */
+function showInfo(key){
+  const d = ORGANS[key][curLang];
+  document.getElementById('info-placeholder').style.display='none';
+  document.getElementById('info-content').style.display='block';
+  document.getElementById('info-name').textContent = d.name;
+  document.getElementById('info-ar').textContent = d.ar;
+  document.getElementById('info-def').textContent = d.def;
+  document.getElementById('info-nb').textContent = d.nb;
+}
+
+/* ══════════════════════════════════════
+   TP — LÉGENDAGE
+══════════════════════════════════════ */
+function buildWordBank(){
+  const wb = document.getElementById('word-bank');
+  wb.innerHTML='';
+  const words = curLang==='fr' ? TP_WORDS_FR : TP_WORDS_AR;
+  words.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className='word';
+    btn.textContent=w;
+    btn.onclick=()=>selectWord(w);
+    btn.id='word-'+w;
+    wb.appendChild(btn);
+  });
+}
+
+function selectNum(n){
+  curNum=n;
+  document.querySelectorAll('.arr').forEach(a=>a.classList.remove('active'));
+  const arr = document.getElementById('arr'+n);
+  if(arr && !arr.classList.contains('answered-correct')) arr.classList.add('active');
+  const q = document.getElementById('q-question');
+  q.innerHTML = `<span style="color:var(--bpb-pollen-dark);font-size:18px;font-weight:700">${n}</span> &nbsp;→&nbsp; <span id="q-placeholder">${curLang==='fr'?'Sélectionnez le nom dans la banque de mots...':'اختر الاسم من قائمة الكلمات...'}</span>`;
+  if(answers[n]){
+    q.innerHTML=`<span style="color:var(--bpb-pollen-dark);font-size:18px;font-weight:700">${n}</span> &nbsp;→&nbsp; <strong>${answers[n]}</strong>`;
+  }
+}
+
+function selectWord(w){
+  if(curNum===null) return;
+  answers[curNum]=w;
+  document.querySelectorAll('.word').forEach(b=>b.classList.remove('selected'));
+  const btn=document.getElementById('word-'+w);
+  if(btn) btn.classList.add('selected');
+  document.getElementById('q-question').innerHTML=`<span style="color:var(--bpb-pollen-dark);font-size:18px;font-weight:700">${curNum}</span> &nbsp;→&nbsp; <strong>${w}</strong>`;
+}
+
+function verifier(){
+  const correct = TP_ANSWERS[curLang];
+  let score=0, total=Object.keys(correct).length;
+  const details=[];
+  for(let n=1;n<=total;n++){
+    const arr=document.getElementById('arr'+n);
+    const ans=answers[n];
+    const ok=(ans===correct[n]);
+    if(ok){score++;arr.classList.add('answered-correct');arr.classList.remove('answered-wrong');}
+    else{arr.classList.add('answered-wrong');arr.classList.remove('answered-correct');}
+    const wBtn=document.getElementById('word-'+ans);
+    if(wBtn){wBtn.classList.add(ok?'used-correct':'used-wrong');}
+    details.push(`${n}: ${ok?'✓':'✗'} ${ans||'—'} ${ok?'':('→ '+correct[n])}`);
+  }
+  const box=document.getElementById('score-box');
+  box.style.display='block';
+  document.getElementById('score-num').textContent=`${score}/${total}`;
+  document.getElementById('score-label').textContent=curLang==='fr'?'Score final':'النتيجة النهائية';
+  document.getElementById('score-detail').textContent=details.join('   ');
+}
+
+function resetTP(){
+  answers={};curNum=null;
+  document.querySelectorAll('.arr').forEach(a=>{a.classList.remove('active','answered-correct','answered-wrong');});
+  document.querySelectorAll('.word').forEach(w=>{w.classList.remove('selected','used-correct','used-wrong');});
+  document.getElementById('q-question').innerHTML=`<span class="q-placeholder">${curLang==='fr'?'← Cliquez sur un numéro dans le schéma':'← انقر على رقم في الرسم'}</span>`;
+  document.getElementById('score-box').style.display='none';
+}
+
+/* ══════════════════════════════════════
+   TRADUCTIONS
+══════════════════════════════════════ */
+const TR={
+  fr:{
+    'lbl-badge':'Module 01 · Biologie végétale',
+    'lbl-title':'Dissection Florale',
+    'lbl-sub':'Observation et identification des pièces florales de l\'Hibiscus',
+    'tag1':'🌸 Hibiscus','tag2':'📋 TC Scientifique','tag3':'⏱ 45 min',
+    'tabbtn-cours':'📖 Cours','tabbtn-tp':'🔬 TP — Légender le schéma',
+    'obs-title':'Observation de la fleur d\'Hibiscus',
+    'obs-sub':'Cliquez sur les points verts pour identifier chaque organe floral.',
+    'table-title':'Les pièces florales et leurs verticilles',
+    'table-sub':'La fleur est organisée en 4 verticilles concentriques.',
+    'th1':'Verticille','th2':'Pièces florales','th3':'Nombre (Hibiscus)','th4':'Rôle',
+    'v1':'Calice','v1p':'Sépales','v1r':'Protection du bouton floral',
+    'v2':'Corolle','v2p':'Pétales','v2r':'Attraction des pollinisateurs',
+    'v3':'Androcée','v3p':'Étamines (anthère + filet)','v3r':'Organe mâle — production du pollen',
+    'v4':'Gynécée','v4p':'Pistil (stigmate + style + ovaire)','v4r':'Organe femelle — contient les ovules',
+    'formule-lbl':'Formule florale de l\'Hibiscus : ',
+    'tp-consigne-lbl':'Consigne :',
+    'tp-consigne':'Observez le schéma de la fleur ci-dessous. Cliquez sur chaque numéro, puis sélectionnez le nom correspondant dans la banque de mots. Vérifiez vos réponses à la fin.',
+    'tp-schema-title':'Schéma de la fleur','tp-schema-sub':'Cliquez sur un numéro pour le légender.',
+    'q-label-lbl':'Numéro sélectionné','wb-title':'Banque de mots',
+    'btn-verif':'✓ Vérifier mes réponses','btn-reset':'↺ Recommencer',
+    'footer-name':'Le Petit Botaniste · TC Scientifique · Maroc',
+    'footer-home':'Accueil','footer-ens':'Enseignant'
+  },
+  ar:{
+    'lbl-badge':'الوحدة 01 · علم الأحياء النباتية',
+    'lbl-title':'تشريح الزهرة',
+    'lbl-sub':'مشاهدة وتحديد القطع الزهرية لزهرة الخبّاز',
+    'tag1':'🌸 الخبّاز','tag2':'📋 الجذع المشترك','tag3':'⏱ 45 دقيقة',
+    'tabbtn-cours':'📖 الدرس','tabbtn-tp':'🔬 TP — ترقيم الرسم',
+    'obs-title':'مشاهدة زهرة الخبّاز',
+    'obs-sub':'انقر على النقاط الخضراء للتعرف على كل عضو زهري.',
+    'table-title':'القطع الزهرية ودوائرها',
+    'table-sub':'تتنظم الزهرة في 4 دوائر متحدة المركز.',
+    'th1':'الدائرة','th2':'القطع الزهرية','th3':'العدد (الخبّاز)','th4':'الدور',
+    'v1':'الكأس','v1p':'السبلات','v1r':'حماية البرعم الزهري',
+    'v2':'التويج','v2p':'البتلات','v2r':'جذب الملقحات',
+    'v3':'الطلع','v3p':'السدوات (متك + خيط)','v3r':'العضو الذكري — إنتاج حبوب اللقاح',
+    'v4':'المتاع','v4p':'المتاع (ميسم + قلم + مبيض)','v4r':'العضو الأنثوي — يحتوي على البيضات',
+    'formule-lbl':'الصيغة الزهرية للخبّاز: ',
+    'tp-consigne-lbl':'التعليمة:',
+    'tp-consigne':'لاحظ رسم الزهرة أدناه. انقر على كل رقم ثم اختر الاسم المناسب من قائمة الكلمات. تحقق من إجاباتك في النهاية.',
+    'tp-schema-title':'رسم الزهرة','tp-schema-sub':'انقر على رقم لترقيمه.',
+    'q-label-lbl':'الرقم المحدد','wb-title':'قائمة الكلمات',
+    'btn-verif':'✓ تحقق من إجاباتي','btn-reset':'↺ إعادة المحاولة',
+    'footer-name':'Le Petit Botaniste · الجذع المشترك العلمي · المغرب',
+    'footer-home':'الرئيسية','footer-ens':'الأستاذ'
+  }
+};
+
+function setLang(l){
+  curLang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+  const d=TR[l];
+  for(const k in d){const el=document.getElementById(k);if(el)el.textContent=d[k];}
+  document.getElementById('info-placeholder').textContent=
+    l==='fr'?'👆 Cliquez sur un point vert pour afficher les informations sur l\'organe.'
+            :'👆 انقر على نقطة خضراء لعرض معلومات العضو.';
+  document.getElementById('info-content').style.display='none';
+  document.getElementById('info-placeholder').style.display='block';
+  buildWordBank();
+  resetTP();
+}
+
+/* Init */
+buildWordBank();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 — Double fécondation | Le Petit Botaniste</title>
+<meta name="description" content="Module 4 : pollinisation par l'abeille, migration du tube pollinique par le micropyle, puis double fécondation (zygote + albumen). Simulation interactive. Le Petit Botaniste, SVT TC Scientifique Maroc.">
+<meta name="keywords" content="double fécondation, tube pollinique, micropyle, abeille, zygote, albumen, SVT, TC Scientifique, Maroc">
+<meta property="og:title" content="Module 4 — Double fécondation | Le Petit Botaniste">
+<meta property="og:description" content="Simulation interactive : pollinisation, tube pollinique, micropyle et double fécondation.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://le-petit-botaniste.github.io/module4-double-fecondation.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{--bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-chloro-light:#EAF5EE;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C98A12;--bpb-dew:#F0F7F3;--bpb-border:#D9EBE0;--bpb-radius-card:14px;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bpb-dew);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#222;}
+.page-wrap{max-width:1000px;margin:0 auto;padding:24px 20px 44px;}
+.mod-card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:24px 26px;margin-bottom:20px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.mod-badge{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--bpb-chloro);text-transform:uppercase;}
+.mod-title{font-size:28px;font-weight:800;color:var(--bpb-forest);margin:6px 0;}
+.mod-sub{font-size:14.5px;color:#555;line-height:1.6;margin:0;}
+.card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:22px 24px;margin-bottom:20px;box-shadow:0 4px 18px rgba(13,46,26,.05);}
+.sec-title{font-size:18px;font-weight:700;color:var(--bpb-forest);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sec-title::before{content:"";width:5px;height:20px;background:var(--bpb-pollen);border-radius:3px;}
+
+.sim-wrap{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start;}
+@media(max-width:720px){.sim-wrap{grid-template-columns:1fr;}}
+.sim-stage{background:#0b1f3a;border-radius:14px;overflow:hidden;border:1px solid #0a2747;}
+.sim-stage svg{display:block;width:100%;height:auto;}
+
+/* QUIZ */
+.q-progress{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.q-text{font-size:14.5px;font-weight:600;color:var(--bpb-forest);line-height:1.6;margin-bottom:12px;min-height:44px;}
+.q-opts{display:flex;flex-direction:column;gap:9px;}
+.q-opt{text-align:left;background:#fff;border:1.5px solid var(--bpb-border);border-radius:10px;padding:11px 14px;font-size:13.5px;cursor:pointer;transition:.15s;color:#333;}
+.q-opt:hover{border-color:var(--bpb-chloro);background:var(--bpb-chloro-light);}
+.q-opt.wrong{border-color:#e74c3c;background:#fdecec;color:#a32d2d;}
+.q-opt.correct{border-color:var(--bpb-chloro);background:#e7f6ec;color:#0F6E56;font-weight:700;}
+.q-opt:disabled{cursor:default;}
+.q-feedback{margin-top:10px;font-size:13px;font-weight:600;min-height:20px;}
+.q-feedback.ok{color:#1b8a4e;} .q-feedback.no{color:#c0392b;}
+.q-caption{margin-top:12px;font-size:13px;color:#444;line-height:1.6;background:#f4faf6;border:1px solid var(--bpb-border);border-radius:10px;padding:11px 13px;}
+.q-caption b{color:var(--bpb-forest);}
+.sim-btn{margin-top:6px;background:var(--bpb-chloro);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;padding:11px 22px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px;}
+.sim-btn:hover{background:var(--bpb-forest);transform:translateY(-1px);}
+.legend{margin-top:14px;font-size:12px;color:#777;line-height:1.9;}
+.legend span{display:inline-flex;align-items:center;gap:6px;margin-right:12px;}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+
+/* ANIMATIONS SVG */
+.bee{opacity:0;transform-box:fill-box;transform-origin:center;}
+.s-bee .bee{animation:beeFly 3s ease forwards;}
+@keyframes beeFly{0%{opacity:0;transform:translate(150px,-70px)}18%{opacity:1}38%{transform:translate(28px,2px)}56%{transform:translate(28px,2px)}100%{opacity:0;transform:translate(170px,-90px)}}
+.pollen{opacity:0;transform-box:fill-box;transform-origin:center;}
+.s-bee .pollen{animation:fadeIn .4s ease forwards 1.15s;}
+.s-germ .pollen{animation:pulse 1s ease-in-out 2;}
+@keyframes pulse{50%{transform:scale(1.3)}}
+.tubeA,.tubeB{fill:none;stroke:#14532a;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;}
+.tubeA{stroke-dasharray:var(--lenA);stroke-dashoffset:var(--lenA);}
+.tubeB{stroke-dasharray:var(--lenB);stroke-dashoffset:var(--lenB);}
+.s-migrate .tubeA{animation:drawA 2.6s ease forwards;}
+@keyframes drawA{to{stroke-dashoffset:0;}}
+.s-enter .tubeB{animation:drawB 1.2s ease forwards;}
+@keyframes drawB{to{stroke-dashoffset:0;}}
+.door{transform-box:fill-box;transform-origin:center;}
+.s-enter .door{animation:doorGlow 1s ease-in-out 3;}
+@keyframes doorGlow{50%{filter:drop-shadow(0 0 7px #ffd34d);}}
+.gam{opacity:0;}
+.s-fecond .gamA{animation:gamA 1.3s ease forwards .2s;}
+.s-fecond .gamB{animation:gamB 1.5s ease forwards .2s;}
+@keyframes gamA{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:1;transform:translate(0,-2px)}}
+@keyframes gamB{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:1;transform:translate(0,-80px)}}
+.res{opacity:0;transform-box:fill-box;transform-origin:center;}
+.s-fecond .zygote{animation:appear 1s ease forwards 1.4s;}
+.s-fecond .albumen{animation:appear 1s ease forwards 1.7s;}
+@keyframes appear{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{to{opacity:1;}}
+.lbl{font-family:'Segoe UI',Arial;font-size:11px;fill:#cfe3ff;}
+.lbl-d{font-family:'Segoe UI',Arial;font-size:10.5px;font-weight:700;fill:#ffe08a;}
+.lbl-res{font-family:'Segoe UI',Arial;font-size:12px;font-weight:800;}
+
+[dir="rtl"] .bpb-nav{flex-direction:row-reverse;}
+[dir="rtl"] .sim-wrap{direction:rtl;}
+[dir="rtl"] .sec-title::before{order:1;}
+[dir="rtl"] .q-opt{text-align:right;}
+[dir="rtl"]{text-align:right;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="bpb-nav" style="width:100%">
+  <a class="bpb-nav-logo" href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <span class="bpb-nav-name">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill" href="index.html">🏠</a>
+    <a class="bpb-nav-pill" href="module1-dissection-florale.html">🌸 M1</a>
+    <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html">🔬 M2</a>
+    <a class="bpb-nav-pill" href="module3-pollinisation.html">🦋 M3</a>
+    <a class="bpb-nav-pill active" href="module4-double-fecondation.html">🌱 M4</a>
+    <a class="bpb-nav-pill" href="module5-graine-fruit.html">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <div class="mod-card">
+    <div class="mod-badge" id="lbl-badge">Module 04 · Biologie végétale</div>
+    <div class="mod-title" id="lbl-title">La double fécondation</div>
+    <div class="mod-sub" id="lbl-sub">De la pollinisation par l'abeille au zygote et à l'albumen — fais les bons choix pour faire avancer le tube pollinique.</div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" id="sim-title">Simulation interactive — Du pollen à la double fécondation</div>
+    <div class="sim-wrap">
+      <div class="sim-stage" id="stage">
+        <svg viewBox="0 0 360 520" role="img" aria-label="Simulation interactive de la double fécondation">
+          <defs><radialGradient id="bg" cx="50%" cy="40%" r="72%"><stop offset="0%" stop-color="#1d4e86"/><stop offset="100%" stop-color="#091a33"/></radialGradient></defs>
+          <rect width="360" height="520" fill="url(#bg)"/>
+          <!-- pistil -->
+          <path d="M175 60 Q150 60 150 92 L150 152 Q90 182 78 305 Q70 440 180 478 Q290 440 282 305 Q270 182 210 152 L210 92 Q210 60 185 60 Z" fill="#3f9d4e"/>
+          <ellipse cx="180" cy="52" rx="26" ry="18" fill="#5cb86b"/>
+          <!-- sac embryonnaire -->
+          <ellipse cx="180" cy="320" rx="82" ry="126" fill="#0c2a1a" opacity=".35"/>
+          <ellipse cx="180" cy="320" rx="74" ry="116" fill="#bcd9f5"/>
+          <circle cx="160" cy="244" r="14" fill="#7fb0e0"/><circle cx="182" cy="232" r="14" fill="#7fb0e0"/><circle cx="204" cy="244" r="14" fill="#7fb0e0"/>
+          <circle cx="160" cy="244" r="4" fill="#13386b"/><circle cx="182" cy="232" r="4" fill="#13386b"/><circle cx="204" cy="244" r="4" fill="#13386b"/>
+          <circle cx="166" cy="318" r="17" fill="#8fc0ec"/><circle cx="198" cy="318" r="17" fill="#8fc0ec"/>
+          <circle cx="166" cy="318" r="5" fill="#13386b"/><circle cx="198" cy="318" r="5" fill="#13386b"/>
+          <circle cx="160" cy="378" r="13" fill="#7fb0e0"/><circle cx="200" cy="378" r="13" fill="#7fb0e0"/>
+          <circle cx="180" cy="398" r="19" fill="#9fcaf0"/><circle cx="180" cy="398" r="6" fill="#13386b"/>
+          <!-- micropyle -->
+          <g class="door">
+            <path d="M160 452 q20 -24 40 0" fill="none" stroke="#14532a" stroke-width="4"/>
+            <rect x="158" y="450" width="6" height="24" rx="2" fill="#14532a"/>
+            <rect x="196" y="450" width="6" height="24" rx="2" fill="#14532a"/>
+            <path d="M174 470 l6 -8 6 8" fill="none" stroke="#ffd34d" stroke-width="2.5"/>
+          </g>
+          <!-- tube pollinique (vert foncé) : A = migration, B = entrée micropyle -->
+          <path id="tubeA" class="tubeA" d="M180 50 L180 144 C182 160 235 170 258 198 C276 232 276 364 262 406 C256 436 214 452 186 444"/>
+          <path id="tubeB" class="tubeB" d="M186 444 L182 402"/>
+          <!-- gamètes -->
+          <circle class="gam gamA" cx="182" cy="404" r="6" fill="#f0900f"/>
+          <circle class="gam gamB" cx="182" cy="404" r="6" fill="#f0900f"/>
+          <!-- résultats -->
+          <g class="res zygote"><circle cx="180" cy="398" r="20" fill="#e25a2b"/><text x="180" y="402" text-anchor="middle" class="lbl-res" fill="#fff">2n</text></g>
+          <g class="res albumen"><circle cx="182" cy="318" r="19" fill="#caa11e"/><text x="182" y="322" text-anchor="middle" class="lbl-res" fill="#fff">3n</text></g>
+          <!-- pollen sur stigmate -->
+          <circle class="pollen" cx="180" cy="40" r="9" fill="#8a5a2b"/>
+          <!-- abeille -->
+          <g class="bee">
+            <ellipse cx="180" cy="34" rx="11" ry="7.5" fill="#f0b429" stroke="#3a2e10" stroke-width="1.5"/>
+            <rect x="176" y="27" width="3" height="15" fill="#3a2e10"/><rect x="182" y="27" width="3" height="15" fill="#3a2e10"/>
+            <ellipse cx="173" cy="25" rx="7" ry="5" fill="#fff" opacity=".75"/><ellipse cx="187" cy="25" rx="7" ry="5" fill="#fff" opacity=".75"/>
+            <circle cx="191" cy="34" r="4" fill="#3a2e10"/>
+          </g>
+          <!-- labels -->
+          <text x="276" y="252" class="lbl" id="svg-tube">tube pollinique</text>
+          <text x="16" y="322" class="lbl" id="svg-sac">sac embryonnaire</text>
+          <text x="206" y="492" class="lbl-d" id="svg-door">↑ micropyle</text>
+        </svg>
+      </div>
+      <div class="sim-side">
+        <div class="q-progress" id="q-progress">Étape 0 / 4</div>
+        <div class="q-text" id="q-text">Clique sur « Démarrer » : une abeille va polliniser la fleur en déposant du pollen sur le stigmate.</div>
+        <div class="q-opts" id="q-opts"></div>
+        <div class="q-feedback" id="q-feedback"></div>
+        <div class="q-caption" id="q-caption" style="display:none"></div>
+        <button class="sim-btn" id="start-btn" onclick="startSim()"><span>▶</span> <span id="start-lbl">Démarrer</span></button>
+        <div class="legend">
+          <span><span class="dot" style="background:#8a5a2b"></span><span id="leg-pollen">Pollen</span></span>
+          <span><span class="dot" style="background:#14532a"></span><span id="leg-tube">Tube pollinique</span></span>
+          <span><span class="dot" style="background:#e25a2b"></span><span id="leg-zyg">Zygote (2n)</span></span>
+          <span><span class="dot" style="background:#caa11e"></span><span id="leg-alb">Albumen (3n)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" id="bilan-title">Bilan</div>
+    <p id="bilan-text" style="font-size:14px;line-height:1.8;color:#444;margin:0;">La <b>double fécondation</b> est caractéristique des angiospermes : après la pollinisation, le tube pollinique migre dans le tissu vert et entre par le <b>micropyle</b>. Il libère <b>deux gamètes mâles</b> : l'un féconde l'<b>oosphère</b> → <b>zygote (2n)</b> (futur embryon), l'autre s'unit aux <b>noyaux secondaires</b> → <b>albumen (3n)</b> (réserves). L'ovule deviendra la graine, l'ovaire le fruit (Module 5).</p>
+  </div>
+</div>
+
+<footer style="background:var(--bpb-forest);padding:24px;margin-top:8px;">
+  <div style="max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;background:#fff;border-radius:50%;padding:3px;overflow:hidden;">
+        <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;"></div>
+      <span style="font-size:13px;color:rgba(255,255,255,.7)" id="footer-name">Le Petit Botaniste · TC Scientifique · Maroc</span>
+    </div>
+    <div style="display:flex;gap:20px;">
+      <a href="index.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-home">Accueil</a>
+      <a href="module5-graine-fruit.html" style="font-size:12px;color:rgba(255,255,255,.4);text-decoration:none" id="footer-next">Module 5 →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let curLang='fr', cur=-1;
+const STEPS=[
+ {cls:'s-germ',
+  q:{fr:'Le pollen est déposé sur le stigmate. Que se passe-t-il ensuite ?',ar:'وُضع اللقاح على الميسم. ماذا يحدث بعد ذلك؟'},
+  cap:{fr:'Le <b>grain de pollen germe</b> sur le stigmate et émet le tube pollinique.',ar:'<b>تنبت حبة اللقاح</b> على الميسم وتُصدر الأنبوب اللقاحي.'},
+  opts:[{fr:'Le pollen germe et forme le tube pollinique',ar:'تنبت حبة اللقاح وتُكوّن الأنبوب اللقاحي',ok:true},
+        {fr:'La fleur fane immédiatement',ar:'تذبل الزهرة فوراً',ok:false},
+        {fr:'Le pollen repart avec l\'abeille',ar:'يعود اللقاح مع النحلة',ok:false}]},
+ {cls:'s-migrate',
+  q:{fr:'Le tube pollinique se forme. Quel chemin suit-il ?',ar:'يتكوّن الأنبوب اللقاحي. ما المسار الذي يسلكه؟'},
+  cap:{fr:'Le tube <b>migre dans le tissu vert</b> (style) jusqu\'à la base de l\'ovaire.',ar:'يهاجر الأنبوب <b>في النسيج الأخضر</b> (القلم) حتى قاعدة المبيض.'},
+  opts:[{fr:'Il descend dans le tissu vert (le style)',ar:'ينزل في النسيج الأخضر (القلم)',ok:true},
+        {fr:'Il traverse directement le sac embryonnaire',ar:'يخترق الكيس الجنيني مباشرة',ok:false},
+        {fr:'Il remonte vers le stigmate',ar:'يصعد نحو الميسم',ok:false}]},
+ {cls:'s-enter',
+  q:{fr:'Le tube atteint la base de l\'ovule. Par où entre-t-il ?',ar:'يصل الأنبوب إلى قاعدة البويضة. من أين يدخل؟'},
+  cap:{fr:'Le tube entre par le <b>micropyle — la porte d\'entrée</b> — et atteint l\'oosphère.',ar:'يدخل الأنبوب عبر <b>النقير</b> ويصل إلى البويضة.'},
+  opts:[{fr:'Par le micropyle (la porte d\'entrée)',ar:'عبر النقير',ok:true},
+        {fr:'En perçant la paroi de l\'ovaire',ar:'بثقب جدار المبيض',ok:false},
+        {fr:'Par le stigmate',ar:'عبر الميسم',ok:false}]},
+ {cls:'s-fecond',
+  q:{fr:'Le tube libère 2 gamètes mâles. Que se passe-t-il ?',ar:'يحرّر الأنبوب عرسين ذكريين. ماذا يحدث؟'},
+  cap:{fr:'<b>Double fécondation</b> : 1 gamète + oosphère → <b>zygote (2n)</b> ; 1 gamète + noyaux secondaires → <b>albumen (3n)</b>.',ar:'<b>إخصاب مضاعف</b>: عرس + البويضة → <b>لاقحة (2n)</b> ؛ عرس + النواتان → <b>سويداء (3n)</b>.'},
+  opts:[{fr:'Double fécondation : zygote (2n) + albumen (3n)',ar:'إخصاب مضاعف: لاقحة (2n) + سويداء (3n)',ok:true},
+        {fr:'Une seule fécondation',ar:'إخصاب واحد فقط',ok:false},
+        {fr:'Aucune fécondation',ar:'لا إخصاب',ok:false}]}
+];
+const T2={fr:{prog:'Étape',good:'✓ Bonne réponse !',bad:'✗ Pas tout à fait, réessaie.',done:'🎉 Bravo ! Tu as suivi toute la double fécondation.',replay:'↻ Recommencer',start:'Démarrer',beeCap:'🐝 L\'abeille butine et dépose du pollen sur le stigmate.'},
+          ar:{prog:'المرحلة',good:'✓ إجابة صحيحة!',bad:'✗ ليس تماماً، حاول مجدداً.',done:'🎉 أحسنت! تابعت كامل الإخصاب المضاعف.',replay:'↻ إعادة',start:'بدء',beeCap:'🐝 تجمع النحلة الرحيق وتضع اللقاح على الميسم.'}};
+function startSim(){
+  const st=document.getElementById('stage');
+  st.className='';void st.offsetWidth;st.classList.add('s-bee');
+  cur=-1;
+  document.getElementById('start-btn').style.display='none';
+  const cap=document.getElementById('q-caption');cap.style.display='block';cap.innerHTML=T2[curLang].beeCap;
+  document.getElementById('q-feedback').textContent='';
+  document.getElementById('q-text').textContent='';
+  document.getElementById('q-opts').innerHTML='';
+  document.getElementById('q-progress').textContent=T2[curLang].prog+' 1 / 4';
+  setTimeout(()=>showStep(0),2700);
+}
+function showStep(i){
+  cur=i;const s=STEPS[i];
+  document.getElementById('q-progress').textContent=T2[curLang].prog+' '+(i+1)+' / 4';
+  document.getElementById('q-text').textContent=s.q[curLang];
+  document.getElementById('q-feedback').textContent='';
+  const wrap=document.getElementById('q-opts');wrap.innerHTML='';
+  const order=[0,1,2].sort(()=>Math.random()-0.5);
+  order.forEach(idx=>{
+    const o=s.opts[idx];const b=document.createElement('button');
+    b.className='q-opt';b.textContent=o[curLang];
+    b.onclick=()=>answer(b,o.ok);wrap.appendChild(b);
+  });
+}
+function answer(btn,ok){
+  const fb=document.getElementById('q-feedback');
+  if(!ok){btn.classList.add('wrong');btn.disabled=true;fb.className='q-feedback no';fb.textContent=T2[curLang].bad;return;}
+  btn.classList.add('correct');
+  document.querySelectorAll('#q-opts .q-opt').forEach(b=>b.disabled=true);
+  fb.className='q-feedback ok';fb.textContent=T2[curLang].good;
+  const s=STEPS[cur];
+  document.getElementById('stage').classList.add(s.cls);
+  const cap=document.getElementById('q-caption');cap.style.display='block';cap.innerHTML=s.cap[curLang];
+  setTimeout(()=>{
+    if(cur<STEPS.length-1){showStep(cur+1);}
+    else{finish();}
+  },1700);
+}
+function finish(){
+  document.getElementById('q-text').textContent='';
+  document.getElementById('q-opts').innerHTML='';
+  document.getElementById('q-progress').textContent=T2[curLang].prog+' 4 / 4';
+  const fb=document.getElementById('q-feedback');fb.className='q-feedback ok';fb.textContent=T2[curLang].done;
+  const bt=document.getElementById('start-btn');bt.style.display='inline-flex';
+  document.getElementById('start-lbl').textContent=T2[curLang].replay;
+}
+/* TRADUCTIONS statiques */
+const TR={
+ fr:{'lbl-badge':'Module 04 · Biologie végétale','lbl-title':'La double fécondation',
+   'lbl-sub':"De la pollinisation par l'abeille au zygote et à l'albumen — fais les bons choix pour faire avancer le tube pollinique.",
+   'sim-title':'Simulation interactive — Du pollen à la double fécondation','bilan-title':'Bilan',
+   'leg-pollen':'Pollen','leg-tube':'Tube pollinique','leg-zyg':'Zygote (2n)','leg-alb':'Albumen (3n)',
+   'svg-tube':'tube pollinique','svg-sac':'sac embryonnaire','svg-door':'↑ porte d\'entrée : micropyle',
+   'footer-home':'Accueil','footer-next':'Module 5 →',
+   'bilan-text':'La <b>double fécondation</b> est caractéristique des angiospermes : après la pollinisation, le tube pollinique migre dans le tissu vert et entre par le <b>micropyle</b>. Il libère <b>deux gamètes mâles</b> : l\'un féconde l\'<b>oosphère</b> → <b>zygote (2n)</b> (futur embryon), l\'autre s\'unit aux <b>noyaux secondaires</b> → <b>albumen (3n)</b> (réserves). L\'ovule deviendra la graine, l\'ovaire le fruit (Module 5).'},
+ ar:{'lbl-badge':'الوحدة 04 · بيولوجيا النبات','lbl-title':'الإخصاب المضاعف',
+   'lbl-sub':'من التلقيح بواسطة النحلة إلى اللاقحة والسويداء — اختر الإجابات الصحيحة لتقدّم الأنبوب اللقاحي.',
+   'sim-title':'محاكاة تفاعلية — من اللقاح إلى الإخصاب المضاعف','bilan-title':'الحصيلة',
+   'leg-pollen':'اللقاح','leg-tube':'الأنبوب اللقاحي','leg-zyg':'اللاقحة (2n)','leg-alb':'السويداء (3n)',
+   'svg-tube':'الأنبوب اللقاحي','svg-sac':'الكيس الجنيني','svg-door':'↑ النقير',
+   'footer-home':'الرئيسية','footer-next':'الوحدة 5 ←',
+   'bilan-text':'<b>الإخصاب المضاعف</b> خاصية النباتات الزهرية: بعد التلقيح، يهاجر الأنبوب اللقاحي في النسيج الأخضر ويدخل عبر <b>النقير</b>. يحرّر <b>عرسين ذكريين</b>: يُخصب الأول <b>البويضة</b> → <b>لاقحة (2n)</b> (الجنين)، ويتحد الثاني مع <b>النواتين</b> → <b>سويداء (3n)</b> (ادّخار). تصبح البويضة بذرة والمبيض ثمرة (الوحدة 5).'}
+};
+function setLang(l){
+  curLang=l;const d=TR[l];
+  for(const k in d){const el=document.getElementById(k);if(el)el.innerHTML=d[k];}
+  document.getElementById('start-lbl').textContent=(cur>=STEPS.length-1&&cur>-1)?T2[l].replay:T2[l].start;
+  document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+}
+/* init longueurs des tubes */
+(function(){var a=document.getElementById('tubeA'),b=document.getElementById('tubeB');
+ a.style.setProperty('--lenA',Math.ceil(a.getTotalLength()));
+ b.style.setProperty('--lenB',Math.ceil(b.getTotalLength()));})();
+</script>
+</body>
+</html>

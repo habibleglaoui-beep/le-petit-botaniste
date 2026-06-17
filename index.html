@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Petit Botaniste — Laboratoire SVT Interactif | TC Scientifique Maroc</title>
+<meta name="description" content="Plateforme pédagogique interactive de biologie végétale pour le Tronc Commun Scientifique au Maroc. Simulations, diagrammes animés et ressources bilingues FR/AR.">
+<meta name="keywords" content="SVT, biologie végétale, TC scientifique, Maroc, dissection florale, pollinisation, fécondation, germination, interactif, bilingue">
+<meta name="author" content="Le Petit Botaniste">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le Petit Botaniste — Laboratoire SVT Interactif">
+<meta property="og:description" content="Simulations interactives de biologie végétale pour le TC Scientifique au Maroc. Bilingue FR/AR.">
+<meta property="og:image" content="logo.png">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:locale:alternate" content="ar_MA">
+<link rel="canonical" href="index.html">
+<link rel="stylesheet" href="brand.css">
+<style>
+:root{
+  --bpb-forest:#0D2E1A;--bpb-chloro:#2D8C5A;--bpb-chloro-light:#E6F5EE;
+  --bpb-serum:#7DD9A8;--bpb-pollen:#F0B429;--bpb-pollen-dark:#C8920A;
+  --bpb-dew:#F0F7F3;--bpb-border:#C0DEC9;
+  --bpb-radius-card:14px;--bpb-radius-btn:100px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--bpb-dew);min-height:100vh;color:#1a1a1a;}
+
+/* ── HERO ── */
+.hero{
+  background:var(--bpb-forest);
+  padding:64px 24px 72px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-deco{position:absolute;opacity:.05;font-size:180px;top:-20px;right:-20px;transform:rotate(15deg);pointer-events:none;user-select:none;}
+.hero-deco2{position:absolute;opacity:.03;font-size:130px;bottom:-30px;left:-10px;transform:rotate(-20deg);pointer-events:none;user-select:none;}
+.hero-logo{width:120px;height:120px;margin:0 auto 28px;background:#fff;border-radius:50%;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(45,140,90,.2);overflow:hidden;}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(45,140,90,.25);color:var(--bpb-serum);font-size:11px;font-weight:500;padding:5px 14px;border-radius:100px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(28px,5vw,44px);font-weight:400;color:#fff;font-style:italic;line-height:1.2;margin-bottom:14px;}
+.hero p{font-size:15px;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 36px;line-height:1.7;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-pollen{background:var(--bpb-pollen);color:var(--bpb-forest);border:none;padding:12px 28px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .2s;}
+.btn-pollen:hover{opacity:.88;}
+.btn-ghost-light{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.25);padding:12px 28px;border-radius:100px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s;}
+.btn-ghost-light:hover{background:rgba(255,255,255,.08);color:#fff;}
+
+/* ── STATS ── */
+.stats{background:#fff;border-bottom:1px solid var(--bpb-border);}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:0;}
+.stat-item{padding:20px 16px;text-align:center;border-right:1px solid var(--bpb-border);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'DM Serif Display',Georgia,serif;font-size:28px;color:var(--bpb-forest);display:block;font-style:italic;}
+.stat-lbl{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+
+/* ── MAIN ── */
+.main{max-width:960px;margin:0 auto;padding:48px 24px;}
+
+.section-label{font-size:11px;font-weight:500;color:var(--bpb-chloro);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.section-title{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(22px,3vw,30px);color:var(--bpb-forest);margin-bottom:8px;}
+.section-sub{font-size:14px;color:#666;line-height:1.6;max-width:600px;margin-bottom:32px;}
+
+/* ── MODULES GRID ── */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:48px;}
+.module-card{background:#fff;border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:20px;cursor:pointer;text-decoration:none;color:inherit;display:block;transition:border-color .2s,box-shadow .2s,transform .15s;}
+.module-card:hover{border-color:var(--bpb-chloro);box-shadow:0 4px 20px rgba(13,46,26,.08);transform:translateY(-2px);}
+.module-card.active-card{border:2px solid var(--bpb-chloro);}
+.module-card.locked-card{opacity:.5;cursor:not-allowed;pointer-events:none;}
+.card-num{font-size:11px;font-weight:500;color:var(--bpb-chloro);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.card-emoji{font-size:32px;margin-bottom:12px;display:block;}
+.card-title{font-size:15px;font-weight:600;color:var(--bpb-forest);margin-bottom:6px;}
+.card-desc{font-size:12px;color:#777;line-height:1.5;margin-bottom:14px;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.04em;text-transform:uppercase;}
+.badge-green{background:var(--bpb-chloro-light);color:#0F6E56;}
+.badge-pollen{background:rgba(240,180,41,.15);color:var(--bpb-pollen-dark);}
+.badge-coming{background:#f0f0f0;color:#aaa;}
+.card-arrow{font-size:18px;color:var(--bpb-chloro);}
+.progress-wrap{margin-top:10px;}
+.progress-bar{width:100%;height:3px;background:#eee;border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--bpb-chloro);border-radius:2px;}
+
+/* ── RESSOURCES ── */
+.ressources-section{background:#fff;border-top:1px solid var(--bpb-border);border-bottom:1px solid var(--bpb-border);padding:48px 24px;}
+.ressources-inner{max-width:960px;margin:0 auto;}
+.ressources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.res-card{background:var(--bpb-dew);border:1px solid var(--bpb-border);border-radius:var(--bpb-radius-card);padding:20px;display:flex;flex-direction:column;gap:10px;}
+.res-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.res-icon-green{background:var(--bpb-chloro-light);}
+.res-icon-pollen{background:rgba(240,180,41,.15);}
+.res-title{font-size:14px;font-weight:600;color:var(--bpb-forest);}
+.res-desc{font-size:12px;color:#777;line-height:1.5;}
+.res-link{font-size:12px;color:var(--bpb-chloro);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:auto;}
+.res-link:hover{text-decoration:underline;}
+
+/* ── ENSEIGNANT CTA ── */
+.enseignant-cta{max-width:960px;margin:48px auto;padding:0 24px;}
+.cta-box{background:var(--bpb-forest);border-radius:20px;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.cta-text h3{font-family:'DM Serif Display',Georgia,serif;font-size:22px;color:#fff;font-style:italic;margin-bottom:6px;}
+.cta-text p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;max-width:400px;}
+.cta-btn{background:var(--bpb-pollen);color:var(--bpb-forest);border:none;padding:12px 28px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:opacity .2s;}
+.cta-btn:hover{opacity:.88;}
+
+/* ── FOOTER ── */
+footer{background:var(--bpb-forest);padding:28px 24px;margin-top:32px;}
+.footer-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-brand{display:flex;align-items:center;gap:10px;}
+.footer-logo{width:28px;height:28px;background:#fff;border-radius:50%;padding:3px;display:flex;align-items:center;justify-content:center;}
+.footer-logo img{width:100%;height:100%;object-fit:contain;}
+.footer-name{font-size:13px;color:rgba(255,255,255,.7);}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;cursor:pointer;}
+.footer-link:hover{color:rgba(255,255,255,.7);}
+
+/* ── LANG TOGGLE ── */
+.lang-area{display:flex;gap:8px;align-items:center;}
+.bpb-lang-toggle button.active{background:#fff;color:var(--bpb-forest);}
+
+/* ── RTL ── */
+[dir="rtl"]{font-family:'Segoe UI',Tahoma,Arial,sans-serif;text-align:right;}
+[dir="rtl"] .bpb-nav{flex-direction:row-reverse;}
+[dir="rtl"] .hero-btns{flex-direction:row-reverse;}
+[dir="rtl"] .stats-inner{direction:rtl;}
+[dir="rtl"] .card-footer{flex-direction:row-reverse;}
+[dir="rtl"] .cta-box{flex-direction:row-reverse;}
+[dir="rtl"] .footer-inner{flex-direction:row-reverse;}
+
+@media(max-width:640px){
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .stat-item:nth-child(2){border-right:none;}
+  .cta-box{padding:28px 24px;text-align:center;justify-content:center;}
+  .cta-text p{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="bpb-nav" style="width:100%;position:sticky;top:0;z-index:100;">
+  <a class="bpb-nav-logo" href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <div style="width:32px;height:32px;background:#fff;border-radius:50%;padding:3px;display:flex;align-items:center;justify-content:center;">
+      <img src="logo.png" alt="Le Petit Botaniste" style="width:100%;height:100%;object-fit:contain;">
+    </div>
+    <span class="bpb-nav-name" id="nav-title">Le Petit Botaniste</span>
+  </a>
+  <nav class="bpb-nav-pills">
+    <a class="bpb-nav-pill active" href="index.html" id="nav-accueil">🏠 Accueil</a>
+    <a class="bpb-nav-pill" href="module1-dissection-florale.html" id="nav-m1">🌸 M1</a>
+    <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html" id="nav-m2">🔬 M2</a>
+    <a class="bpb-nav-pill" href="module3-pollinisation.html" id="nav-m3">🦋 M3</a>
+    <a class="bpb-nav-pill" href="module4-double-fecondation.html" id="nav-m4">🌱 M4</a>
+    <a class="bpb-nav-pill" href="module5-graine-fruit.html" id="nav-m5">🍎 M5</a>
+  </nav>
+  <div class="bpb-lang-toggle">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-ar" onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco">🍃</div>
+  <div class="hero-deco2">🌱</div>
+  <div class="hero-logo">
+    <img src="logo.png" alt="Le Petit Botaniste logo">
+  </div>
+  <div class="hero-badge" id="hero-badge">TC Scientifique · SVT · Maroc</div>
+  <h1 id="hero-title">Explorez la botanique<br>en laboratoire virtuel</h1>
+  <p id="hero-sub">Simulations interactives, diagrammes animés et ressources pédagogiques pour maîtriser la biologie végétale du programme TC Scientifique.</p>
+  <div class="hero-btns">
+    <a href="module1-dissection-florale.html" class="btn-pollen" id="hero-btn1">Commencer l'exploration →</a>
+    <a href="enseignant/index.html" class="btn-ghost-light" id="hero-btn2">Espace enseignant</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num">5</span>
+      <span class="stat-lbl" id="stat1-lbl">Modules</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5</span>
+      <span class="stat-lbl" id="stat2-lbl">Phases / module</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">FR/AR</span>
+      <span class="stat-lbl" id="stat3-lbl">Bilingue</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-lbl" id="stat4-lbl">Gratuit & libre</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<main class="main">
+  <div class="section-label" id="modules-label">Laboratoire virtuel</div>
+  <h2 class="section-title" id="modules-title">Modules interactifs</h2>
+  <p class="section-sub" id="modules-sub">Chaque module suit la démarche d'investigation en 5 étapes : Situation-Problème → Hypothèse → Investigation → Interprétation → Bilan.</p>
+
+  <div class="modules-grid">
+    <a href="module1-dissection-florale.html" class="module-card active-card">
+      <div class="card-num" id="m1-num">Module 01</div>
+      <span class="card-emoji">🌸</span>
+      <div class="card-title" id="m1-title">Dissection florale</div>
+      <div class="card-desc" id="m1-desc">Anatomie de la fleur d'Hibiscus — pièces florales, verticilles et formule florale.</div>
+      <div class="card-footer">
+        <span class="badge badge-green" id="m1-badge">Disponible</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+    </a>
+
+    <a href="module2-appareil-reproducteur.html" class="module-card active-card">
+      <div class="card-num" id="m2-num">Module 02</div>
+      <span class="card-emoji">🔬</span>
+      <div class="card-title" id="m2-title">Appareil reproducteur</div>
+      <div class="card-desc" id="m2-desc">Structure de l'étamine et du pistil — organes mâles et femelles de la fleur.</div>
+      <div class="card-footer">
+        <span class="badge badge-green" id="m2-badge">Disponible</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+    </a>
+
+    <a href="module3-pollinisation.html" class="module-card active-card">
+      <div class="card-num" id="m3-num">Module 03</div>
+      <span class="card-emoji">🦋</span>
+      <div class="card-title" id="m3-title">Pollinisation & tube pollinique</div>
+      <div class="card-desc" id="m3-desc">Pollinisation entomophile, anémophile, autogame et formation du tube pollinique.</div>
+      <div class="card-footer">
+        <span class="badge badge-green" id="m3-badge">Disponible</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+    </a>
+
+    <a href="module4-double-fecondation.html" class="module-card locked-card">
+      <div class="card-num" id="m4-num">Module 04</div>
+      <span class="card-emoji">🌱</span>
+      <div class="card-title" id="m4-title">Double fécondation</div>
+      <div class="card-desc" id="m4-desc">Migration du tube pollinique, double fécondation et formation de l'œuf.</div>
+      <div class="card-footer">
+        <span class="badge badge-pollen" id="m4-badge">Bientôt</span>
+        <span style="font-size:16px">🔒</span>
+      </div>
+    </a>
+
+    <a href="module5-graine-fruit.html" class="module-card locked-card">
+      <div class="card-num" id="m5-num">Module 05</div>
+      <span class="card-emoji">🍎</span>
+      <div class="card-title" id="m5-title">Formation graine & fruit</div>
+      <div class="card-desc" id="m5-desc">Développement de l'ovule en graine et de l'ovaire en fruit — modes de dispersion.</div>
+      <div class="card-footer">
+        <span class="badge badge-coming" id="m5-badge">À venir</span>
+        <span style="font-size:16px">🔒</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<!-- RESSOURCES -->
+<section class="ressources-section">
+  <div class="ressources-inner">
+    <div class="section-label" id="res-label">Pour aller plus loin</div>
+    <h2 class="section-title" id="res-title">Ressources pédagogiques</h2>
+    <p class="section-sub" id="res-sub">Fiches de cours, exercices et guides pour approfondir chaque module.</p>
+    <div class="ressources-grid">
+      <div class="res-card">
+        <div class="res-icon res-icon-green">📄</div>
+        <div class="res-title" id="r1-title">Fiches de cours</div>
+        <div class="res-desc" id="r1-desc">Synthèses imprimables en FR et AR pour chaque chapitre.</div>
+        <a href="#" class="res-link" id="r1-link">Consulter →</a>
+      </div>
+      <div class="res-card">
+        <div class="res-icon res-icon-pollen">🎬</div>
+        <div class="res-title" id="r2-title">Tutoriels vidéo</div>
+        <div class="res-desc" id="r2-desc">Vidéos explicatives accompagnant chaque simulation interactive.</div>
+        <a href="#" class="res-link" id="r2-link">Regarder →</a>
+      </div>
+      <div class="res-card">
+        <div class="res-icon res-icon-green">📥</div>
+        <div class="res-title" id="r3-title">Exercices PDF</div>
+        <div class="res-desc" id="r3-desc">Exercices corrigés et grilles d'évaluation téléchargeables.</div>
+        <a href="#" class="res-link" id="r3-link">Télécharger →</a>
+      </div>
+      <div class="res-card">
+        <div class="res-icon res-icon-pollen">📊</div>
+        <div class="res-title" id="r4-title">Tableau de bord</div>
+        <div class="res-desc" id="r4-desc">Suivi de progression des élèves — réservé aux enseignants.</div>
+        <a href="enseignant/index.html" class="res-link" id="r4-link">Accéder →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENSEIGNANT CTA -->
+<div class="enseignant-cta">
+  <div class="cta-box">
+    <div class="cta-text">
+      <h3 id="cta-title">Vous êtes enseignant(e) SVT ?</h3>
+      <p id="cta-sub">Accédez à l'espace dédié : ressources exclusives, fiches pédagogiques prêtes à l'emploi et suivi de la progression de vos élèves.</p>
+    </div>
+    <a href="enseignant/index.html" class="cta-btn" id="cta-btn">Accéder à l'espace enseignant →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="logo.png" alt="Le Petit Botaniste">
+      </div>
+      <span class="footer-name" id="footer-name">Le Petit Botaniste · TC Scientifique · Maroc</span>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link" href="#" id="fl-about">À propos</a>
+      <a class="footer-link" href="#" id="fl-contact">Contact</a>
+      <a class="footer-link" href="enseignant/index.html" id="fl-ens">Enseignant</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  fr:{
+    'nav-accueil':'🏠 Accueil','nav-m1':'🌸 M1','nav-m2':'🔬 M2','nav-m3':'🦋 M3','nav-m4':'🌱 M4','nav-m5':'🍎 M5',
+    'hero-badge':'TC Scientifique · SVT · Maroc',
+    'hero-title':'Explorez la botanique<br>en laboratoire virtuel',
+    'hero-sub':'Simulations interactives, diagrammes animés et ressources pédagogiques pour maîtriser la biologie végétale du programme TC Scientifique.',
+    'hero-btn1':'Commencer l\'exploration →','hero-btn2':'Espace enseignant',
+    'stat1-lbl':'Modules','stat2-lbl':'Phases / module','stat3-lbl':'Bilingue','stat4-lbl':'Gratuit & libre',
+    'modules-label':'Laboratoire virtuel','modules-title':'Modules interactifs',
+    'modules-sub':'Chaque module suit la démarche d\'investigation en 5 étapes : Situation-Problème → Hypothèse → Investigation → Interprétation → Bilan.',
+    'm1-num':'Module 01','m1-title':'Dissection florale','m1-desc':'Anatomie de la fleur d\'Hibiscus — pièces florales, verticilles et formule florale.','m1-badge':'Disponible',
+    'm2-num':'Module 02','m2-title':'Appareil reproducteur','m2-desc':'Structure de l\'étamine et du pistil — organes mâles et femelles de la fleur.','m2-badge':'Disponible',
+    'm3-num':'Module 03','m3-title':'Pollinisation & tube pollinique','m3-desc':'Pollinisation entomophile, anémophile, autogame et formation du tube pollinique.','m3-badge':'Disponible',
+    'm4-num':'Module 04','m4-title':'Double fécondation','m4-desc':'Migration du tube pollinique, double fécondation et formation de l\'œuf.','m4-badge':'Bientôt',
+    'm5-num':'Module 05','m5-title':'Formation graine & fruit','m5-desc':'Développement de l\'ovule en graine et de l\'ovaire en fruit — modes de dispersion.','m5-badge':'À venir',
+    'res-label':'Pour aller plus loin','res-title':'Ressources pédagogiques',
+    'res-sub':'Fiches de cours, exercices et guides pour approfondir chaque module.',
+    'r1-title':'Fiches de cours','r1-desc':'Synthèses imprimables en FR et AR pour chaque chapitre.','r1-link':'Consulter →',
+    'r2-title':'Tutoriels vidéo','r2-desc':'Vidéos explicatives accompagnant chaque simulation interactive.','r2-link':'Regarder →',
+    'r3-title':'Exercices PDF','r3-desc':'Exercices corrigés et grilles d\'évaluation téléchargeables.','r3-link':'Télécharger →',
+    'r4-title':'Tableau de bord','r4-desc':'Suivi de progression des élèves — réservé aux enseignants.','r4-link':'Accéder →',
+    'cta-title':'Vous êtes enseignant(e) SVT ?',
+    'cta-sub':'Accédez à l\'espace dédié : ressources exclusives, fiches pédagogiques prêtes à l\'emploi et suivi de la progression de vos élèves.',
+    'cta-btn':'Accéder à l\'espace enseignant →',
+    'footer-name':'Le Petit Botaniste · TC Scientifique · Maroc',
+    'fl-about':'À propos','fl-contact':'Contact','fl-ens':'Enseignant'
+  },
+  ar:{
+    /* "Le Petit Botaniste" reste toujours en français — ne pas traduire */
+    'nav-accueil':'🏠 الرئيسية','nav-m1':'🌸 و1','nav-m2':'🔬 و2','nav-m3':'🦋 و3','nav-m4':'🌱 و4','nav-m5':'🍎 و5',
+    'hero-badge':'الجذع المشترك العلمي · علوم الحياة والأرض · المغرب',
+    'hero-title':'استكشف علم النبات<br>في مختبر افتراضي',
+    'hero-sub':'محاكاة تفاعلية ورسوم متحركة وموارد بيداغوجية لإتقان علم الأحياء النباتية في برنامج الجذع المشترك العلمي.',
+    'hero-btn1':'ابدأ الاستكشاف →','hero-btn2':'فضاء الأستاذ',
+    'stat1-lbl':'وحدات','stat2-lbl':'مراحل / وحدة','stat3-lbl':'ثنائي اللغة','stat4-lbl':'مجاني',
+    'modules-label':'المختبر الافتراضي','modules-title':'الوحدات التفاعلية',
+    'modules-sub':'تتبع كل وحدة نهج التقصي في 5 مراحل: الوضعية → الفرضية → التقصي → التفسير → الحصيلة.',
+    'm1-num':'الوحدة 01','m1-title':'تشريح الزهرة','m1-desc':'تشريح زهرة الخُبَّاز — القطع الزهرية والدوائر والصيغة الزهرية.','m1-badge':'متاح',
+    'm2-num':'الوحدة 02','m2-title':'الجهاز التكاثري','m2-desc':'بنية السداة والمتاع — الأعضاء الذكرية والأنثوية للزهرة.','m2-badge':'متاح',
+    'm3-num':'الوحدة 03','m3-title':'التلقيح وأنبوب اللقاح','m3-desc':'التلقيح الحشري والهوائي والذاتي وتكوين أنبوب اللقاح.','m3-badge':'متاح',
+    'm4-num':'الوحدة 04','m4-title':'الإخصاب المزدوج','m4-desc':'انتقال أنبوب اللقاح، الإخصاب المزدوج وتكوين البيضة.','m4-badge':'قريباً',
+    'm5-num':'الوحدة 05','m5-title':'تكوين البذرة والثمرة','m5-desc':'تطور البيضة إلى بذرة والمبيض إلى ثمرة — طرق انتشار البذور.','m5-badge':'لاحقاً',
+    'res-label':'للتعمق أكثر','res-title':'الموارد البيداغوجية',
+    'res-sub':'ملخصات الدروس والتمارين والأدلة لتعميق كل وحدة.',
+    'r1-title':'ملخصات الدروس','r1-desc':'ملخصات قابلة للطباعة بالعربية والفرنسية لكل فصل.','r1-link':'استشارة →',
+    'r2-title':'فيديوهات تعليمية','r2-desc':'مقاطع فيديو توضيحية لكل محاكاة تفاعلية.','r2-link':'مشاهدة →',
+    'r3-title':'تمارين PDF','r3-desc':'تمارين مصححة وشبكات تقييم قابلة للتحميل.','r3-link':'تحميل →',
+    'r4-title':'لوحة المتابعة','r4-desc':'متابعة تقدم التلاميذ — مخصص للأساتذة.','r4-link':'الدخول →',
+    'cta-title':'هل أنت أستاذ(ة) علوم الحياة والأرض؟',
+    'cta-sub':'ادخل إلى الفضاء المخصص: موارد حصرية وملفات بيداغوجية جاهزة للاستخدام ومتابعة تقدم تلاميذك.',
+    'cta-btn':'الدخول إلى فضاء الأستاذ →',
+    'footer-name':'Le Petit Botaniste · الجذع المشترك العلمي · المغرب',
+    'fl-about':'حول الموقع','fl-contact':'التواصل','fl-ens':'الأستاذ'
+  }
+};
+
+const L = {cur:'fr'};
+
+function tx(id,val){
+  const el=document.getElementById(id);
+  if(!el)return;
+  if(id==='hero-title')el.innerHTML=val;
+  else el.textContent=val;
+}
+
+function setLang(l){
+  L.cur=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('btn-fr').classList.toggle('active',l==='fr');
+  document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+  const d=T[l];
+  for(const k in d) tx(k,d[k]);
+}
+</script>
+</body>
+</html>
