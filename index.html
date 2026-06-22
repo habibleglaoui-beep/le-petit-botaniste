@@ -150,7 +150,6 @@ footer{background:var(--bpb-forest);padding:28px 24px;margin-top:32px;}
     <a class="bpb-nav-pill" href="module2-appareil-reproducteur.html" id="nav-m2">🔬 M2</a>
     <a class="bpb-nav-pill" href="module3-pollinisation.html" id="nav-m3">🦋 M3</a>
     <a class="bpb-nav-pill" href="module4-double-fecondation.html" id="nav-m4">🌱 M4</a>
-    <a class="bpb-nav-pill" href="module5-graine-fruit.html" id="nav-m5">🍎 M5</a>
   </nav>
   <div class="bpb-lang-toggle">
     <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
@@ -178,7 +177,7 @@ footer{background:var(--bpb-forest);padding:28px 24px;margin-top:32px;}
 <div class="stats">
   <div class="stats-inner">
     <div class="stat-item">
-      <span class="stat-num">5</span>
+      <span class="stat-num">4</span>
       <span class="stat-lbl" id="stat1-lbl">Modules</span>
     </div>
     <div class="stat-item">
@@ -246,17 +245,6 @@ footer{background:var(--bpb-forest);padding:28px 24px;margin-top:32px;}
       <div class="card-desc" id="m4-desc">Migration du tube pollinique, double fécondation et formation de l'œuf.</div>
       <div class="card-footer">
         <span class="badge badge-pollen" id="m4-badge">Bientôt</span>
-        <span style="font-size:16px">🔒</span>
-      </div>
-    </a>
-
-    <a href="module5-graine-fruit.html" class="module-card locked-card">
-      <div class="card-num" id="m5-num">Module 05</div>
-      <span class="card-emoji">🍎</span>
-      <div class="card-title" id="m5-title">Formation graine & fruit</div>
-      <div class="card-desc" id="m5-desc">Développement de l'ovule en graine et de l'ovaire en fruit — modes de dispersion.</div>
-      <div class="card-footer">
-        <span class="badge badge-coming" id="m5-badge">À venir</span>
         <span style="font-size:16px">🔒</span>
       </div>
     </a>
@@ -329,7 +317,7 @@ footer{background:var(--bpb-forest);padding:28px 24px;margin-top:32px;}
 <script>
 const T = {
   fr:{
-    'nav-accueil':'🏠 Accueil','nav-m1':'🌸 M1','nav-m2':'🔬 M2','nav-m3':'🦋 M3','nav-m4':'🌱 M4','nav-m5':'🍎 M5',
+    'nav-accueil':'🏠 Accueil','nav-m1':'🌸 M1','nav-m2':'🔬 M2','nav-m3':'🦋 M3','nav-m4':'🌱 M4',
     'hero-badge':'TC Scientifique · SVT · Maroc',
     'hero-title':'Explorez la botanique<br>en laboratoire virtuel',
     'hero-sub':'Simulations interactives, diagrammes animés et ressources pédagogiques pour maîtriser la biologie végétale du programme TC Scientifique.',
@@ -341,7 +329,6 @@ const T = {
     'm2-num':'Module 02','m2-title':'Appareil reproducteur','m2-desc':'Structure de l\'étamine et du pistil — organes mâles et femelles de la fleur.','m2-badge':'Disponible',
     'm3-num':'Module 03','m3-title':'Pollinisation & tube pollinique','m3-desc':'Pollinisation entomophile, anémophile, autogame et formation du tube pollinique.','m3-badge':'Disponible',
     'm4-num':'Module 04','m4-title':'Double fécondation','m4-desc':'Migration du tube pollinique, double fécondation et formation de l\'œuf.','m4-badge':'Bientôt',
-    'm5-num':'Module 05','m5-title':'Formation graine & fruit','m5-desc':'Développement de l\'ovule en graine et de l\'ovaire en fruit — modes de dispersion.','m5-badge':'À venir',
     'res-label':'Pour aller plus loin','res-title':'Ressources pédagogiques',
     'res-sub':'Fiches de cours, exercices et guides pour approfondir chaque module.',
     'r1-title':'Fiches de cours','r1-desc':'Synthèses imprimables en FR et AR pour chaque chapitre.','r1-link':'Consulter →',
@@ -356,7 +343,7 @@ const T = {
   },
   ar:{
     /* "Le Petit Botaniste" reste toujours en français — ne pas traduire */
-    'nav-accueil':'🏠 الرئيسية','nav-m1':'🌸 و1','nav-m2':'🔬 و2','nav-m3':'🦋 و3','nav-m4':'🌱 و4','nav-m5':'🍎 و5',
+    'nav-accueil':'🏠 الرئيسية','nav-m1':'🌸 و1','nav-m2':'🔬 و2','nav-m3':'🦋 و3','nav-m4':'🌱 و4',
     'hero-badge':'الجذع المشترك العلمي · علوم الحياة والأرض · المغرب',
     'hero-title':'استكشف علم النبات<br>في مختبر افتراضي',
     'hero-sub':'محاكاة تفاعلية ورسوم متحركة وموارد بيداغوجية لإتقان علم الأحياء النباتية في برنامج الجذع المشترك العلمي.',
@@ -368,7 +355,6 @@ const T = {
     'm2-num':'الوحدة 02','m2-title':'الجهاز التكاثري','m2-desc':'بنية السداة والمتاع — الأعضاء الذكرية والأنثوية للزهرة.','m2-badge':'متاح',
     'm3-num':'الوحدة 03','m3-title':'التلقيح وأنبوب اللقاح','m3-desc':'التلقيح الحشري والهوائي والذاتي وتكوين أنبوب اللقاح.','m3-badge':'متاح',
     'm4-num':'الوحدة 04','m4-title':'الإخصاب المزدوج','m4-desc':'انتقال أنبوب اللقاح، الإخصاب المزدوج وتكوين البيضة.','m4-badge':'قريباً',
-    'm5-num':'الوحدة 05','m5-title':'تكوين البذرة والثمرة','m5-desc':'تطور البيضة إلى بذرة والمبيض إلى ثمرة — طرق انتشار البذور.','m5-badge':'لاحقاً',
     'res-label':'للتعمق أكثر','res-title':'الموارد البيداغوجية',
     'res-sub':'ملخصات الدروس والتمارين والأدلة لتعميق كل وحدة.',
     'r1-title':'ملخصات الدروس','r1-desc':'ملخصات قابلة للطباعة بالعربية والفرنسية لكل فصل.','r1-link':'استشارة →',
